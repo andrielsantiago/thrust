@@ -696,7 +696,7 @@
   .custo-map-controles select, .custo-map-controles input { width: 100%; padding: 8px 9px; border-radius: 7px; border: 1px solid #333; background: #161616; color: #fff; font-size: 0.78rem; font-family: inherit; }
   .custo-map-hint { font-size: 0.65rem; color: #888; margin-top: 5px; line-height: 1.35; }
 
-  .custo-sim-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 8px; }
+  .custo-sim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 7px; margin-top: 8px; }
   @media (max-width: 440px) { .custo-sim-grid { grid-template-columns: 1fr; } }
   .custo-sim-card { background: #0f0f0f; border: 1px solid rgba(212,175,55,0.35); border-radius: 9px; padding: 9px; }
   .custo-sim-card-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 5px; border-bottom: 1px dashed #262626; padding-bottom: 4px; }
@@ -714,17 +714,15 @@
   .tam-custo-info { margin-top: 6px; padding-top: 5px; border-top: 1px dashed #2e2e2e; font-size: 0.65rem; color: #ccc; line-height: 1.35; text-align: center; }
   .tam-custo-info strong.lucro { color: #25D366; }
   .tam-custo-info strong.alerta { color: #ff6b6b; }
-  .essencia-helper-box { background: #101010; border: 1px dashed #3a3a3a; border-radius: 8px; padding: 7px 9px; margin-top: 8px; }
-  .essencia-helper-grid { display: grid; grid-template-columns: 1fr 0.8fr auto; gap: 5px; align-items: stretch; }
-  .essencia-helper-grid input { width: 100%; min-width: 0; height: 36px; min-height: 36px; padding: 5px 8px; font-size: 0.8rem; border-radius: 6px; border: 1px solid #383838; background: #161616; color: #fff; font-family: inherit; }
-  .essencia-helper-grid input:focus { outline: none; border-color: var(--dourado); }
-  .essencia-helper-grid button { background: rgba(212,175,55,0.16); border: 1px solid var(--dourado); color: var(--dourado-claro); border-radius: 6px; padding: 0 11px; height: 36px; min-height: 36px; font-size: 0.72rem; font-weight: 800; cursor: pointer; white-space: nowrap; }
+  .mac-conc-row { display: grid; grid-template-columns: repeat(3, auto) 1fr; gap: 6px; align-items: stretch; }
+  .mac-conc-pill { background: #141414; border: 1px solid #333; color: #bbb; border-radius: 7px; padding: 0 11px; min-height: 40px; font-size: 0.8rem; font-weight: 800; cursor: pointer; transition: 0.15s; white-space: nowrap; }
+  .mac-conc-pill:hover { border-color: var(--dourado); color: #fff; }
+  .mac-conc-pill.ativo { border-color: var(--dourado); background: rgba(212,175,55,0.18); color: var(--dourado-claro); }
   @media (max-width: 480px) {
     .modal-mac-content { padding: 15px 11px; }
     .mac-form-secao { padding: 10px; }
-    .essencia-helper-grid { grid-template-columns: 1fr 0.78fr auto; gap: 4px; }
-    .essencia-helper-grid input { height: 34px; min-height: 34px; padding: 4px 7px; font-size: 0.78rem; }
-    .essencia-helper-grid button { height: 34px; min-height: 34px; padding: 0 9px; font-size: 0.7rem; }
+    .mac-conc-row { gap: 4px; }
+    .mac-conc-pill { padding: 0 9px; min-height: 44px; font-size: 0.78rem; }
   }
 
   .mac-lote-calc-box { margin-top: 10px; background: #101010; border: 1px solid rgba(212,175,55,0.38); border-radius: 9px; padding: 10px; }
@@ -1236,8 +1234,10 @@
       <div class="mac-form-secao-titulo">1. Identificação do Contratipo</div>
 
       <div class="input-group">
-        <label>Número do Lote (gerado automaticamente)</label>
-        <input type="text" id="macNumeroLote" readonly style="font-weight:800; color:var(--dourado-claro); letter-spacing:0.8px; background:#0b0b0b; border-color:rgba(212,175,55,0.45); cursor:default;">
+        <label>Essência dos Insumos *</label>
+        <select id="macEssenciaInsumo" onchange="onChangeMacEssenciaInsumo()">
+          <option value="">Selecione a essência nos Insumos... *</option>
+        </select>
       </div>
 
       <div class="grid-inputs">
@@ -1246,9 +1246,16 @@
           <input type="text" id="macNome" placeholder="Ex: Femme Fatale" maxlength="60" autocomplete="off">
         </div>
         <div class="input-group">
-          <label>Perfume Inspirado *</label>
-          <input type="text" id="macInsp" placeholder="Ex: Good Girl" maxlength="60" autocomplete="off">
+          <label>Custo Essência (R$/ml)</label>
+          <input type="text" id="macEssenciaCustoMl" readonly placeholder="Automático dos Insumos" style="background:#0b0b0b; color:#25D366; font-weight:800; cursor:default;">
         </div>
+      </div>
+
+      <div id="macEssenciaAvisoSemMedida" style="display:none; font-size:0.68rem; color:#ffb74d; background:rgba(255,152,0,0.1); border:1px solid rgba(255,152,0,0.35); border-radius:6px; padding:6px 8px; margin:-4px 0 10px; line-height:1.35;"></div>
+
+      <div class="input-group">
+        <label>Perfume Inspirado *</label>
+        <input type="text" id="macInsp" placeholder="Ex: Good Girl" maxlength="60" autocomplete="off">
       </div>
 
       <div class="input-group">
@@ -1293,50 +1300,30 @@
         <datalist id="listaCasasEssenciaMac"></datalist>
       </div>
 
-      <div class="grid-inputs">
-        <div class="input-group">
-          <label>Concentração (%) *</label>
+      <div class="input-group">
+        <label>Concentração (%) *</label>
+        <div class="mac-conc-row" id="macConcPillsGrupo">
+          <button type="button" class="mac-conc-pill" data-conc="25" onclick="selecionarConcMac(25)">25%</button>
+          <button type="button" class="mac-conc-pill" data-conc="26" onclick="selecionarConcMac(26)">26%</button>
+          <button type="button" class="mac-conc-pill" data-conc="27" onclick="selecionarConcMac(27)">27%</button>
           <div class="mac-input-sufixo">
-            <input type="text" id="macConcentracao" placeholder="Ex: 30" maxlength="8" oninput="this.value=this.value.replace(/[^0-9.,]/g,''); onInputConcentracaoMac();">
+            <input type="text" id="macConcentracao" placeholder="Outra %" maxlength="8" inputmode="decimal" oninput="this.value=this.value.replace(/[^0-9.,]/g,''); onInputConcentracaoMac();">
             <span>%</span>
           </div>
-        </div>
-        <div class="input-group">
-          <label>Qtd. Essência / Volume *</label>
-          <input type="text" id="macVolumeLote" placeholder="Ex: 100ml ou 50g" maxlength="30" autocomplete="off" oninput="onInputVolumeLoteMac()">
-        </div>
-      </div>
-
-      <div class="input-group">
-        <label>Manipulado por *</label>
-        <div class="mac-pill-grupo" id="macManipuladoGrupo">
-          <div class="mac-pill-opcao" data-val="peso" onclick="selecionarPillMac('manipulado', 'peso')">⚖️ Por Peso</div>
-          <div class="mac-pill-opcao" data-val="volume" onclick="selecionarPillMac('manipulado', 'volume')">💧 Por Volume</div>
         </div>
       </div>
 
       <div class="grid-inputs" style="margin-bottom:0;">
         <div class="input-group" style="margin-bottom:0;">
-          <label>Essência dos Insumos (opcional)</label>
-          <select id="macEssenciaInsumo" onchange="onChangeMacEssenciaInsumo()">
-            <option value="">Selecionar compra de essência...</option>
-          </select>
+          <label>Qtd. Essência / Volume *</label>
+          <input type="text" id="macVolumeLote" placeholder="Ex: 100ml ou 50g" maxlength="30" autocomplete="off" oninput="onInputVolumeLoteMac()">
         </div>
         <div class="input-group" style="margin-bottom:0;">
-          <label>Custo Essência (R$/ml)</label>
-          <input type="text" id="macEssenciaCustoMl" placeholder="Ex: 0,85" maxlength="14" inputmode="decimal" oninput="onInputMacEssenciaCustoMl(this)">
-        </div>
-      </div>
-
-      <div class="essencia-helper-box">
-        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:5px;">
-          <span style="font-size:0.66rem; color:#aaa;">🧮 Calcular R$/ml rápido (ou completar medida em ml):</span>
-        </div>
-        <div id="macEssenciaAvisoSemMedida" style="display:none; font-size:0.68rem; color:#ffb74d; background:rgba(255,152,0,0.1); border:1px solid rgba(255,152,0,0.35); border-radius:6px; padding:6px 8px; margin-bottom:7px; line-height:1.35;"></div>
-        <div class="essencia-helper-grid">
-          <input type="text" id="macEssCalcValor" placeholder="Valor pago (R$)" inputmode="numeric" oninput="mascaraMoeda(this)">
-          <input type="number" id="macEssCalcMl" min="1" step="0.1" placeholder="Qtd (ml)">
-          <button type="button" onclick="aplicarCalcEssenciaMac()">Aplicar</button>
+          <label>Manipulado por *</label>
+          <div class="mac-pill-grupo" id="macManipuladoGrupo">
+            <div class="mac-pill-opcao" data-val="peso" onclick="selecionarPillMac('manipulado', 'peso')">⚖️ Peso</div>
+            <div class="mac-pill-opcao ativo" data-val="volume" onclick="selecionarPillMac('manipulado', 'volume')">💧 Volume</div>
+          </div>
         </div>
       </div>
     </div>
@@ -1775,7 +1762,7 @@
   let insumoPagamentoSel = 'pix';
   let insumoCartaoModSel = 'avista';
   let macEssenciaModoSel = 'auto';
-  let macTamanhosSel = [30, 50, 100];
+  let macTamanhosSel = [50];
   let macFrascosCustom = { '30': '', '50': '', '100': '' };
   let macModoCalculoLote = 'essencia';
   let macFrascosLote = { '30': 0, '50': 0, '100': 0 };
@@ -4448,12 +4435,11 @@
   function limparModalMac() {
     macEmEdicao = null;
     macGeneroSel = '';
-    macManipuladoSel = '';
+    macManipuladoSel = 'volume';
     macBaseSel = '';
     macResultadoSel = '';
     macNotasSel = [];
 
-    document.getElementById('macNumeroLote').value = gerarProximoNumeroLoteMac();
     document.getElementById('macNome').value = '';
     document.getElementById('macInsp').value = '';
     document.getElementById('macImg').value = '';
@@ -4464,13 +4450,12 @@
 
     document.getElementById('macCasaEssencia').value = '';
     document.getElementById('macConcentracao').value = '';
+    if (typeof sincronizarPillsConcMac === 'function') sincronizarPillsConcMac();
     document.getElementById('macVolumeLote').value = '';
     macEssenciaModoSel = 'auto';
     if (typeof popularSelectEssenciasMac === 'function') popularSelectEssenciasMac('');
     document.getElementById('macEssenciaInsumo').value = '';
     document.getElementById('macEssenciaCustoMl').value = '';
-    document.getElementById('macEssCalcValor').value = '';
-    document.getElementById('macEssCalcMl').value = '';
     const avisoSemMed = document.getElementById('macEssenciaAvisoSemMedida');
     if (avisoSemMed) { avisoSemMed.style.display = 'none'; avisoSemMed.textContent = ''; }
     document.getElementById('macTipoOnde').value = '';
@@ -4483,7 +4468,10 @@
     document.getElementById('macGrupoBaseCustom').style.display = 'none';
     renderBasesMac();
 
-    document.querySelectorAll('#macGeneroGrupo .mac-pill-opcao, #macManipuladoGrupo .mac-pill-opcao').forEach(el => el.classList.remove('ativo'));
+    document.querySelectorAll('#macGeneroGrupo .mac-pill-opcao').forEach(el => el.classList.remove('ativo'));
+    document.querySelectorAll('#macManipuladoGrupo .mac-pill-opcao').forEach(el => {
+      el.classList.toggle('ativo', el.dataset.val === 'volume');
+    });
     document.querySelectorAll('#macResultadoGrupo .mac-pill-opcao').forEach(el => {
       el.classList.toggle('ativo', el.dataset.val === '');
     });
@@ -4505,7 +4493,7 @@
     toggleMacAvaliacaoNotas();
 
     document.getElementById('macFeedback').value = '';
-    macTamanhosSel = [30, 50, 100];
+    macTamanhosSel = [50];
     macFrascosCustom = { '30': '', '50': '', '100': '' };
     macModoCalculoLote = 'essencia';
     macFrascosLote = { '30': 0, '50': 0, '100': 0 };
@@ -4522,9 +4510,6 @@
   }
 
   function preencherModalMacComDados(m, modoDuplicar = false) {
-    document.getElementById('macNumeroLote').value = modoDuplicar
-      ? gerarProximoNumeroLoteMac()
-      : (m.numeroLote || 'Sem numeração (lote antigo)');
     document.getElementById('macNome').value = capitalizeWords(m.nome || '');
     document.getElementById('macInsp').value = capitalizeWords(m.insp || '');
     document.getElementById('macImg').value = m.img || '';
@@ -4536,15 +4521,17 @@
     macGeneroSel = m.genero || '';
     document.querySelectorAll('#macGeneroGrupo .mac-pill-opcao').forEach(el => el.classList.toggle('ativo', el.dataset.val === macGeneroSel));
 
-    macManipuladoSel = m.manipulado || '';
+    macManipuladoSel = m.manipulado || 'volume';
     document.querySelectorAll('#macManipuladoGrupo .mac-pill-opcao').forEach(el => el.classList.toggle('ativo', el.dataset.val === macManipuladoSel));
 
     document.getElementById('macCasaEssencia').value = m.casaEssencia || '';
     document.getElementById('macConcentracao').value = m.concentracao || '';
+    if (typeof sincronizarPillsConcMac === 'function') sincronizarPillsConcMac();
     document.getElementById('macVolumeLote').value = m.volumeLote || '';
     macEssenciaModoSel = m.essenciaModoCusto === 'manual' ? 'manual' : 'auto';
-    if (typeof popularSelectEssenciasMac === 'function') popularSelectEssenciasMac(m.essenciaInsumoKey || '');
-    document.getElementById('macEssenciaInsumo').value = m.essenciaInsumoKey || '';
+    const selKey = m.essenciaInsumoKey || (m.nome ? '__manual__' : '');
+    if (typeof popularSelectEssenciasMac === 'function') popularSelectEssenciasMac(selKey);
+    document.getElementById('macEssenciaInsumo').value = selKey;
     const essValResolvido = typeof resolverCustoEssenciaMac === 'function' ? resolverCustoEssenciaMac(m) : Number(m.essenciaCustoMl || 0);
     document.getElementById('macEssenciaCustoMl').value = essValResolvido > 0 ? String(essValResolvido.toFixed(4)).replace(/\.?0+$/, '').replace('.', ',') : '';
 
@@ -4593,8 +4580,8 @@
 
     macTamanhosSel = (Array.isArray(m.tamanhosCatalogo) && m.tamanhosCatalogo.length > 0)
       ? m.tamanhosCatalogo.map(Number).filter(t => [30, 50, 100].includes(t))
-      : [30, 50, 100];
-    if (macTamanhosSel.length === 0) macTamanhosSel = [30, 50, 100];
+      : [50];
+    if (macTamanhosSel.length === 0) macTamanhosSel = [50];
     macFrascosCustom = {
       '30': String(m.frascosCustom?.['30'] || ''),
       '50': String(m.frascosCustom?.['50'] || ''),
@@ -4685,12 +4672,14 @@
     const dias = parseInt(document.getElementById('macDias').value, 10);
     const btn = document.getElementById('btnSalvarMac');
 
+    const essenciaSelRaw = document.getElementById('macEssenciaInsumo')?.value || '';
+    if (!essenciaSelRaw) { mostrarMsg("Selecione a essência nos Insumos (ou escolha digitar manualmente).", "erro"); return; }
     if (!nome || nome.length < 2) { mostrarMsg("Nome do perfume é obrigatório.", "erro"); return; }
     if (!insp || insp.length < 2) { mostrarMsg("Perfume inspirado é obrigatório.", "erro"); return; }
     if (!macGeneroSel) { mostrarMsg("Selecione o gênero.", "erro"); return; }
     if (!casaEssencia || casaEssencia.length < 2) { mostrarMsg("Marca ou casa da essência é obrigatória.", "erro"); return; }
     if (!concentracao || isNaN(concentracaoNum) || concentracaoNum <= 0) { mostrarMsg("Informe a concentração (%) válida.", "erro"); return; }
-    if (!volumeLote) { mostrarMsg("Informe o volume / quantidade (ex: 100ml).", "erro"); return; }
+    if (!volumeLote) { mostrarMsg("Informe a quantidade de essência / volume (ex: 100ml).", "erro"); return; }
     if (!macManipuladoSel) { mostrarMsg("Selecione se foi manipulado por Peso ou Volume.", "erro"); return; }
     if (!tipoOnde) { mostrarMsg("Selecione o tipo de fornecedor.", "erro"); return; }
 
@@ -4741,12 +4730,12 @@
     btn.disabled = true;
     btn.innerText = macEmEdicao ? "Salvando..." : "Criando...";
 
-    const essenciaInsumoKey = document.getElementById('macEssenciaInsumo')?.value || '';
+    const essenciaInsumoKey = essenciaSelRaw === '__manual__' ? '' : essenciaSelRaw;
     const essenciaCustoMlRaw = parseFloat(String(document.getElementById('macEssenciaCustoMl')?.value || '').replace(',', '.'));
     const essenciaCustoMl = (!isNaN(essenciaCustoMlRaw) && essenciaCustoMlRaw > 0) ? Number(essenciaCustoMlRaw.toFixed(4)) : 0;
     const calcLoteDados = typeof obterVolumeTotalLoteModalMac === 'function' ? obterVolumeTotalLoteModalMac() : { essMl: 0 };
     const essenciaLoteMl = calcLoteDados.essMl > 0 ? Number(calcLoteDados.essMl.toFixed(2)) : 0;
-    const tamanhosCatalogo = macTamanhosSel.length > 0 ? macTamanhosSel.slice().sort((a, b) => a - b) : [30, 50, 100];
+    const tamanhosCatalogo = macTamanhosSel.length > 0 ? macTamanhosSel.slice().sort((a, b) => a - b) : [50];
 
     try {
       const dados = {
@@ -4806,17 +4795,14 @@
         }
         mostrarMsg("Maceração atualizada!", "sucesso");
       } else {
-        const loteCampo = (document.getElementById('macNumeroLote').value || '').trim().toUpperCase();
-        const jaExisteLote = loteCampo && todosMacAdmin.some(x => String(x.numeroLote || '').trim().toUpperCase() === loteCampo);
-        const numeroLoteFinal = (/^LOTE-\d+$/i.test(loteCampo) && !jaExisteLote) ? loteCampo : gerarProximoNumeroLoteMac();
-        dados.numeroLote = numeroLoteFinal;
+        dados.numeroLote = '';
         dados.criadoEm = new Date();
         dados.publicadoNoCatalogo = false;
         dados.arquivadoHistorico = false;
         dados.diario = [];
         dados.compartilhada = false;
         await addDoc(collection(db, "maceracao"), dados);
-        mostrarMsg(`Perfume em maceração cadastrado (${numeroLoteFinal})!`, "sucesso");
+        mostrarMsg("Perfume em maceração cadastrado!", "sucesso");
       }
       fecharModalMac();
     } catch (error) {
@@ -5787,7 +5773,7 @@
     const interativo = Boolean(opts.interativo);
     const frascosOpts = Array.isArray(opts.frascosDisponiveis) ? opts.frascosDisponiveis : [];
     const frascosCustom = opts.frascosCustom || {};
-    const listaTams = interativo ? [30, 50, 100] : selecionados;
+    const listaTams = selecionados;
 
     return `<div class="custo-sim-grid">
       ${listaTams.map(tam => {
@@ -6206,76 +6192,73 @@
     const sel = document.getElementById('macEssenciaInsumo');
     if (!sel) return;
     const essencias = listarEssenciasInsumos();
-    sel.innerHTML = '<option value="">Selecionar compra de essência...</option>' + essencias.map(x => {
+    const optsEss = essencias.map(x => {
       const detalhe = x.temMedida
         ? `${x.quantidade} · ${fmtMl(x.custoUnit)}`
-        : `${x.quantidade ? x.quantidade + ' · ' : ''}${fmt(x.custoEfetivo)} · informar ml`;
+        : `${x.quantidade ? x.quantidade + ' · ' : ''}${fmt(x.custoEfetivo)} · sem ml`;
       const fornTxt = x.fornecedor ? ` · ${x.fornecedor}` : '';
       return `<option value="${esc(x.itemKey)}" ${selectedKey === x.itemKey ? 'selected' : ''}>${esc(x.nome)}${esc(fornTxt)} (${esc(detalhe)})</option>`;
     }).join('');
+    sel.innerHTML = `<option value="">Selecione a essência nos Insumos... *</option>${optsEss}<option value="__manual__" ${selectedKey === '__manual__' ? 'selected' : ''}>✏️ Não está nos Insumos (digitar manualmente)</option>`;
   }
 
   window.onChangeMacEssenciaInsumo = function() {
     const sel = document.getElementById('macEssenciaInsumo');
     const inp = document.getElementById('macEssenciaCustoMl');
+    const nomeInp = document.getElementById('macNome');
+    const casaInp = document.getElementById('macCasaEssencia');
     const avisoEl = document.getElementById('macEssenciaAvisoSemMedida');
-    const calcValEl = document.getElementById('macEssCalcValor');
-    const calcMlEl = document.getElementById('macEssCalcMl');
     if (!sel || !inp) return;
     const key = sel.value;
     if (avisoEl) { avisoEl.style.display = 'none'; avisoEl.textContent = ''; }
 
-    if (key) {
+    if (key === '__manual__') {
+      macEssenciaModoSel = 'manual';
+      inp.value = '';
+      if (nomeInp && !macEmEdicao) nomeInp.focus();
+    } else if (key) {
       const info = listarEssenciasInsumos().find(x => x.itemKey === key);
-      if (info && info.temMedida) {
-        macEssenciaModoSel = 'auto';
-        inp.value = String(info.custoUnit.toFixed(4)).replace(/\.?0+$/, '').replace('.', ',');
-        if (calcValEl) calcValEl.value = mascaraMoedaValor(info.custoEfetivo);
-      } else if (info) {
-        macEssenciaModoSel = 'manual';
-        inp.value = '';
-        if (calcValEl) calcValEl.value = mascaraMoedaValor(info.custoEfetivo);
-        if (avisoEl) {
-          const atualQtd = info.quantidade ? ` (medida atual: "${info.quantidade}")` : ' (sem medida cadastrada)';
-          avisoEl.textContent = `⚠️ A compra "${info.nome}" (${fmt(info.custoEfetivo)}) está sem medida em ml/g em Insumos${atualQtd}. Digite os ml abaixo e clique em "Aplicar" para calcular o R$/ml.`;
-          avisoEl.style.display = 'block';
+      if (info) {
+        if (nomeInp) nomeInp.value = capitalizeWords(info.nome || '');
+        if (casaInp && !casaInp.value.trim() && info.fornecedor) {
+          casaInp.value = info.fornecedor;
+          if (typeof onInputCasaMac === 'function') onInputCasaMac();
         }
-        if (calcMlEl) {
-          calcMlEl.value = '';
-          setTimeout(() => calcMlEl.focus(), 50);
+        if (info.temMedida) {
+          macEssenciaModoSel = 'auto';
+          inp.value = String(info.custoUnit.toFixed(4)).replace(/\.?0+$/, '').replace('.', ',');
+        } else {
+          macEssenciaModoSel = 'auto';
+          inp.value = '';
+          if (avisoEl) {
+            const atualQtd = info.quantidade ? ` (medida atual: "${info.quantidade}")` : ' (sem medida em ml)';
+            avisoEl.textContent = `⚠️ "${info.nome}" (${fmt(info.custoEfetivo)}) está sem medida em ml/g em Insumos${atualQtd}. Edite a compra na aba Insumos para calcular o R$/ml.`;
+            avisoEl.style.display = 'block';
+          }
         }
       }
     } else {
-      macEssenciaModoSel = 'manual';
+      macEssenciaModoSel = 'auto';
+      inp.value = '';
     }
     atualizarCalculoLoteMac();
     atualizarPreviewCustoMac();
   };
 
-  window.onInputMacEssenciaCustoMl = function(el) {
-    el.value = el.value.replace(/[^0-9.,]/g, '');
-    macEssenciaModoSel = 'manual';
-    const avisoEl = document.getElementById('macEssenciaAvisoSemMedida');
-    if (avisoEl) { avisoEl.style.display = 'none'; avisoEl.textContent = ''; }
-    atualizarCalculoLoteMac();
-    atualizarPreviewCustoMac();
-  };
+  function sincronizarPillsConcMac() {
+    const valNorm = String(document.getElementById('macConcentracao')?.value || '').trim().replace(',', '.');
+    const num = parseFloat(valNorm);
+    document.querySelectorAll('#macConcPillsGrupo .mac-conc-pill').forEach(btn => {
+      const c = parseFloat(btn.dataset.conc || '0');
+      btn.classList.toggle('ativo', !isNaN(num) && Math.abs(num - c) < 0.001);
+    });
+  }
 
-  window.aplicarCalcEssenciaMac = function() {
-    const val = moedaParaNumero(document.getElementById('macEssCalcValor')?.value || '');
-    const ml = parseFloat(document.getElementById('macEssCalcMl')?.value || '0');
-    if (val <= 0 || isNaN(ml) || ml <= 0) {
-      mostrarMsg("Informe o valor pago (R$) e os ml da essência.", "erro");
-      return;
-    }
-    const porMl = val / ml;
-    macEssenciaModoSel = 'manual';
-    document.getElementById('macEssenciaCustoMl').value = String(porMl.toFixed(4)).replace(/\.?0+$/, '').replace('.', ',');
-    const avisoEl = document.getElementById('macEssenciaAvisoSemMedida');
-    if (avisoEl) { avisoEl.style.display = 'none'; avisoEl.textContent = ''; }
-    atualizarCalculoLoteMac();
-    atualizarPreviewCustoMac();
-    mostrarMsg(`Essência calculada: ${fmtMl(porMl)}`, "sucesso");
+  window.selecionarConcMac = function(pct) {
+    const inp = document.getElementById('macConcentracao');
+    if (inp) inp.value = String(pct);
+    sincronizarPillsConcMac();
+    onInputConcentracaoMac();
   };
 
   function fmtVolMl(n) {
@@ -6316,6 +6299,7 @@
   };
 
   window.onInputConcentracaoMac = function() {
+    sincronizarPillsConcMac();
     atualizarCalculoLoteMac();
     atualizarPreviewCustoMac();
   };
@@ -6461,7 +6445,8 @@
     if (!box) return;
     const conc = document.getElementById('macConcentracao')?.value || '';
     const volumeLote = document.getElementById('macVolumeLote')?.value || '';
-    const essenciaInsumoKey = document.getElementById('macEssenciaInsumo')?.value || '';
+    const essenciaSelRaw = document.getElementById('macEssenciaInsumo')?.value || '';
+    const essenciaInsumoKey = essenciaSelRaw === '__manual__' ? '' : essenciaSelRaw;
     const essMlRaw = parseFloat(String(document.getElementById('macEssenciaCustoMl')?.value || '').replace(',', '.'));
     const essMlManual = (!isNaN(essMlRaw) && essMlRaw > 0) ? essMlRaw : 0;
     const calcLoteNow = obterVolumeTotalLoteModalMac();
