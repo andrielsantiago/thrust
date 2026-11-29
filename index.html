@@ -775,6 +775,7 @@
     <form id="form-perfume">
       <input type="hidden" id="edit-id" value="">
       <input type="hidden" id="mac-origem-id" value="">
+      <div id="mac-origem-banner" style="display:none; background:rgba(212,175,55,0.12); border:1px solid rgba(212,175,55,0.45); border-radius:8px; padding:10px 12px; margin-bottom:14px; font-size:0.78rem; color:#eee; line-height:1.45;"></div>
 
       <div class="grid-inputs">
         <div class="input-group">
@@ -989,7 +990,7 @@
       </button>
     </div>
 
-    <input type="search" id="busca-mac" class="mac-search" placeholder="🔍 Buscar por nome, inspiração, essência, base ou fornecedor..." oninput="renderizarMac()">
+    <input type="search" id="busca-mac" class="mac-search" placeholder="🔍 Buscar por lote, nome, inspiração, essência, base ou fornecedor..." oninput="renderizarMac()">
 
     <div id="lista-mac"></div>
     <button type="button" class="btn-limpar-pedidos" id="btn-limpar-historico-mac" onclick="limparHistoricoMac()" style="display:none;">
@@ -1124,6 +1125,11 @@
     <div class="mac-form-secao">
       <div class="mac-form-secao-titulo">1. Identificação do Contratipo</div>
 
+      <div class="input-group">
+        <label>Número do Lote (gerado automaticamente)</label>
+        <input type="text" id="macNumeroLote" readonly style="font-weight:800; color:var(--dourado-claro); letter-spacing:0.8px; background:#0b0b0b; border-color:rgba(212,175,55,0.45); cursor:default;">
+      </div>
+
       <div class="grid-inputs">
         <div class="input-group">
           <label>Nome do Perfume *</label>
@@ -1186,7 +1192,7 @@
           </div>
         </div>
         <div class="input-group">
-          <label>Lote / Quantidade *</label>
+          <label>Volume / Quantidade *</label>
           <input type="text" id="macVolumeLote" placeholder="Ex: 100ml ou 50g" maxlength="30" autocomplete="off">
         </div>
       </div>
@@ -2096,6 +2102,7 @@
           const diasMaceradosFinal = macOrig ? calcularDiasMac(macOrig).decorridos : (macOrig?.diasTotais || 0);
           await updateDoc(doc(db, "maceracao", macOrigemId.value), {
             publicadoNoCatalogo: true,
+            arquivadoHistorico: false,
             publicadoEm: new Date(),
             perfumeId: novoPerfumeRef.id,
             pausado: true,
@@ -2137,6 +2144,8 @@
     atualizarPreviewImagem('form');
     editId.value = '';
     macOrigemId.value = '';
+    const macBanner = document.getElementById('mac-origem-banner');
+    if (macBanner) { macBanner.style.display = 'none'; macBanner.innerHTML = ''; }
     formTitulo.innerText = "Adicionar Novo Perfume";
     btnSubmit.innerText = "Salvar no Catálogo";
     btnCancelarEdit.style.display = 'none';
@@ -3840,8 +3849,32 @@
     return `Em maturação estendida (${calc.decorridos} dias contínuos · +${extraTxt} após a meta de ${tot}d).`;
   }
 
+  function extrairNumeroSeqLoteMac(codigo) {
+    const m = String(codigo || '').trim().match(/^(?:LOTE|LT)-?0*(\d+)$/i);
+    return m ? parseInt(m[1], 10) : 0;
+  }
+
+  function gerarProximoNumeroLoteMac() {
+    let maior = 0;
+    const existentes = new Set();
+    todosMacAdmin.forEach((item) => {
+      const cod = String(item.numeroLote || '').trim().toUpperCase();
+      if (cod) existentes.add(cod);
+      const n = extrairNumeroSeqLoteMac(cod);
+      if (n > maior) maior = n;
+    });
+    let proximo = maior + 1;
+    let codigo = `LOTE-${String(proximo).padStart(3, '0')}`;
+    while (existentes.has(codigo)) {
+      proximo++;
+      codigo = `LOTE-${String(proximo).padStart(3, '0')}`;
+    }
+    return codigo;
+  }
+
   function montarPayloadFichaCompartilhada(m) {
     return {
+      numeroLote: (m.numeroLote || '').trim(),
       insp: capitalizeWords((m.insp || '').trim()),
       genero: m.genero || '',
       manipulado: m.manipulado || '',
@@ -3889,6 +3922,12 @@
     if (!m) return;
     limparFormulario();
     macOrigemId.value = m.id;
+    const macBanner = document.getElementById('mac-origem-banner');
+    if (macBanner) {
+      const loteTxt = m.numeroLote ? `<strong>${esc(m.numeroLote)}</strong> · ` : '';
+      macBanner.innerHTML = `⏳ Lote vinculado à maceração: ${loteTxt}<strong>${esc(capitalizeWords(m.nome || ''))}</strong>. Ao salvar no catálogo, este lote será registrado automaticamente no <strong>Histórico de Maceração</strong>.`;
+      macBanner.style.display = 'block';
+    }
     document.getElementById('nome').value = capitalizeWords(m.nome || '');
     document.getElementById('insp').value = capitalizeWords(m.insp || '');
     document.getElementById('img').value = m.img || '';
@@ -3953,6 +3992,7 @@
 
   function construirTagsMac(m) {
     const tags = [];
+    if (m.numeroLote) tags.push(`<span class="mac-tag gold" style="font-weight:800; letter-spacing:0.4px;">🏷️ ${esc(m.numeroLote)}</span>`);
     if (m.casaEssencia) tags.push(`<span class="mac-tag gold">🧴 ${esc(m.casaEssencia)}</span>`);
     if (m.concentracao) tags.push(`<span class="mac-tag">💧 ${esc(m.concentracao)}%</span>`);
     if (m.volumeLote) tags.push(`<span class="mac-tag">⚗️ ${esc(m.volumeLote)}</span>`);
@@ -3975,7 +4015,7 @@
     if (!termo) return lista;
     return lista.filter(m => {
       const texto = normalizarTexto([
-        m.nome, m.insp, m.casaEssencia, m.baseNome, m.nomeVendedor,
+        m.numeroLote, m.nome, m.insp, m.casaEssencia, m.baseNome, m.nomeVendedor,
         m.feedback, (m.notasOlfativas || []).join(' '), m.concentracao, m.genero
       ].join(' '));
       return texto.includes(termo);
@@ -4019,7 +4059,7 @@
         const dataFinalFormatada = calcularDataFinalMac(m).formatted;
         const noCatalogo = !!m.publicadoNoCatalogo;
         const dataHistFormatada = formatarDataHoraSimples(noCatalogo ? m.publicadoEm : m.arquivadoEm);
-        const diasFinal = m.diasMaceradosFinal || m.diasTotais || 0;
+        const diasFinal = typeof m.diasMaceradosFinal === 'number' ? m.diasMaceradosFinal : (m.diasTotais || 0);
         const thumbUrl = safeImgUrl(m.img);
         const thumbHtml = thumbUrl ? `<img class="mac-thumb" src="${esc(thumbUrl)}" alt="${esc(m.nome)}">` : '';
         const seloHistHtml = noCatalogo
@@ -4162,6 +4202,7 @@
     macResultadoSel = '';
     macNotasSel = [];
 
+    document.getElementById('macNumeroLote').value = gerarProximoNumeroLoteMac();
     document.getElementById('macNome').value = '';
     document.getElementById('macInsp').value = '';
     document.getElementById('macImg').value = '';
@@ -4210,7 +4251,10 @@
   }
 
   function preencherModalMacComDados(m, modoDuplicar = false) {
-    document.getElementById('macNome').value = capitalizeWords(m.nome || '') + (modoDuplicar ? ' (Lote 2)' : '');
+    document.getElementById('macNumeroLote').value = modoDuplicar
+      ? gerarProximoNumeroLoteMac()
+      : (m.numeroLote || 'Sem numeração (lote antigo)');
+    document.getElementById('macNome').value = capitalizeWords(m.nome || '');
     document.getElementById('macInsp').value = capitalizeWords(m.insp || '');
     document.getElementById('macImg').value = m.img || '';
     document.getElementById('file-img-mac').value = '';
@@ -4332,7 +4376,7 @@
     if (!macGeneroSel) { mostrarMsg("Selecione o gênero.", "erro"); return; }
     if (!casaEssencia || casaEssencia.length < 2) { mostrarMsg("Marca ou casa da essência é obrigatória.", "erro"); return; }
     if (!concentracao || isNaN(concentracaoNum) || concentracaoNum <= 0) { mostrarMsg("Informe a concentração (%) válida.", "erro"); return; }
-    if (!volumeLote) { mostrarMsg("Informe o lote / quantidade (ex: 100ml).", "erro"); return; }
+    if (!volumeLote) { mostrarMsg("Informe o volume / quantidade (ex: 100ml).", "erro"); return; }
     if (!macManipuladoSel) { mostrarMsg("Selecione se foi manipulado por Peso ou Volume.", "erro"); return; }
     if (!tipoOnde) { mostrarMsg("Selecione o tipo de fornecedor.", "erro"); return; }
 
@@ -4414,6 +4458,7 @@
       };
 
       if (macEmEdicao) {
+        dados.numeroLote = macEmEdicao.numeroLote || '';
         await updateDoc(doc(db, "maceracao", macEmEdicao.id), dados);
         if (macEmEdicao.compartilhada) {
           await setDoc(
@@ -4423,12 +4468,17 @@
         }
         mostrarMsg("Maceração atualizada!", "sucesso");
       } else {
+        const loteCampo = (document.getElementById('macNumeroLote').value || '').trim().toUpperCase();
+        const jaExisteLote = loteCampo && todosMacAdmin.some(x => String(x.numeroLote || '').trim().toUpperCase() === loteCampo);
+        const numeroLoteFinal = (/^LOTE-\d+$/i.test(loteCampo) && !jaExisteLote) ? loteCampo : gerarProximoNumeroLoteMac();
+        dados.numeroLote = numeroLoteFinal;
         dados.criadoEm = new Date();
         dados.publicadoNoCatalogo = false;
+        dados.arquivadoHistorico = false;
         dados.diario = [];
         dados.compartilhada = false;
         await addDoc(collection(db, "maceracao"), dados);
-        mostrarMsg("Perfume em maceração cadastrado!", "sucesso");
+        mostrarMsg(`Perfume em maceração cadastrado (${numeroLoteFinal})!`, "sucesso");
       }
       fecharModalMac();
     } catch (error) {
@@ -4585,7 +4635,7 @@
       : `<div style="font-size:0.74rem;color:#999;margin-bottom:8px;line-height:1.45;">Gere um link somente leitura para enviar a um amigo. O nome do seu perfume não é compartilhado — apenas a inspiração e a fórmula.</div>
          <button type="button" class="btn-mac-acao btn-mac-share" style="width:100%;" onclick="compartilharFichaMac('${esc(m.id)}')">🔗 Gerar &amp; Copiar Link da Fórmula</button>`;
 
-    const resumoDiasFicha = m.publicadoNoCatalogo
+    const resumoDiasFicha = (m.publicadoNoCatalogo || m.arquivadoHistorico)
       ? `Início: ${esc(dataInicioFormatada)} · Data Final: ${esc(dataFinalFormatada)} · ${esc(fraseSituacaoMac(m, calc))}`
       : `Início: ${esc(dataInicioFormatada)} · Data Final: ${esc(dataFinalFormatada)} · Dia ${calc.decorridos} (meta: ${m.diasTotais || 0}d) · ${esc(fraseSituacaoMac(m, calc))}`;
 
@@ -4593,7 +4643,7 @@
       <div class="mac-item-topo" style="margin-bottom:12px;">
         ${thumbHtml}
         <div style="flex:1;min-width:0;">
-          <div style="color:var(--dourado-claro);font-weight:800;font-size:1.05rem;">${esc(m.nome)}</div>
+          <div style="color:var(--dourado-claro);font-weight:800;font-size:1.05rem;">${esc(m.nome)}${m.numeroLote ? ` <span style="font-size:0.72rem;background:rgba(212,175,55,0.14);border:1px solid rgba(212,175,55,0.4);padding:2px 7px;border-radius:6px;vertical-align:middle;">🏷️ ${esc(m.numeroLote)}</span>` : ''}</div>
           <div style="color:#999;font-size:0.78rem;font-style:italic;">Inspirado em "${esc(m.insp)}"</div>
           <div style="color:#bbb;font-size:0.72rem;margin-top:3px;line-height:1.4;">${resumoDiasFicha}</div>
         </div>
@@ -4607,9 +4657,10 @@
       <div class="mac-ficha-bloco">
         <h4>📊 Dados da Essência &amp; Lote</h4>
         <div class="mac-ficha-kv">
+          <div><small>Número do Lote</small><strong style="color:var(--dourado-claro);">${esc(m.numeroLote || '—')}</strong></div>
           <div><small>Casa da Essência</small><strong>${esc(m.casaEssencia || '—')}</strong></div>
           <div><small>Concentração</small><strong>${m.concentracao ? esc(m.concentracao) + '%' : '—'}</strong></div>
-          <div><small>Volume / Lote</small><strong>${esc(m.volumeLote || '—')}</strong></div>
+          <div><small>Volume / Qtd.</small><strong>${esc(m.volumeLote || '—')}</strong></div>
           <div><small>Manipulação</small><strong>${manipuladoTxt}</strong></div>
           <div><small>Gênero</small><strong>${generoTxt}</strong></div>
           <div><small>Resultado</small><strong>${resultadoTxt}</strong></div>
