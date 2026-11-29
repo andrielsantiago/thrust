@@ -662,6 +662,62 @@
   .insumo-caixa-resumo-linha.desconto { color: #25D366; }
   .insumo-caixa-resumo-parcela { font-size: 0.74rem; color: #7bb4f5; text-align: right; margin-top: 4px; font-weight: 700; }
   .insumo-caixa-resumo-total { display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed #333; padding-top: 7px; margin-top: 5px; font-size: 0.9rem; font-weight: 800; color: var(--dourado-claro); }
+
+  /* CUSTOS DE BASES, EMBALAGENS & PRODUÇÃO */
+  .custos-bloco { background: #151515; border: 1px solid #333; border-radius: 10px; padding: 13px; margin-bottom: 12px; }
+  .custos-bloco-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+  .custos-bloco-head h3 { font-size: 0.85rem; color: var(--dourado-claro); font-weight: 800; margin: 0; }
+  .custos-bloco-sub { font-size: 0.7rem; color: #888; line-height: 1.4; margin-bottom: 10px; }
+
+  .custos-bases-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  @media (max-width: 520px) { .custos-bases-grid { grid-template-columns: 1fr; } }
+  .custo-base-card { background: #101010; border: 1px solid #2b2b2b; border-radius: 9px; padding: 11px; }
+  .custo-base-card.completa { border-color: rgba(212,175,55,0.45); }
+  .custo-base-card.incompleta { border-color: rgba(255,152,0,0.45); }
+  .custo-base-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; margin-bottom: 6px; }
+  .custo-base-card-top strong { font-size: 0.8rem; color: var(--dourado-claro); line-height: 1.25; }
+  .custo-base-val-ml { font-family: 'Playfair Display', serif; font-size: 1.02rem; font-weight: 800; color: #25D366; white-space: nowrap; }
+  .custo-base-subvals { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 7px; }
+  .custo-base-subvals span { font-size: 0.65rem; background: #181818; border: 1px solid #2c2c2c; color: #ccc; padding: 2px 7px; border-radius: 6px; font-weight: 700; }
+  .custo-base-linhas { display: flex; flex-direction: column; gap: 3px; border-top: 1px dashed #242424; padding-top: 6px; }
+  .custo-base-linha { display: flex; justify-content: space-between; gap: 6px; font-size: 0.67rem; color: #aaa; }
+  .custo-base-linha.falta { color: #ffb74d; }
+
+  .custo-map-lista { display: flex; flex-direction: column; gap: 8px; }
+  .custo-map-row { background: #101010; border: 1px solid #2a2a2a; border-radius: 9px; padding: 10px; }
+  .custo-map-row-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 7px; flex-wrap: wrap; }
+  .custo-map-row-top strong { font-size: 0.8rem; color: #eee; }
+  .custo-map-badge { font-size: 0.67rem; font-weight: 800; padding: 3px 8px; border-radius: 6px; }
+  .custo-map-badge.ok { background: rgba(37,211,102,0.14); border: 1px solid rgba(37,211,102,0.4); color: #25D366; }
+  .custo-map-badge.warn { background: rgba(255,152,0,0.14); border: 1px solid rgba(255,152,0,0.4); color: #ffb74d; }
+  .custo-map-controles { display: grid; grid-template-columns: 1.5fr 1fr; gap: 6px; align-items: end; }
+  @media (max-width: 480px) { .custo-map-controles { grid-template-columns: 1fr; } }
+  .custo-map-controles label { display: block; font-size: 0.62rem; color: #888; text-transform: uppercase; font-weight: 700; margin-bottom: 3px; }
+  .custo-map-controles select, .custo-map-controles input { width: 100%; padding: 8px 9px; border-radius: 7px; border: 1px solid #333; background: #161616; color: #fff; font-size: 0.78rem; font-family: inherit; }
+  .custo-map-hint { font-size: 0.65rem; color: #888; margin-top: 5px; line-height: 1.35; }
+
+  .custo-sim-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 8px; }
+  @media (max-width: 440px) { .custo-sim-grid { grid-template-columns: 1fr; } }
+  .custo-sim-card { background: #0f0f0f; border: 1px solid rgba(212,175,55,0.35); border-radius: 9px; padding: 9px; }
+  .custo-sim-card-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 5px; border-bottom: 1px dashed #262626; padding-bottom: 4px; }
+  .custo-sim-card-head span { font-size: 0.72rem; font-weight: 800; color: var(--dourado-claro); text-transform: uppercase; }
+  .custo-sim-card-head strong { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 800; color: #25D366; }
+  .custo-sim-det { font-size: 0.64rem; color: #aaa; line-height: 1.45; display: flex; flex-direction: column; gap: 2px; }
+  .custo-sim-det div { display: flex; justify-content: space-between; gap: 4px; }
+  .custo-sim-aviso { margin-top: 6px; font-size: 0.66rem; color: #ffb74d; background: rgba(255,152,0,0.09); border: 1px solid rgba(255,152,0,0.3); border-radius: 6px; padding: 6px 8px; line-height: 1.35; }
+
+  .mac-custo-preview-box { margin-top: 10px; background: #0f0f0f; border: 1px solid rgba(212,175,55,0.45); border-radius: 9px; padding: 10px; }
+  .mac-custo-preview-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 0.74rem; color: var(--dourado-claro); font-weight: 800; margin-bottom: 4px; }
+  .mac-custo-lote-sub { font-size: 0.68rem; color: #bbb; margin-bottom: 6px; }
+  .caixa-unit-preview { font-size: 0.67rem; color: #25D366; font-weight: 700; margin-top: 4px; min-height: 14px; }
+  .caixa-unit-preview.aviso { color: #999; font-weight: 500; }
+  .tam-custo-info { margin-top: 6px; padding-top: 5px; border-top: 1px dashed #2e2e2e; font-size: 0.65rem; color: #ccc; line-height: 1.35; text-align: center; }
+  .tam-custo-info strong.lucro { color: #25D366; }
+  .tam-custo-info strong.alerta { color: #ff6b6b; }
+  .essencia-helper-box { background: #101010; border: 1px dashed #3a3a3a; border-radius: 8px; padding: 8px 10px; margin-top: 6px; }
+  .essencia-helper-grid { display: grid; grid-template-columns: 1fr 1fr auto; gap: 6px; align-items: end; }
+  .essencia-helper-grid input { padding: 7px 8px; font-size: 0.76rem; }
+  .essencia-helper-grid button { background: rgba(212,175,55,0.16); border: 1px solid var(--dourado); color: var(--dourado-claro); border-radius: 6px; padding: 8px 10px; font-size: 0.72rem; font-weight: 800; cursor: pointer; white-space: nowrap; }
 </style>
 <script src="/_aistudio-iframe.js?v=29045eb3"></script></head>
 <body>
@@ -828,24 +884,27 @@
         <div class="tamanhos-grid">
           <div class="tamanho-card" id="card-30">
             <div class="topo">
-              <input type="checkbox" id="chk-30" onchange="atualizarCardTamanho('30')">
+              <input type="checkbox" id="chk-30" onchange="atualizarCardTamanho('30'); atualizarMargensFormPerfume();">
               <label class="label-tam" for="chk-30">30ml</label>
             </div>
-            <input type="text" class="preco-tam" id="preco-30" placeholder="R$ 0,00" inputmode="numeric" oninput="mascaraMoeda(this)">
+            <input type="text" class="preco-tam" id="preco-30" placeholder="R$ 0,00" inputmode="numeric" oninput="mascaraMoeda(this); atualizarMargensFormPerfume();">
+            <div class="tam-custo-info" id="custo-info-30" style="display:none;"></div>
           </div>
           <div class="tamanho-card ativo" id="card-50">
             <div class="topo">
-              <input type="checkbox" id="chk-50" checked onchange="atualizarCardTamanho('50')">
+              <input type="checkbox" id="chk-50" checked onchange="atualizarCardTamanho('50'); atualizarMargensFormPerfume();">
               <label class="label-tam" for="chk-50">50ml</label>
             </div>
-            <input type="text" class="preco-tam" id="preco-50" placeholder="R$ 0,00" inputmode="numeric" oninput="mascaraMoeda(this)">
+            <input type="text" class="preco-tam" id="preco-50" placeholder="R$ 0,00" inputmode="numeric" oninput="mascaraMoeda(this); atualizarMargensFormPerfume();">
+            <div class="tam-custo-info" id="custo-info-50" style="display:none;"></div>
           </div>
           <div class="tamanho-card" id="card-100">
             <div class="topo">
-              <input type="checkbox" id="chk-100" onchange="atualizarCardTamanho('100')">
+              <input type="checkbox" id="chk-100" onchange="atualizarCardTamanho('100'); atualizarMargensFormPerfume();">
               <label class="label-tam" for="chk-100">100ml</label>
             </div>
-            <input type="text" class="preco-tam" id="preco-100" placeholder="R$ 0,00" inputmode="numeric" oninput="mascaraMoeda(this)">
+            <input type="text" class="preco-tam" id="preco-100" placeholder="R$ 0,00" inputmode="numeric" oninput="mascaraMoeda(this); atualizarMargensFormPerfume();">
+            <div class="tam-custo-info" id="custo-info-100" style="display:none;"></div>
           </div>
         </div>
       </div>
@@ -1001,31 +1060,44 @@
   <div class="section-content" id="section-insumos">
     <h2 class="section-title">Insumos, Custos &amp; Investimentos</h2>
     <p style="font-size:0.72rem; color:#888; margin-bottom:14px; line-height:1.5;">
-      💰 Registre suas compras com múltiplos itens (como no caixa), some o frete, salve o link da loja para recompra e acompanhe o retorno sobre as vendas confirmadas.
+      💰 Controle suas compras, descubra quanto custa cada base da maceração a partir dos insumos e calcule automaticamente o custo final de produção para 30ml, 50ml e 100ml.
     </p>
 
-    <button type="button" class="btn-add-cupom" onclick="abrirModalNovoInsumo()" style="background: linear-gradient(180deg, var(--dourado-claro), var(--dourado));">
-      ➕ Registrar Nova Compra / Gastos
-    </button>
-
-    <div class="insumos-resumo-grid" id="insumosResumoGrid"></div>
-
-    <div class="insumos-progresso-box" id="insumosProgressoBox" style="display:none;"></div>
-
-    <div class="insumos-cat-grid" id="insumosCatGrid"></div>
-
-    <input type="search" id="busca-insumo" class="mac-search" placeholder="🔍 Buscar por item, fornecedor, categoria ou anotação..." oninput="renderizarInsumos()">
-
-    <div class="periodo-filtros" style="margin-bottom:12px;">
-      <span class="filtro-grupo-lbl">Período:</span>
-      <button type="button" class="periodo-btn insumo-per-btn active" data-periodo="todos" onclick="mudarPeriodoInsumo('todos', this)">Todo período</button>
-      <button type="button" class="periodo-btn insumo-per-btn" data-periodo="mes" onclick="mudarPeriodoInsumo('mes', this)">Este mês</button>
-      <button type="button" class="periodo-btn insumo-per-btn" data-periodo="30dias" onclick="mudarPeriodoInsumo('30dias', this)">Últimos 30 dias</button>
+    <div class="mac-tabs" style="margin-bottom:14px;">
+      <button type="button" class="mac-tab-btn active" id="tabInsumosCompras" onclick="mudarAbaInsumos('compras')">
+        🧾 Compras &amp; Gastos
+      </button>
+      <button type="button" class="mac-tab-btn" id="tabInsumosCustos" onclick="mudarAbaInsumos('custos')">
+        🧪 Custos de Bases &amp; Produção
+      </button>
     </div>
 
-    <button type="button" class="btn-exportar" onclick="exportarInsumosCSV()" style="margin-bottom:12px;">📥 Exportar Insumos e Gastos (CSV)</button>
+    <div id="painelInsumosCompras">
+      <button type="button" class="btn-add-cupom" onclick="abrirModalNovoInsumo()" style="background: linear-gradient(180deg, var(--dourado-claro), var(--dourado));">
+        ➕ Registrar Nova Compra / Gastos
+      </button>
 
-    <div id="lista-insumos"></div>
+      <div class="insumos-resumo-grid" id="insumosResumoGrid"></div>
+
+      <div class="insumos-progresso-box" id="insumosProgressoBox" style="display:none;"></div>
+
+      <div class="insumos-cat-grid" id="insumosCatGrid"></div>
+
+      <input type="search" id="busca-insumo" class="mac-search" placeholder="🔍 Buscar por item, fornecedor, categoria ou anotação..." oninput="renderizarInsumos()">
+
+      <div class="periodo-filtros" style="margin-bottom:12px;">
+        <span class="filtro-grupo-lbl">Período:</span>
+        <button type="button" class="periodo-btn insumo-per-btn active" data-periodo="todos" onclick="mudarPeriodoInsumo('todos', this)">Todo período</button>
+        <button type="button" class="periodo-btn insumo-per-btn" data-periodo="mes" onclick="mudarPeriodoInsumo('mes', this)">Este mês</button>
+        <button type="button" class="periodo-btn insumo-per-btn" data-periodo="30dias" onclick="mudarPeriodoInsumo('30dias', this)">Últimos 30 dias</button>
+      </div>
+
+      <button type="button" class="btn-exportar" onclick="exportarInsumosCSV()" style="margin-bottom:12px;">📥 Exportar Insumos e Gastos (CSV)</button>
+
+      <div id="lista-insumos"></div>
+    </div>
+
+    <div id="painelInsumosCustos" style="display:none;"></div>
   </div>
 </div>
 
@@ -1187,21 +1259,45 @@
         <div class="input-group">
           <label>Concentração (%) *</label>
           <div class="mac-input-sufixo">
-            <input type="text" id="macConcentracao" placeholder="Ex: 30" maxlength="8" oninput="this.value=this.value.replace(/[^0-9.,]/g,'')">
+            <input type="text" id="macConcentracao" placeholder="Ex: 30" maxlength="8" oninput="this.value=this.value.replace(/[^0-9.,]/g,''); atualizarPreviewCustoMac();">
             <span>%</span>
           </div>
         </div>
         <div class="input-group">
           <label>Volume / Quantidade *</label>
-          <input type="text" id="macVolumeLote" placeholder="Ex: 100ml ou 50g" maxlength="30" autocomplete="off">
+          <input type="text" id="macVolumeLote" placeholder="Ex: 100ml ou 50g" maxlength="30" autocomplete="off" oninput="atualizarPreviewCustoMac()">
         </div>
       </div>
 
-      <div class="input-group" style="margin-bottom: 0;">
+      <div class="input-group">
         <label>Manipulado por *</label>
         <div class="mac-pill-grupo" id="macManipuladoGrupo">
           <div class="mac-pill-opcao" data-val="peso" onclick="selecionarPillMac('manipulado', 'peso')">⚖️ Por Peso</div>
           <div class="mac-pill-opcao" data-val="volume" onclick="selecionarPillMac('manipulado', 'volume')">💧 Por Volume</div>
+        </div>
+      </div>
+
+      <div class="grid-inputs" style="margin-bottom:0;">
+        <div class="input-group" style="margin-bottom:0;">
+          <label>Essência dos Insumos (opcional)</label>
+          <select id="macEssenciaInsumo" onchange="onChangeMacEssenciaInsumo()">
+            <option value="">Selecionar compra de essência...</option>
+          </select>
+        </div>
+        <div class="input-group" style="margin-bottom:0;">
+          <label>Custo Essência (R$/ml)</label>
+          <input type="text" id="macEssenciaCustoMl" placeholder="Ex: 0,85" maxlength="14" inputmode="decimal" oninput="onInputMacEssenciaCustoMl(this)">
+        </div>
+      </div>
+
+      <div class="essencia-helper-box">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:5px;">
+          <span style="font-size:0.66rem; color:#aaa;">🧮 Calcular R$/ml rápido (se não estiver em Insumos):</span>
+        </div>
+        <div class="essencia-helper-grid">
+          <input type="text" id="macEssCalcValor" placeholder="Valor pago (R$)" inputmode="numeric" oninput="mascaraMoeda(this)">
+          <input type="number" id="macEssCalcMl" min="1" step="0.1" placeholder="Qtd (ml)">
+          <button type="button" onclick="aplicarCalcEssenciaMac()">Aplicar</button>
         </div>
       </div>
     </div>
@@ -1245,6 +1341,8 @@
         <div id="macIngredientesCustom"></div>
         <button type="button" class="btn-mac-ing-add" onclick="adicionarIngredienteMac()">+ Adicionar ingrediente</button>
       </div>
+
+      <div id="macPreviewCustoCatalogo" class="mac-custo-preview-box" style="display:none;"></div>
     </div>
 
     <div class="mac-form-secao">
@@ -1494,6 +1592,8 @@
   </div>
 </div>
 
+<datalist id="listaNomesInsumos"></datalist>
+
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-app.js";
   import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.1/firebase-auth.js";
@@ -1561,6 +1661,7 @@
   let todosCuponsAdmin = [];
   let todosMacAdmin = [];
   let todosInsumosAdmin = [];
+  let custosConfigAdmin = null;
   let vendasAtivasAdmin = true;
   let unsubListeners = [];
 
@@ -1576,12 +1677,18 @@
   let tipoDescontoAtual = 'percentual';
   let macEmEdicao = null;
   let abaMac = 'ativos';
+  let abaInsumos = 'compras';
   let insumoEmEdicao = null;
   let insumoCatFiltro = 'todas';
   let insumoPeriodoFiltro = 'todos';
   let insumoItensDraft = [];
   let insumoPagamentoSel = 'pix';
   let insumoCartaoModSel = 'avista';
+  let macEssenciaModoSel = 'auto';
+  let simBaseSel = 'turbo-nickson-v2';
+  let simConcSel = '30';
+  let simEssenciaKey = '';
+  let simEssenciaMlManual = 0;
 
   /* ============================================================
      UTILITÁRIOS DE SEGURANÇA, TEXTO E MOEDA
@@ -2024,6 +2131,7 @@
       carregarCupons();
       carregarMac();
       carregarInsumos();
+      carregarCustosProducao();
     } else {
       imgbbApiKey = '';
       atualizarStatusImgbbUI();
@@ -2146,6 +2254,7 @@
     macOrigemId.value = '';
     const macBanner = document.getElementById('mac-origem-banner');
     if (macBanner) { macBanner.style.display = 'none'; macBanner.innerHTML = ''; }
+    atualizarMargensFormPerfume();
     formTitulo.innerText = "Adicionar Novo Perfume";
     btnSubmit.innerText = "Salvar no Catálogo";
     btnCancelarEdit.style.display = 'none';
@@ -2192,6 +2301,7 @@
     btnCancelarEdit.style.display = 'block';
 
     abrirSecao('form');
+    atualizarMargensFormPerfume();
   };
 
   window.duplicarPerfume = function(id) {
@@ -3604,12 +3714,21 @@
     const opcoes = BASES_MAC.slice();
     const legadoSel = BASES_MAC_LEGADO.find(b => b.id === macBaseSel);
     if (legadoSel) opcoes.unshift(legadoSel);
-    cont.innerHTML = opcoes.map(b => `
-      <div class="mac-base-opcao ${b.id === macBaseSel ? 'selecionada' : ''}" onclick="selecionarBaseMac('${b.id}')">
-        <strong>${esc(b.nome)}</strong>
-        <small>${esc(b.detalhes)}</small>
-      </div>
-    `).join('');
+    cont.innerHTML = opcoes.map(b => {
+      let custoTag = '';
+      if (b.id !== 'propria' && typeof calcularCustoBaseMac === 'function') {
+        const cb = calcularCustoBaseMac(b.id);
+        if (cb && cb.custoPorMl > 0) {
+          custoTag = `<span style="float:right; font-size:0.7rem; color:#25D366; font-weight:800;">💰 ${esc(fmtMl(cb.custoPorMl))} (${esc(fmt(cb.custoPor100ml))}/100ml)</span>`;
+        }
+      }
+      return `
+        <div class="mac-base-opcao ${b.id === macBaseSel ? 'selecionada' : ''}" onclick="selecionarBaseMac('${b.id}')">
+          <strong>${custoTag}${esc(b.nome)}</strong>
+          <small>${esc(b.detalhes)}</small>
+        </div>
+      `;
+    }).join('');
   }
 
   window.selecionarBaseMac = function(id) {
@@ -3626,6 +3745,7 @@
     } else {
       grupoCustom.style.display = 'none';
     }
+    if (typeof atualizarPreviewCustoMac === 'function') atualizarPreviewCustoMac();
   };
 
   window.adicionarIngredienteMac = function(nome = '', pct = '') {
@@ -3634,9 +3754,9 @@
     const div = document.createElement('div');
     div.className = 'mac-ing-linha';
     div.innerHTML = `
-      <input type="text" class="mac-ing-nome" maxlength="50" placeholder="Ingrediente (ex: Álcool 96)" value="${esc(nome)}">
-      <input type="number" class="mac-ing-pct" min="0" max="100" step="0.1" placeholder="%" value="${esc(pct)}">
-      <button type="button" class="btn-mac-ing-rem" onclick="this.parentElement.remove()">×</button>
+      <input type="text" class="mac-ing-nome" maxlength="50" placeholder="Ingrediente (ex: Álcool 96)" value="${esc(nome)}" oninput="atualizarPreviewCustoMac()">
+      <input type="number" class="mac-ing-pct" min="0" max="100" step="0.1" placeholder="%" value="${esc(pct)}" oninput="atualizarPreviewCustoMac()">
+      <button type="button" class="btn-mac-ing-rem" onclick="this.parentElement.remove(); atualizarPreviewCustoMac();">×</button>
     `;
     cont.appendChild(div);
   };
@@ -3925,7 +4045,11 @@
     const macBanner = document.getElementById('mac-origem-banner');
     if (macBanner) {
       const loteTxt = m.numeroLote ? `<strong>${esc(m.numeroLote)}</strong> · ` : '';
-      macBanner.innerHTML = `⏳ Lote vinculado à maceração: ${loteTxt}<strong>${esc(capitalizeWords(m.nome || ''))}</strong>. Ao salvar no catálogo, este lote será registrado automaticamente no <strong>Histórico de Maceração</strong>.`;
+      const custoRes = typeof calcularCustoPerfumeCatalogo === 'function' ? calcularCustoPerfumeCatalogo(m) : null;
+      const resumoCustos = (custoRes && (custoRes.tamanhos[30].total > 0 || custoRes.tamanhos[50].total > 0 || custoRes.tamanhos[100].total > 0))
+        ? `<div style="margin-top:6px; padding-top:6px; border-top:1px dashed rgba(212,175,55,0.35); color:#25D366; font-weight:700;">💰 Custo estimado: 30ml <strong>${fmt(custoRes.tamanhos[30].total)}</strong> · 50ml <strong>${fmt(custoRes.tamanhos[50].total)}</strong> · 100ml <strong>${fmt(custoRes.tamanhos[100].total)}</strong></div>`
+        : '';
+      macBanner.innerHTML = `⏳ Lote vinculado à maceração: ${loteTxt}<strong>${esc(capitalizeWords(m.nome || ''))}</strong>. Ao salvar no catálogo, este lote será registrado automaticamente no <strong>Histórico de Maceração</strong>.${resumoCustos}`;
       macBanner.style.display = 'block';
     }
     document.getElementById('nome').value = capitalizeWords(m.nome || '');
@@ -3938,6 +4062,7 @@
     formTitulo.innerText = "Incluir Lote no Catálogo";
     btnCancelarEdit.style.display = 'block';
     abrirSecao('form');
+    atualizarMargensFormPerfume();
     mostrarMsg("Complete preços e notas da vitrine para finalizar o cadastro.", "sucesso");
   };
 
@@ -4008,6 +4133,12 @@
     else if (m.resultado === 'reprovado') tags.push(`<span class="mac-tag red">❌ Reprovado</span>`);
     if (m.notaMedia > 0) tags.push(`<span class="mac-tag gold">⭐ ${Number(m.notaMedia).toFixed(1)}/10</span>`);
     if (m.compartilhada) tags.push(`<span class="mac-tag blue">🔗 Link ativo</span>`);
+    if (typeof calcularCustoPerfumeCatalogo === 'function') {
+      const custoRes = calcularCustoPerfumeCatalogo(m);
+      if (custoRes && (custoRes.baseInfo.custoPorMl > 0 || custoRes.essenciaMl > 0)) {
+        tags.push(`<span class="mac-tag green">💰 30ml: ${fmt(custoRes.tamanhos[30].total)} · 50ml: ${fmt(custoRes.tamanhos[50].total)} · 100ml: ${fmt(custoRes.tamanhos[100].total)}</span>`);
+      }
+    }
     return tags.length ? `<div class="mac-tags-row">${tags.join('')}</div>` : '';
   }
 
@@ -4214,6 +4345,12 @@
     document.getElementById('macCasaEssencia').value = '';
     document.getElementById('macConcentracao').value = '';
     document.getElementById('macVolumeLote').value = '';
+    macEssenciaModoSel = 'auto';
+    if (typeof popularSelectEssenciasMac === 'function') popularSelectEssenciasMac('');
+    document.getElementById('macEssenciaInsumo').value = '';
+    document.getElementById('macEssenciaCustoMl').value = '';
+    document.getElementById('macEssCalcValor').value = '';
+    document.getElementById('macEssCalcMl').value = '';
     document.getElementById('macTipoOnde').value = '';
     document.getElementById('macLinkSite').value = '';
     document.getElementById('macNomeVendedor').value = '';
@@ -4248,6 +4385,7 @@
     document.getElementById('macFeedback').value = '';
     document.getElementById('modalMacTitulo').innerText = '⏳ Novo Perfume em Maceração';
     document.getElementById('btnSalvarMac').innerText = 'Salvar';
+    if (typeof atualizarPreviewCustoMac === 'function') atualizarPreviewCustoMac();
   }
 
   function preencherModalMacComDados(m, modoDuplicar = false) {
@@ -4271,6 +4409,11 @@
     document.getElementById('macCasaEssencia').value = m.casaEssencia || '';
     document.getElementById('macConcentracao').value = m.concentracao || '';
     document.getElementById('macVolumeLote').value = m.volumeLote || '';
+    macEssenciaModoSel = m.essenciaModoCusto === 'manual' ? 'manual' : 'auto';
+    if (typeof popularSelectEssenciasMac === 'function') popularSelectEssenciasMac(m.essenciaInsumoKey || '');
+    document.getElementById('macEssenciaInsumo').value = m.essenciaInsumoKey || '';
+    const essValResolvido = typeof resolverCustoEssenciaMac === 'function' ? resolverCustoEssenciaMac(m) : Number(m.essenciaCustoMl || 0);
+    document.getElementById('macEssenciaCustoMl').value = essValResolvido > 0 ? String(essValResolvido.toFixed(4)).replace(/\.?0+$/, '').replace('.', ',') : '';
 
     document.getElementById('macTipoOnde').value = m.tipoOnde || '';
     toggleMacOndeEncontrar();
@@ -4314,6 +4457,7 @@
     toggleMacAvaliacaoNotas();
 
     document.getElementById('macFeedback').value = modoDuplicar ? '' : (m.feedback || '');
+    if (typeof atualizarPreviewCustoMac === 'function') atualizarPreviewCustoMac();
   }
 
   window.abrirModalNovaMac = function() {
@@ -4427,6 +4571,10 @@
     btn.disabled = true;
     btn.innerText = macEmEdicao ? "Salvando..." : "Criando...";
 
+    const essenciaInsumoKey = document.getElementById('macEssenciaInsumo')?.value || '';
+    const essenciaCustoMlRaw = parseFloat(String(document.getElementById('macEssenciaCustoMl')?.value || '').replace(',', '.'));
+    const essenciaCustoMl = (!isNaN(essenciaCustoMlRaw) && essenciaCustoMlRaw > 0) ? Number(essenciaCustoMlRaw.toFixed(4)) : 0;
+
     try {
       const dados = {
         nome: capitalizeWords(nome),
@@ -4440,6 +4588,9 @@
         casaEssencia,
         concentracao,
         volumeLote,
+        essenciaInsumoKey,
+        essenciaCustoMl,
+        essenciaModoCusto: macEssenciaModoSel === 'manual' ? 'manual' : 'auto',
         tipoOnde,
         linkSite,
         nomeVendedor: tipoOnde === 'vendedor' ? nomeVendedor : '',
@@ -4677,6 +4828,8 @@
         ${formulaHtml}
       </div>
 
+      ${typeof renderBlocoCustoFichaMac === 'function' ? renderBlocoCustoFichaMac(m) : ''}
+
       <div class="mac-ficha-bloco">
         <h4>🌿 Notas Olfativas</h4>
         ${notasOlfHtml}
@@ -4882,7 +5035,7 @@
   };
 
   /* ============================================================
-     INSUMOS, CUSTOS & INVESTIMENTOS (COMPRAS MULTI-ITENS)
+     INSUMOS, CUSTOS DAS BASES & CUSTO DE PRODUÇÃO (30ml/50ml/100ml)
      ============================================================ */
   const CATEGORIAS_INSUMO_ITEM = [
     { id: 'essencia', label: '🧪 Essências', curto: 'Essências' },
@@ -4896,6 +5049,971 @@
     ...CATEGORIAS_INSUMO_ITEM,
     { id: 'frete', label: '🚚 Frete / Logística', curto: 'Frete' }
   ];
+
+  const INGREDIENTES_BASE_PADRAO = [
+    { slug: 'alcool-96-gl', nome: 'Álcool 96 GL', keywords: [['alcool']] },
+    { slug: 'agua-deionizada', nome: 'Água Deionizada', keywords: [['agua', 'deionizada'], ['agua', 'destilada'], ['agua', 'desmineralizada']] },
+    { slug: 'propanediol-propilenoglicol', nome: 'Propanediol (Propilenoglicol)', keywords: [['propanediol'], ['propilenoglicol'], ['propileno']] },
+    { slug: 'iso-e-super', nome: 'Iso-e Super', keywords: [['iso', 'super'], ['isoesuper']] },
+    { slug: 'ambroxan-10', nome: 'Ambroxan 10%', keywords: [['ambroxan']] },
+    { slug: 'blend-turbo', nome: 'Blend Turbo', keywords: [['blend', 'turbo'], ['blend']] }
+  ];
+
+  const EMBALAGENS_PADRAO_SLOTS = [
+    { key: 'frasco30', nome: '🍾 Vidro / Frasco 30ml', cats: ['frasco', 'embalagem'], keywords: [['frasco', '30'], ['vidro', '30'], ['30ml'], ['30 ml']] },
+    { key: 'frasco50', nome: '🍾 Vidro / Frasco 50ml', cats: ['frasco', 'embalagem'], keywords: [['frasco', '50'], ['vidro', '50'], ['50ml'], ['50 ml']] },
+    { key: 'frasco100', nome: '🍾 Vidro / Frasco 100ml', cats: ['frasco', 'embalagem'], keywords: [['frasco', '100'], ['vidro', '100'], ['100ml'], ['100 ml']] },
+    { key: 'caixa', nome: '📦 Caixa do Perfume', cats: ['embalagem', 'frasco', 'outros'], keywords: [['caixa'], ['cartucho']] },
+    { key: 'etiqueta', nome: '🏷️ Etiqueta do Vidro', cats: ['embalagem', 'outros'], keywords: [['etiqueta'], ['rotulo'], ['adesivo']] }
+  ];
+
+  function criarConfigCustosPadrao() {
+    const ingredientesBase = {};
+    INGREDIENTES_BASE_PADRAO.forEach(ing => {
+      ingredientesBase[ing.slug] = { itemKey: '', custoManualMl: 0, modo: 'auto' };
+    });
+    const embalagens = {};
+    EMBALAGENS_PADRAO_SLOTS.forEach(slot => {
+      embalagens[slot.key] = { itemKey: '', custoManualUn: 0, modo: 'auto' };
+    });
+    return {
+      ratearFreteDesconto: true,
+      ingredientesBase,
+      embalagens
+    };
+  }
+
+  function garantirConfigCustos() {
+    const basePadrao = criarConfigCustosPadrao();
+    if (!custosConfigAdmin || typeof custosConfigAdmin !== 'object') {
+      custosConfigAdmin = basePadrao;
+      return custosConfigAdmin;
+    }
+    custosConfigAdmin.ratearFreteDesconto = custosConfigAdmin.ratearFreteDesconto !== false;
+    custosConfigAdmin.ingredientesBase = { ...basePadrao.ingredientesBase, ...(custosConfigAdmin.ingredientesBase || {}) };
+    custosConfigAdmin.embalagens = { ...basePadrao.embalagens, ...(custosConfigAdmin.embalagens || {}) };
+    return custosConfigAdmin;
+  }
+
+  function normalizarSlug(s) {
+    return normalizarTexto(s).replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+  }
+
+  function fmtMl(v) {
+    const n = Number(v || 0);
+    if (n <= 0) return 'R$ 0,00/ml';
+    const d4 = Number(n.toFixed(4));
+    let dec = 4;
+    if (Math.abs(d4 - Number(n.toFixed(2))) < 0.0001) dec = 2;
+    else if (Math.abs(d4 - Number(n.toFixed(3))) < 0.0001) dec = 3;
+    return 'R$ ' + n.toFixed(dec).replace('.', ',') + '/ml';
+  }
+
+  function parseQuantidadeInsumo(texto, categoria = '') {
+    const raw = String(texto || '').trim();
+    if (!raw) return null;
+    const limpo = normalizarTexto(raw).replace(/,/g, '.');
+
+    let mult = 1;
+    let resto = limpo;
+    const multMatch = limpo.match(/^(\d+(?:\.\d+)?)\s*[x\*]\s*(.+)$/i);
+    if (multMatch) {
+      const mVal = parseFloat(multMatch[1]);
+      if (!isNaN(mVal) && mVal > 0) {
+        mult = mVal;
+        resto = multMatch[2].trim();
+      }
+    }
+
+    const numMatch = resto.match(/(\d+(?:\.\d+)?)\s*([a-z]+)?/i);
+    if (!numMatch) return null;
+    const num = parseFloat(numMatch[1]);
+    if (isNaN(num) || num <= 0) return null;
+    const totalNum = num * mult;
+    const un = (numMatch[2] || '').toLowerCase();
+
+    if (/^(ml|mililitro|mililitros)$/.test(un)) {
+      return { qtdBase: totalNum, tipo: 'volume', unidade: 'ml', aproxPeso: false };
+    }
+    if (/^(l|lt|lts|litro|litros)$/.test(un)) {
+      return { qtdBase: totalNum * 1000, tipo: 'volume', unidade: 'ml', aproxPeso: false };
+    }
+    if (/^(g|gr|grama|gramas)$/.test(un)) {
+      return { qtdBase: totalNum, tipo: 'peso', unidade: 'g', aproxPeso: true };
+    }
+    if (/^(kg|kilo|kilos|quilo|quilos)$/.test(un)) {
+      return { qtdBase: totalNum * 1000, tipo: 'peso', unidade: 'g', aproxPeso: true };
+    }
+    if (/^(un|und|unid|unidade|unidades|pc|pcs|frasco|frascos|vidro|vidros|cx|caixa|caixas|etiqueta|etiquetas|folha|folhas|rolo|rolos|valvula|valvulas|tampa|tampas)$/.test(un)) {
+      return { qtdBase: totalNum, tipo: 'unidade', unidade: 'un', aproxPeso: false };
+    }
+    if (!un && (categoria === 'frasco' || categoria === 'embalagem' || categoria === 'equipamento')) {
+      return { qtdBase: totalNum, tipo: 'unidade', unidade: 'un', aproxPeso: false };
+    }
+    return null;
+  }
+
+  function construirIndiceItensInsumo() {
+    const cfg = garantirConfigCustos();
+    const mapa = new Map();
+
+    todosInsumosAdmin.forEach(compra => {
+      const { itens, subtotalItens, total } = calcularTotaisCompra(compra);
+      const fator = (cfg.ratearFreteDesconto && subtotalItens > 0) ? (total / subtotalItens) : 1;
+      const d = dataInsumoObj(compra);
+      const dataStr = (d && !isNaN(d.getTime())) ? d.toLocaleDateString('pt-BR', { timeZone: 'UTC' }) : '';
+
+      itens.forEach(it => {
+        const key = normalizarTexto(it.nome);
+        if (!key) return;
+        const parsed = parseQuantidadeInsumo(it.quantidade, it.categoria);
+        if (!parsed || parsed.qtdBase <= 0) return;
+
+        const custoEfetivo = Number(it.valor || 0) * fator;
+        const custoUnit = custoEfetivo / parsed.qtdBase;
+        if (custoUnit <= 0) return;
+
+        if (!mapa.has(key)) {
+          mapa.set(key, {
+            itemKey: key,
+            nome: it.nome,
+            categoria: it.categoria,
+            quantidade: it.quantidade,
+            valorItem: Number(it.valor || 0),
+            custoEfetivo,
+            tipo: parsed.tipo,
+            unidade: parsed.unidade,
+            aproxPeso: parsed.aproxPeso,
+            custoUnit,
+            fornecedor: compra.fornecedor || '',
+            dataStr
+          });
+        }
+      });
+    });
+
+    return {
+      mapa,
+      lista: Array.from(mapa.values())
+    };
+  }
+
+  function textoCorrespondeKeywords(textoNorm, keywordGroups) {
+    return keywordGroups.some(grupo => grupo.every(k => textoNorm.includes(k)));
+  }
+
+  function listarTodosIngredientesBaseConhecidos() {
+    const mapa = new Map();
+    INGREDIENTES_BASE_PADRAO.forEach(ing => {
+      mapa.set(ing.slug, { ...ing, custom: false });
+    });
+    todosMacAdmin.forEach(m => {
+      if (m.baseId === 'propria' && Array.isArray(m.ingredientesCustom)) {
+        m.ingredientesCustom.forEach(i => {
+          const nome = String(i.nome || '').trim();
+          const slug = normalizarSlug(nome);
+          if (slug && !mapa.has(slug)) {
+            mapa.set(slug, { slug, nome, keywords: [[normalizarTexto(nome)]], custom: true });
+          }
+        });
+      }
+    });
+    return Array.from(mapa.values());
+  }
+
+  function resolverCustoIngredienteBase(slug, nomeDisplay, indice = null) {
+    const cfg = garantirConfigCustos();
+    const { mapa, lista } = indice || construirIndiceItensInsumo();
+    const reg = cfg.ingredientesBase[slug] || { itemKey: '', custoManualMl: 0, modo: 'auto' };
+    const manual = Number(reg.custoManualMl || 0);
+
+    if (reg.modo === 'manual') {
+      return {
+        custoMl: manual > 0 ? manual : 0,
+        origem: manual > 0 ? 'manual' : 'sem-custo',
+        itemInfo: null,
+        reg
+      };
+    }
+
+    const liquidos = lista.filter(x => x.tipo === 'volume' || x.tipo === 'peso');
+    if (reg.itemKey && mapa.has(reg.itemKey)) {
+      const info = mapa.get(reg.itemKey);
+      if (info.tipo === 'volume' || info.tipo === 'peso') {
+        return { custoMl: info.custoUnit, origem: 'vinculado', itemInfo: info, reg };
+      }
+    }
+
+    const padrao = INGREDIENTES_BASE_PADRAO.find(i => i.slug === slug);
+    const kwGroups = padrao ? padrao.keywords : [[normalizarTexto(nomeDisplay || slug)]];
+    const auto = liquidos.find(x =>
+      (x.categoria === 'base' || x.categoria === 'outros') && textoCorrespondeKeywords(x.itemKey, kwGroups)
+    ) || liquidos.find(x => textoCorrespondeKeywords(x.itemKey, kwGroups));
+
+    if (auto) {
+      return { custoMl: auto.custoUnit, origem: 'auto', itemInfo: auto, reg };
+    }
+
+    if (manual > 0) {
+      return { custoMl: manual, origem: 'manual-fallback', itemInfo: null, reg };
+    }
+    return { custoMl: 0, origem: 'sem-custo', itemInfo: null, reg };
+  }
+
+  function extrairFormulaBaseMac(baseId, ingredientesCustom = null) {
+    if (baseId === 'propria') {
+      const arr = Array.isArray(ingredientesCustom) ? ingredientesCustom : [];
+      return arr
+        .map(i => {
+          const nome = String(i.nome || '').trim();
+          const pct = parseFloat(i.pct);
+          return (nome && !isNaN(pct) && pct > 0) ? { nome, pct, slug: normalizarSlug(nome) } : null;
+        })
+        .filter(Boolean);
+    }
+    const baseObj = buscarBaseMacPorId(baseId);
+    if (!baseObj || !baseObj.detalhes) return [];
+    return baseObj.detalhes
+      .split('\n')
+      .map(linha => {
+        const m = linha.trim().match(/^([0-9]+(?:[.,][0-9]+)?)\s*%\s+(.+)$/);
+        if (!m) return null;
+        const pct = parseFloat(m[1].replace(',', '.'));
+        const nome = m[2].trim();
+        return { pct, nome, slug: normalizarSlug(nome) };
+      })
+      .filter(Boolean);
+  }
+
+  function calcularCustoBaseMac(baseId, ingredientesCustom = null, indice = null) {
+    const baseObj = baseId === 'propria'
+      ? { id: 'propria', nome: '⭐ Base Própria (personalizada)' }
+      : buscarBaseMacPorId(baseId);
+    const linhasFormula = extrairFormulaBaseMac(baseId, ingredientesCustom);
+    const idx = indice || construirIndiceItensInsumo();
+
+    let custoPorMl = 0;
+    let faltando = 0;
+    const detalhesLinhas = linhasFormula.map(l => {
+      const res = resolverCustoIngredienteBase(l.slug, l.nome, idx);
+      const contribMl = (l.pct / 100) * res.custoMl;
+      if (res.custoMl <= 0) faltando++;
+      custoPorMl += contribMl;
+      return {
+        ...l,
+        custoIngMl: res.custoMl,
+        contribMl,
+        contrib100ml: contribMl * 100,
+        origem: res.origem
+      };
+    });
+
+    return {
+      baseId,
+      baseNome: baseObj ? (baseObj.nomeFicha || baseObj.nome) : 'Base não selecionada',
+      custoPorMl,
+      custoPor100ml: custoPorMl * 100,
+      custoPorLitro: custoPorMl * 1000,
+      detalhesLinhas,
+      faltando
+    };
+  }
+
+  function resolverCustoEmbalagem(slotKey, indice = null) {
+    const cfg = garantirConfigCustos();
+    const { mapa, lista } = indice || construirIndiceItensInsumo();
+    const slot = EMBALAGENS_PADRAO_SLOTS.find(s => s.key === slotKey);
+    const reg = cfg.embalagens[slotKey] || { itemKey: '', custoManualUn: 0, modo: 'auto' };
+    const manual = Number(reg.custoManualUn || 0);
+
+    if (reg.modo === 'manual') {
+      return { custoUn: manual > 0 ? manual : 0, origem: manual > 0 ? 'manual' : 'sem-custo', itemInfo: null, reg };
+    }
+
+    const unitarios = lista.filter(x => x.tipo === 'unidade');
+    if (reg.itemKey && mapa.has(reg.itemKey)) {
+      const info = mapa.get(reg.itemKey);
+      if (info.tipo === 'unidade') {
+        return { custoUn: info.custoUnit, origem: 'vinculado', itemInfo: info, reg };
+      }
+    }
+
+    if (slot) {
+      const auto = unitarios.find(x =>
+        slot.cats.includes(x.categoria) && textoCorrespondeKeywords(x.itemKey, slot.keywords)
+      ) || unitarios.find(x => textoCorrespondeKeywords(x.itemKey, slot.keywords));
+      if (auto) {
+        return { custoUn: auto.custoUnit, origem: 'auto', itemInfo: auto, reg };
+      }
+    }
+
+    if (manual > 0) {
+      return { custoUn: manual, origem: 'manual-fallback', itemInfo: null, reg };
+    }
+    return { custoUn: 0, origem: 'sem-custo', itemInfo: null, reg };
+  }
+
+  function resolverCustoEssenciaMac(m, indice = null) {
+    const { mapa } = indice || construirIndiceItensInsumo();
+    const key = normalizarTexto(m?.essenciaInsumoKey || '');
+    if (m?.essenciaModoCusto !== 'manual' && key && mapa.has(key)) {
+      const info = mapa.get(key);
+      if (info.tipo === 'volume' || info.tipo === 'peso') return info.custoUnit;
+    }
+    return Number(m?.essenciaCustoMl || 0);
+  }
+
+  function calcularCustoPerfumeCatalogo(params, indice = null) {
+    const idx = indice || construirIndiceItensInsumo();
+    const concPct = Math.max(0, Math.min(100, parseFloat(String(params?.concentracao || params?.concentracaoPct || 0).replace(',', '.')) || 0));
+    const essenciaMl = params?.essenciaMlManual != null
+      ? Number(params.essenciaMlManual || 0)
+      : resolverCustoEssenciaMac(params, idx);
+
+    const baseInfo = params?.baseId
+      ? calcularCustoBaseMac(params.baseId, params.ingredientesCustom, idx)
+      : { baseId: '', baseNome: 'Base não selecionada', custoPorMl: 0, custoPor100ml: 0, custoPorLitro: 0, detalhesLinhas: [], faltando: 0 };
+
+    const emb = {
+      frasco30: resolverCustoEmbalagem('frasco30', idx),
+      frasco50: resolverCustoEmbalagem('frasco50', idx),
+      frasco100: resolverCustoEmbalagem('frasco100', idx),
+      caixa: resolverCustoEmbalagem('caixa', idx),
+      etiqueta: resolverCustoEmbalagem('etiqueta', idx)
+    };
+
+    const tamanhos = {};
+    [30, 50, 100].forEach(tam => {
+      const volEss = tam * (concPct / 100);
+      const volBase = tam * (1 - concPct / 100);
+      const custoEss = volEss * essenciaMl;
+      const custoBase = volBase * baseInfo.custoPorMl;
+      const custoLiquido = custoEss + custoBase;
+      const custoFrasco = emb[`frasco${tam}`].custoUn;
+      const custoCaixa = emb.caixa.custoUn;
+      const custoEtiqueta = emb.etiqueta.custoUn;
+      const custoEmbalagem = custoFrasco + custoCaixa + custoEtiqueta;
+      const total = custoLiquido + custoEmbalagem;
+      tamanhos[tam] = {
+        tam,
+        volEss,
+        volBase,
+        custoEss,
+        custoBase,
+        custoLiquido,
+        custoFrasco,
+        custoCaixa,
+        custoEtiqueta,
+        custoEmbalagem,
+        total
+      };
+    });
+
+    const parsedLote = parseQuantidadeInsumo(params?.volumeLote || '', 'base');
+    let custoLote = null;
+    if (parsedLote && (parsedLote.tipo === 'volume' || parsedLote.tipo === 'peso') && concPct > 0) {
+      const volLote = parsedLote.qtdBase;
+      const volEssLote = volLote * (concPct / 100);
+      const volBaseLote = volLote * (1 - concPct / 100);
+      custoLote = {
+        volumeMl: volLote,
+        volEssLote,
+        volBaseLote,
+        custoEssLote: volEssLote * essenciaMl,
+        custoBaseLote: volBaseLote * baseInfo.custoPorMl,
+        totalLiquido: volEssLote * essenciaMl + volBaseLote * baseInfo.custoPorMl
+      };
+    }
+
+    const faltas = [];
+    if (!params?.baseId) faltas.push('selecione uma base');
+    else if (baseInfo.faltando > 0) faltas.push(`${baseInfo.faltando} ingrediente(s) da base sem preço`);
+    if (concPct <= 0) faltas.push('informe a % de essência');
+    if (essenciaMl <= 0) faltas.push('custo da essência (R$/ml)');
+    if (emb.frasco30.custoUn <= 0 || emb.frasco50.custoUn <= 0 || emb.frasco100.custoUn <= 0) faltas.push('algum frasco sem preço');
+    if (emb.caixa.custoUn <= 0) faltas.push('caixa sem preço');
+    if (emb.etiqueta.custoUn <= 0) faltas.push('etiqueta sem preço');
+
+    return {
+      concPct,
+      essenciaMl,
+      baseInfo,
+      emb,
+      tamanhos,
+      custoLote,
+      faltas
+    };
+  }
+
+  function renderCardsSimulacao3050100(custoRes) {
+    return `<div class="custo-sim-grid">
+      ${[30, 50, 100].map(tam => {
+        const d = custoRes.tamanhos[tam];
+        return `
+          <div class="custo-sim-card">
+            <div class="custo-sim-card-head">
+              <span>${tam} ml</span>
+              <strong>${fmt(d.total)}</strong>
+            </div>
+            <div class="custo-sim-det">
+              <div><span>Essência (${d.volEss.toFixed(1).replace('.', ',')}ml)</span><span>${fmt(d.custoEss)}</span></div>
+              <div><span>Base (${d.volBase.toFixed(1).replace('.', ',')}ml)</span><span>${fmt(d.custoBase)}</span></div>
+              <div><span>Frasco ${tam}ml</span><span>${fmt(d.custoFrasco)}</span></div>
+              <div><span>Caixa</span><span>${fmt(d.custoCaixa)}</span></div>
+              <div><span>Etiqueta</span><span>${fmt(d.custoEtiqueta)}</span></div>
+            </div>
+          </div>
+        `;
+      }).join('')}
+    </div>`;
+  }
+
+  function carregarCustosProducao() {
+    const unsub = onSnapshot(doc(db, "config", "custos_producao"), (snap) => {
+      custosConfigAdmin = snap.exists() ? snap.data() : criarConfigCustosPadrao();
+      garantirConfigCustos();
+      if (document.getElementById('section-insumos')?.classList.contains('active') && abaInsumos === 'custos') {
+        renderizarCustosProducao();
+      }
+      if (document.getElementById('section-maceracao')?.classList.contains('active')) {
+        renderizarMac();
+      }
+      if (document.getElementById('modalMac')?.classList.contains('ativo')) {
+        renderBasesMac();
+        atualizarPreviewCustoMac();
+      }
+      if (document.getElementById('section-form')?.classList.contains('active')) {
+        atualizarMargensFormPerfume();
+      }
+      if (macFichaAbertaId && document.getElementById('modalMacFicha')?.classList.contains('ativo')) {
+        abrirFichaMac(macFichaAbertaId);
+      }
+    }, (err) => {
+      console.error("Erro config custos:", err);
+      custosConfigAdmin = criarConfigCustosPadrao();
+    });
+    unsubListeners.push(unsub);
+  }
+
+  async function persistirCustosProducao(silencioso = false) {
+    const cfg = garantirConfigCustos();
+    try {
+      await setDoc(doc(db, "config", "custos_producao"), {
+        ...cfg,
+        atualizadoEm: new Date()
+      }, { merge: true });
+      if (!silencioso) mostrarMsg("💾 Configuração de custos salva!", "sucesso");
+    } catch (e) {
+      console.error(e);
+      mostrarMsg("Erro ao salvar configuração de custos.", "erro");
+    }
+  }
+
+  window.mudarAbaInsumos = function(aba) {
+    abaInsumos = aba === 'custos' ? 'custos' : 'compras';
+    document.getElementById('tabInsumosCompras')?.classList.toggle('active', abaInsumos === 'compras');
+    document.getElementById('tabInsumosCustos')?.classList.toggle('active', abaInsumos === 'custos');
+    const pCompras = document.getElementById('painelInsumosCompras');
+    const pCustos = document.getElementById('painelInsumosCustos');
+    if (pCompras) pCompras.style.display = abaInsumos === 'compras' ? 'block' : 'none';
+    if (pCustos) pCustos.style.display = abaInsumos === 'custos' ? 'block' : 'none';
+    if (abaInsumos === 'custos') renderizarCustosProducao();
+    else renderizarInsumos();
+  };
+
+  window.toggleRateioFreteCustos = async function(checked) {
+    const cfg = garantirConfigCustos();
+    cfg.ratearFreteDesconto = Boolean(checked);
+    await persistirCustosProducao(true);
+    renderizarCustosProducao();
+  };
+
+  window.alterarVinculoIngredienteBase = async function(slug, val) {
+    const cfg = garantirConfigCustos();
+    if (!cfg.ingredientesBase[slug]) cfg.ingredientesBase[slug] = { itemKey: '', custoManualMl: 0, modo: 'auto' };
+    if (val === '__manual__') {
+      cfg.ingredientesBase[slug].modo = 'manual';
+    } else {
+      cfg.ingredientesBase[slug].modo = 'auto';
+      cfg.ingredientesBase[slug].itemKey = val;
+    }
+    await persistirCustosProducao(true);
+    renderizarCustosProducao();
+  };
+
+  window.alterarManualIngredienteBase = function(slug, rawVal) {
+    const cfg = garantirConfigCustos();
+    if (!cfg.ingredientesBase[slug]) cfg.ingredientesBase[slug] = { itemKey: '', custoManualMl: 0, modo: 'auto' };
+    const num = parseFloat(String(rawVal || '').replace(',', '.'));
+    if (!isNaN(num) && num > 0) {
+      cfg.ingredientesBase[slug].custoManualMl = num;
+      cfg.ingredientesBase[slug].modo = 'manual';
+    } else {
+      cfg.ingredientesBase[slug].custoManualMl = 0;
+      if (cfg.ingredientesBase[slug].modo === 'manual' && !String(rawVal || '').trim()) {
+        cfg.ingredientesBase[slug].modo = 'auto';
+      }
+    }
+  };
+
+  window.alterarVinculoEmbalagem = async function(slotKey, val) {
+    const cfg = garantirConfigCustos();
+    if (!cfg.embalagens[slotKey]) cfg.embalagens[slotKey] = { itemKey: '', custoManualUn: 0, modo: 'auto' };
+    if (val === '__manual__') {
+      cfg.embalagens[slotKey].modo = 'manual';
+    } else {
+      cfg.embalagens[slotKey].modo = 'auto';
+      cfg.embalagens[slotKey].itemKey = val;
+    }
+    await persistirCustosProducao(true);
+    renderizarCustosProducao();
+  };
+
+  window.alterarManualEmbalagem = function(slotKey, rawVal) {
+    const cfg = garantirConfigCustos();
+    if (!cfg.embalagens[slotKey]) cfg.embalagens[slotKey] = { itemKey: '', custoManualUn: 0, modo: 'auto' };
+    const valNum = moedaParaNumero(rawVal) || 0;
+    if (valNum > 0) {
+      cfg.embalagens[slotKey].custoManualUn = valNum;
+      cfg.embalagens[slotKey].modo = 'manual';
+    } else {
+      cfg.embalagens[slotKey].custoManualUn = 0;
+      if (cfg.embalagens[slotKey].modo === 'manual' && !String(rawVal || '').trim()) {
+        cfg.embalagens[slotKey].modo = 'auto';
+      }
+    }
+  };
+
+  window.salvarCustosProducaoBtn = async function() {
+    await persistirCustosProducao(false);
+    renderizarCustosProducao();
+  };
+
+  window.atualizarSimuladorCustos = function() {
+    const baseEl = document.getElementById('simCustoBase');
+    const essSelEl = document.getElementById('simCustoEssSelect');
+    const essMlEl = document.getElementById('simCustoEssMl');
+    const concEl = document.getElementById('simCustoConc');
+    if (baseEl) simBaseSel = baseEl.value;
+    if (concEl) simConcSel = concEl.value;
+    if (essSelEl && essSelEl.value !== simEssenciaKey) {
+      simEssenciaKey = essSelEl.value;
+      if (simEssenciaKey) {
+        const idx = construirIndiceItensInsumo();
+        const found = idx.mapa.get(simEssenciaKey);
+        if (found) {
+          simEssenciaMlManual = found.custoUnit;
+          if (essMlEl) essMlEl.value = String(found.custoUnit.toFixed(4)).replace(/\.?0+$/, '').replace('.', ',');
+        }
+      } else {
+        simEssenciaMlManual = 0;
+        if (essMlEl) essMlEl.value = '';
+      }
+    } else if (essMlEl) {
+      const v = parseFloat(String(essMlEl.value || '').replace(',', '.'));
+      simEssenciaMlManual = (!isNaN(v) && v > 0) ? v : 0;
+    }
+    const resEl = document.getElementById('simCustoResultado');
+    if (!resEl) return;
+    const custoRes = calcularCustoPerfumeCatalogo({
+      baseId: simBaseSel,
+      concentracaoPct: simConcSel,
+      essenciaMlManual: simEssenciaMlManual
+    });
+    resEl.innerHTML = renderCardsSimulacao3050100(custoRes) + (
+      custoRes.faltas.length > 0
+        ? `<div class="custo-sim-aviso">⚠️ Faltam dados para precisão total: ${esc(custoRes.faltas.join(', '))}.</div>`
+        : ''
+    );
+  };
+
+  window.renderizarCustosProducao = function() {
+    const cont = document.getElementById('painelInsumosCustos');
+    if (!cont) return;
+    const cfg = garantirConfigCustos();
+    const indice = construirIndiceItensInsumo();
+    const liquidos = indice.lista.filter(x => x.tipo === 'volume' || x.tipo === 'peso');
+    const unitarios = indice.lista.filter(x => x.tipo === 'unidade');
+    const essencias = liquidos.filter(x => x.categoria === 'essencia');
+    const insumosBaseLista = liquidos.filter(x => x.categoria === 'base' || x.categoria === 'outros' || x.categoria === 'essencia');
+
+    const basesHtml = BASES_MAC.filter(b => b.id !== 'propria').map(b => {
+      const cb = calcularCustoBaseMac(b.id, null, indice);
+      return `
+        <div class="custo-base-card ${cb.faltando === 0 && cb.custoPorMl > 0 ? 'completa' : 'incompleta'}">
+          <div class="custo-base-card-top">
+            <strong>${esc(b.nome)}</strong>
+            <div class="custo-base-val-ml">${fmtMl(cb.custoPorMl)}</div>
+          </div>
+          <div class="custo-base-subvals">
+            <span>100ml: ${fmt(cb.custoPor100ml)}</span>
+            <span>1 Litro: ${fmt(cb.custoPorLitro)}</span>
+            ${cb.faltando > 0 ? `<span style="color:#ffb74d; border-color:rgba(255,152,0,0.4);">⚠️ ${cb.faltando} sem preço</span>` : `<span style="color:#25D366; border-color:rgba(37,211,102,0.35);">✓ Completa</span>`}
+          </div>
+          <div class="custo-base-linhas">
+            ${cb.detalhesLinhas.map(l => `
+              <div class="custo-base-linha ${l.custoIngMl <= 0 ? 'falta' : ''}">
+                <span>${l.pct}% ${esc(l.nome)}</span>
+                <span>${l.custoIngMl > 0 ? fmtMl(l.contribMl) : 'sem preço'}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    const todosIngredientes = listarTodosIngredientesBaseConhecidos();
+    const ingredientesHtml = todosIngredientes.map(ing => {
+      const res = resolverCustoIngredienteBase(ing.slug, ing.nome, indice);
+      const valSel = res.reg.modo === 'manual' ? '__manual__' : (res.reg.itemKey || '');
+      const opcoesItens = insumosBaseLista.map(x =>
+        `<option value="${esc(x.itemKey)}" ${valSel === x.itemKey ? 'selected' : ''}>${esc(x.nome)} (${esc(x.quantidade)} · ${esc(fmtMl(x.custoUnit))})</option>`
+      ).join('');
+      const manualStr = res.reg.custoManualMl > 0 ? String(res.reg.custoManualMl).replace('.', ',') : '';
+      const badgeTxt = res.custoMl > 0
+        ? `${fmtMl(res.custoMl)} (${fmt(res.custoMl * 1000)}/L)`
+        : 'Sem preço';
+      const origemHint = res.origem === 'vinculado'
+        ? `🔗 Vinculado: ${res.itemInfo.nome} (${res.itemInfo.quantidade}${res.itemInfo.aproxPeso ? ' · aprox. 1g≈1ml' : ''})`
+        : res.origem === 'auto'
+          ? `⚡ Auto-detectado da compra "${res.itemInfo.nome}" (${res.itemInfo.quantidade}${res.itemInfo.aproxPeso ? ' · aprox. 1g≈1ml' : ''})`
+          : (res.origem === 'manual' || res.origem === 'manual-fallback')
+            ? '✏️ Usando valor manual por ml'
+            : '💡 Cadastre a compra em Compras & Gastos (ex: 5L, 100ml) ou informe um valor manual por ml.';
+
+      return `
+        <div class="custo-map-row">
+          <div class="custo-map-row-top">
+            <strong>${esc(ing.nome)}${ing.custom ? ' <small style="color:#888;">(Base própria)</small>' : ''}</strong>
+            <span class="custo-map-badge ${res.custoMl > 0 ? 'ok' : 'warn'}">${esc(badgeTxt)}</span>
+          </div>
+          <div class="custo-map-controles">
+            <div>
+              <label>Vincular item de Insumos</label>
+              <select onchange="alterarVinculoIngredienteBase('${esc(ing.slug)}', this.value)">
+                <option value="" ${valSel === '' ? 'selected' : ''}>⚡ Auto-detectar por nome</option>
+                <option value="__manual__" ${valSel === '__manual__' ? 'selected' : ''}>✏️ Usar apenas valor manual</option>
+                ${opcoesItens}
+              </select>
+            </div>
+            <div>
+              <label>Valor manual (R$/ml)</label>
+              <input type="text" value="${esc(manualStr)}" placeholder="Ex: 0,025" inputmode="decimal" oninput="alterarManualIngredienteBase('${esc(ing.slug)}', this.value)" onblur="salvarCustosProducaoBtn()">
+            </div>
+          </div>
+          <div class="custo-map-hint">${esc(origemHint)}</div>
+        </div>
+      `;
+    }).join('');
+
+    const embalagensHtml = EMBALAGENS_PADRAO_SLOTS.map(slot => {
+      const res = resolverCustoEmbalagem(slot.key, indice);
+      const valSel = res.reg.modo === 'manual' ? '__manual__' : (res.reg.itemKey || '');
+      const opcoesItens = unitarios.map(x =>
+        `<option value="${esc(x.itemKey)}" ${valSel === x.itemKey ? 'selected' : ''}>${esc(x.nome)} (${esc(x.quantidade)} · ${fmt(x.custoUnit)}/un)</option>`
+      ).join('');
+      const manualStr = res.reg.custoManualUn > 0 ? mascaraMoedaValor(res.reg.custoManualUn) : '';
+      const origemHint = res.origem === 'vinculado'
+        ? `🔗 Vinculado: ${res.itemInfo.nome} (${res.itemInfo.quantidade})`
+        : res.origem === 'auto'
+          ? `⚡ Auto-detectado da compra "${res.itemInfo.nome}" (${res.itemInfo.quantidade})`
+          : (res.origem === 'manual' || res.origem === 'manual-fallback')
+            ? '✏️ Usando valor manual por unidade'
+            : '💡 Cadastre a compra com quantidade em unidades (ex: 50 un) ou digite o valor manual.';
+
+      return `
+        <div class="custo-map-row">
+          <div class="custo-map-row-top">
+            <strong>${esc(slot.nome)}</strong>
+            <span class="custo-map-badge ${res.custoUn > 0 ? 'ok' : 'warn'}">${res.custoUn > 0 ? fmt(res.custoUn) + '/un' : 'Sem preço'}</span>
+          </div>
+          <div class="custo-map-controles">
+            <div>
+              <label>Vincular item de Insumos</label>
+              <select onchange="alterarVinculoEmbalagem('${slot.key}', this.value)">
+                <option value="" ${valSel === '' ? 'selected' : ''}>⚡ Auto-detectar por nome</option>
+                <option value="__manual__" ${valSel === '__manual__' ? 'selected' : ''}>✏️ Usar apenas valor manual</option>
+                ${opcoesItens}
+              </select>
+            </div>
+            <div>
+              <label>Valor manual (R$/un)</label>
+              <input type="text" value="${esc(manualStr)}" placeholder="R$ 0,00" inputmode="numeric" oninput="mascaraMoeda(this); alterarManualEmbalagem('${slot.key}', this.value);" onblur="salvarCustosProducaoBtn()">
+            </div>
+          </div>
+          <div class="custo-map-hint">${esc(origemHint)}</div>
+        </div>
+      `;
+    }).join('');
+
+    const emb30 = resolverCustoEmbalagem('frasco30', indice).custoUn + resolverCustoEmbalagem('caixa', indice).custoUn + resolverCustoEmbalagem('etiqueta', indice).custoUn;
+    const emb50 = resolverCustoEmbalagem('frasco50', indice).custoUn + resolverCustoEmbalagem('caixa', indice).custoUn + resolverCustoEmbalagem('etiqueta', indice).custoUn;
+    const emb100 = resolverCustoEmbalagem('frasco100', indice).custoUn + resolverCustoEmbalagem('caixa', indice).custoUn + resolverCustoEmbalagem('etiqueta', indice).custoUn;
+
+    if (simEssenciaKey && !indice.mapa.has(simEssenciaKey)) simEssenciaKey = '';
+    if (simEssenciaKey && simEssenciaMlManual <= 0) {
+      simEssenciaMlManual = indice.mapa.get(simEssenciaKey)?.custoUnit || 0;
+    }
+
+    const custoSim = calcularCustoPerfumeCatalogo({
+      baseId: simBaseSel,
+      concentracaoPct: simConcSel,
+      essenciaMlManual: simEssenciaMlManual
+    }, indice);
+
+    const simEssOpts = essencias.map(x =>
+      `<option value="${esc(x.itemKey)}" ${simEssenciaKey === x.itemKey ? 'selected' : ''}>${esc(x.nome)} (${esc(x.quantidade)} · ${esc(fmtMl(x.custoUnit))})</option>`
+    ).join('');
+
+    const simEssManualStr = simEssenciaMlManual > 0 ? String(simEssenciaMlManual.toFixed(4)).replace(/\.?0+$/, '').replace('.', ',') : '';
+
+    cont.innerHTML = `
+      <div class="custos-bloco" style="padding:10px 12px;">
+        <label class="check-box" style="margin:0;">
+          <input type="checkbox" ${cfg.ratearFreteDesconto ? 'checked' : ''} onchange="toggleRateioFreteCustos(this.checked)">
+          <span style="font-size:0.75rem;">🚚 Ratear frete e descontos das compras proporcionalmente no custo unitário (R$/ml e R$/un)</span>
+        </label>
+      </div>
+
+      <div class="custos-bloco">
+        <div class="custos-bloco-head">
+          <h3>🧪 Quanto Custa Cada Base da Maceração</h3>
+        </div>
+        <div class="custos-bloco-sub">Cálculo automático com base nas porcentagens de cada fórmula e no último preço dos insumos cadastrados.</div>
+        <div class="custos-bases-grid">${basesHtml}</div>
+      </div>
+
+      <div class="custos-bloco">
+        <div class="custos-bloco-head">
+          <h3>⚗️ Matérias-Primas das Bases (Custo por ml)</h3>
+        </div>
+        <div class="custos-bloco-sub">Para cálculo automático, informe medidas como <strong>5L</strong>, <strong>1L</strong> ou <strong>100ml</strong> nas suas compras, ou vincule/digite abaixo.</div>
+        <div class="custo-map-lista">${ingredientesHtml}</div>
+      </div>
+
+      <div class="custos-bloco">
+        <div class="custos-bloco-head">
+          <h3>📦 Embalagens por Perfume (Vidros, Caixa e Etiqueta)</h3>
+        </div>
+        <div class="custos-bloco-sub">Soma fixa de embalagem aplicada ao calcular cada perfume pronto:<br>
+          <strong style="color:var(--dourado-claro);">30ml: ${fmt(emb30)} · 50ml: ${fmt(emb50)} · 100ml: ${fmt(emb100)}</strong>
+        </div>
+        <div class="custo-map-lista">${embalagensHtml}</div>
+        <button type="button" class="btn-salvar" style="margin-top:12px;" onclick="salvarCustosProducaoBtn()">💾 Salvar Configuração de Custos</button>
+      </div>
+
+      <div class="custos-bloco">
+        <div class="custos-bloco-head">
+          <h3>🧮 Simulador Rápido (30ml, 50ml e 100ml)</h3>
+        </div>
+        <div class="custos-bloco-sub">Simule o custo total de qualquer perfume unindo base + essência + % + frasco + caixa + etiqueta.</div>
+        <div class="grid-inputs" style="margin-bottom:8px;">
+          <div class="input-group" style="margin-bottom:0;">
+            <label>Base da Maceração</label>
+            <select id="simCustoBase" onchange="atualizarSimuladorCustos()">
+              ${BASES_MAC.filter(b => b.id !== 'propria').map(b => `<option value="${b.id}" ${simBaseSel === b.id ? 'selected' : ''}>${esc(b.nome)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="input-group" style="margin-bottom:0;">
+            <label>Concentração (%)</label>
+            <input type="text" id="simCustoConc" value="${esc(simConcSel)}" placeholder="Ex: 30" oninput="this.value=this.value.replace(/[^0-9.,]/g,''); atualizarSimuladorCustos();">
+          </div>
+        </div>
+        <div class="grid-inputs" style="margin-bottom:8px;">
+          <div class="input-group" style="margin-bottom:0;">
+            <label>Essência dos Insumos</label>
+            <select id="simCustoEssSelect" onchange="atualizarSimuladorCustos()">
+              <option value="">Selecionar essência comprada...</option>
+              ${simEssOpts}
+            </select>
+          </div>
+          <div class="input-group" style="margin-bottom:0;">
+            <label>Custo da Essência (R$/ml)</label>
+            <input type="text" id="simCustoEssMl" value="${esc(simEssManualStr)}" placeholder="Ex: 0,85" inputmode="decimal" oninput="atualizarSimuladorCustos()">
+          </div>
+        </div>
+        <div id="simCustoResultado">
+          ${renderCardsSimulacao3050100(custoSim)}
+          ${custoSim.faltas.length > 0 ? `<div class="custo-sim-aviso">⚠️ Faltam dados para precisão total: ${esc(custoSim.faltas.join(', '))}.</div>` : ''}
+        </div>
+      </div>
+    `;
+  };
+
+  function popularSelectEssenciasMac(selectedKey = '') {
+    const sel = document.getElementById('macEssenciaInsumo');
+    if (!sel) return;
+    const indice = construirIndiceItensInsumo();
+    const essencias = indice.lista.filter(x => x.categoria === 'essencia' && (x.tipo === 'volume' || x.tipo === 'peso'));
+    sel.innerHTML = '<option value="">Selecionar compra de essência...</option>' + essencias.map(x =>
+      `<option value="${esc(x.itemKey)}" ${selectedKey === x.itemKey ? 'selected' : ''}>${esc(x.nome)} (${esc(x.quantidade)} · ${esc(fmtMl(x.custoUnit))})</option>`
+    ).join('');
+  }
+
+  window.onChangeMacEssenciaInsumo = function() {
+    const sel = document.getElementById('macEssenciaInsumo');
+    const inp = document.getElementById('macEssenciaCustoMl');
+    if (!sel || !inp) return;
+    const key = sel.value;
+    if (key) {
+      macEssenciaModoSel = 'auto';
+      const idx = construirIndiceItensInsumo();
+      const info = idx.mapa.get(key);
+      if (info) {
+        inp.value = String(info.custoUnit.toFixed(4)).replace(/\.?0+$/, '').replace('.', ',');
+      }
+    } else {
+      macEssenciaModoSel = 'manual';
+    }
+    atualizarPreviewCustoMac();
+  };
+
+  window.onInputMacEssenciaCustoMl = function(el) {
+    el.value = el.value.replace(/[^0-9.,]/g, '');
+    macEssenciaModoSel = 'manual';
+    atualizarPreviewCustoMac();
+  };
+
+  window.aplicarCalcEssenciaMac = function() {
+    const val = moedaParaNumero(document.getElementById('macEssCalcValor')?.value || '');
+    const ml = parseFloat(document.getElementById('macEssCalcMl')?.value || '0');
+    if (val <= 0 || isNaN(ml) || ml <= 0) {
+      mostrarMsg("Informe o valor pago (R$) e os ml da essência.", "erro");
+      return;
+    }
+    const porMl = val / ml;
+    document.getElementById('macEssenciaInsumo').value = '';
+    macEssenciaModoSel = 'manual';
+    document.getElementById('macEssenciaCustoMl').value = String(porMl.toFixed(4)).replace(/\.?0+$/, '').replace('.', ',');
+    atualizarPreviewCustoMac();
+    mostrarMsg(`Essência calculada: ${fmtMl(porMl)}`, "sucesso");
+  };
+
+  window.atualizarPreviewCustoMac = function() {
+    const box = document.getElementById('macPreviewCustoCatalogo');
+    if (!box) return;
+    const conc = document.getElementById('macConcentracao')?.value || '';
+    const volumeLote = document.getElementById('macVolumeLote')?.value || '';
+    const essenciaInsumoKey = document.getElementById('macEssenciaInsumo')?.value || '';
+    const essMlRaw = parseFloat(String(document.getElementById('macEssenciaCustoMl')?.value || '').replace(',', '.'));
+    const essMlManual = (!isNaN(essMlRaw) && essMlRaw > 0) ? essMlRaw : 0;
+
+    let ingredientesCustom = null;
+    if (macBaseSel === 'propria') {
+      ingredientesCustom = [];
+      document.querySelectorAll('#macIngredientesCustom .mac-ing-linha').forEach(l => {
+        const n = l.querySelector('.mac-ing-nome')?.value.trim();
+        const p = parseFloat(l.querySelector('.mac-ing-pct')?.value);
+        if (n && !isNaN(p) && p > 0) ingredientesCustom.push({ nome: n, pct: p });
+      });
+    }
+
+    if (!macBaseSel && !conc && essMlManual <= 0) {
+      box.style.display = 'none';
+      return;
+    }
+
+    const custoRes = calcularCustoPerfumeCatalogo({
+      baseId: macBaseSel,
+      ingredientesCustom,
+      concentracao: conc,
+      essenciaInsumoKey,
+      essenciaMlManual,
+      essenciaModoCusto: macEssenciaModoSel,
+      volumeLote
+    });
+
+    const loteTxt = custoRes.custoLote
+      ? `<div class="mac-custo-lote-sub">⚗️ Custo líquido deste lote (${custoRes.custoLote.volumeMl}ml): <strong style="color:var(--dourado-claro);">${fmt(custoRes.custoLote.totalLiquido)}</strong> (${custoRes.custoLote.volEssLote.toFixed(1).replace('.', ',')}ml ess. + ${custoRes.custoLote.volBaseLote.toFixed(1).replace('.', ',')}ml base)</div>`
+      : '';
+
+    box.style.display = 'block';
+    box.innerHTML = `
+      <div class="mac-custo-preview-head">
+        <span>💰 Custo Estimado para o Catálogo</span>
+        <span>Base: ${esc(fmtMl(custoRes.baseInfo.custoPorMl))}</span>
+      </div>
+      ${loteTxt}
+      ${renderCardsSimulacao3050100(custoRes)}
+      ${custoRes.faltas.length > 0 ? `<div class="custo-sim-aviso">⚠️ Para completar: ${esc(custoRes.faltas.join(', '))} (configure em Insumos → Custos de Bases & Produção).</div>` : ''}
+    `;
+  };
+
+  function renderBlocoCustoFichaMac(m) {
+    const custoRes = calcularCustoPerfumeCatalogo(m);
+    const temAlgum = custoRes.baseInfo.custoPorMl > 0 || custoRes.essenciaMl > 0 || custoRes.tamanhos[50].total > 0;
+    if (!temAlgum) return '';
+    const loteLinha = custoRes.custoLote
+      ? `<div style="font-size:0.73rem; color:#ccc; margin-bottom:6px;">⚗️ Custo líquido do lote (${custoRes.custoLote.volumeMl}ml): <strong style="color:var(--dourado-claro);">${fmt(custoRes.custoLote.totalLiquido)}</strong></div>`
+      : '';
+    return `
+      <div class="mac-ficha-bloco">
+        <h4>💰 Custo de Produção para o Catálogo (30ml / 50ml / 100ml)</h4>
+        <div style="font-size:0.72rem; color:#aaa; margin-bottom:6px;">
+          Base: <strong style="color:#eee;">${esc(fmtMl(custoRes.baseInfo.custoPorMl))}</strong> · Essência: <strong style="color:#eee;">${esc(fmtMl(custoRes.essenciaMl))}</strong> · Concentração: <strong style="color:#eee;">${custoRes.concPct}%</strong>
+        </div>
+        ${loteLinha}
+        ${renderCardsSimulacao3050100(custoRes)}
+      </div>
+    `;
+  }
+
+  window.atualizarMargensFormPerfume = function() {
+    let macRef = null;
+    if (macOrigemId.value) {
+      macRef = todosMacAdmin.find(x => x.id === macOrigemId.value) || null;
+    } else if (editId.value) {
+      macRef = todosMacAdmin.find(x => x.perfumeId === editId.value) || null;
+    }
+
+    const custoRes = macRef ? calcularCustoPerfumeCatalogo(macRef) : null;
+    const temCusto = custoRes && (custoRes.baseInfo.custoPorMl > 0 || custoRes.essenciaMl > 0 || custoRes.tamanhos[50].total > 0);
+
+    [30, 50, 100].forEach(tam => {
+      const el = document.getElementById('custo-info-' + tam);
+      if (!el) return;
+      if (!temCusto) {
+        el.style.display = 'none';
+        el.innerHTML = '';
+        return;
+      }
+      const custo = custoRes.tamanhos[tam].total;
+      const precoVenda = moedaParaNumero(document.getElementById('preco-' + tam)?.value || '');
+      let html = `Custo: <strong>${fmt(custo)}</strong>`;
+      if (precoVenda > 0) {
+        const lucro = precoVenda - custo;
+        const margem = (lucro / precoVenda) * 100;
+        const cls = lucro > 0 ? 'lucro' : 'alerta';
+        html += `<br><strong class="${cls}">${lucro >= 0 ? '+' : ''}${fmt(lucro)} (${margem.toFixed(0)}%)</strong>`;
+      }
+      el.innerHTML = html;
+      el.style.display = 'block';
+    });
+  };
+
+  function atualizarDatalistNomesInsumos() {
+    const dl = document.getElementById('listaNomesInsumos');
+    if (!dl) return;
+    const nomes = new Set([
+      'Álcool 96 GL',
+      'Água Deionizada',
+      'Propanediol (Propilenoglicol)',
+      'Iso-e Super',
+      'Ambroxan 10%',
+      'Blend Turbo',
+      'Frasco 30ml',
+      'Frasco 50ml',
+      'Frasco 100ml',
+      'Caixa do Perfume',
+      'Etiqueta do Vidro'
+    ]);
+    todosInsumosAdmin.forEach(compra => {
+      normalizarItensCompra(compra).forEach(it => {
+        if (it.nome && it.nome.trim()) nomes.add(it.nome.trim());
+      });
+    });
+    dl.innerHTML = Array.from(nomes).map(n => `<option value="${esc(n)}"></option>`).join('');
+  }
 
   function infoCategoriaInsumo(catId) {
     return CATEGORIAS_INSUMO.find(c => c.id === catId) || CATEGORIAS_INSUMO[CATEGORIAS_INSUMO.length - 1];
@@ -4991,8 +6109,22 @@
       });
       atualizarResumoMenuInsumos();
       atualizarDatalistFornecedoresInsumos();
+      atualizarDatalistNomesInsumos();
       if (document.getElementById('section-insumos')?.classList.contains('active')) {
-        renderizarInsumos();
+        if (abaInsumos === 'custos') renderizarCustosProducao();
+        else renderizarInsumos();
+      }
+      if (document.getElementById('section-maceracao')?.classList.contains('active')) {
+        renderizarMac();
+      }
+      if (document.getElementById('modalMac')?.classList.contains('ativo')) {
+        const atualSel = document.getElementById('macEssenciaInsumo')?.value || '';
+        popularSelectEssenciasMac(atualSel);
+        renderBasesMac();
+        atualizarPreviewCustoMac();
+      }
+      if (document.getElementById('section-form')?.classList.contains('active')) {
+        atualizarMargensFormPerfume();
       }
     }, (err) => {
       console.error("Erro insumos:", err);
@@ -5028,12 +6160,17 @@
   };
 
   window.renderizarInsumos = function() {
+    if (abaInsumos === 'custos') {
+      renderizarCustosProducao();
+      return;
+    }
     const resumoGrid = document.getElementById('insumosResumoGrid');
     const progBox = document.getElementById('insumosProgressoBox');
     const catGrid = document.getElementById('insumosCatGrid');
     const listaEl = document.getElementById('lista-insumos');
     if (!resumoGrid || !listaEl) return;
 
+    const cfg = garantirConfigCustos();
     const totalInvestido = todosInsumosAdmin.reduce((s, i) => s + calcularTotaisCompra(i).total, 0);
     const totalFretes = todosInsumosAdmin.reduce((s, i) => s + calcularTotaisCompra(i).frete, 0);
     const totalDescontos = todosInsumosAdmin.reduce((s, i) => s + calcularTotaisCompra(i).desconto, 0);
@@ -5147,7 +6284,8 @@
     </div>`;
 
     listaEl.innerHTML = headerSubtotal + filtrados.map(compra => {
-      const { itens, frete, desconto, total } = calcularTotaisCompra(compra);
+      const { itens, subtotalItens, frete, desconto, total } = calcularTotaisCompra(compra);
+      const fator = (cfg.ratearFreteDesconto && subtotalItens > 0) ? (total / subtotalItens) : 1;
       const d = dataInsumoObj(compra);
       const dataStr = (d && !isNaN(d.getTime())) ? d.toLocaleDateString('pt-BR', { timeZone: 'UTC' }) : '—';
       const linkSeguro = safeExternalUrl(compra.link || '');
@@ -5165,16 +6303,26 @@
       const categoriasUnicas = [...new Set(itens.map(it => it.categoria))];
       const catTagsHtml = categoriasUnicas.map(cId => `<span class="mac-tag gold">${esc(infoCategoriaInsumo(cId).label)}</span>`).join('');
 
-      const linhasReciboHtml = itens.map(it => `
-        <div class="insumo-recibo-linha">
-          <div class="desc">
-            <span>• ${esc(it.nome)}</span>
-            ${it.quantidade ? `<small>(${esc(it.quantidade)})</small>` : ''}
-            <small>[${esc(infoCategoriaInsumo(it.categoria).curto)}]</small>
+      const linhasReciboHtml = itens.map(it => {
+        const parsed = parseQuantidadeInsumo(it.quantidade, it.categoria);
+        let unitTag = '';
+        if (parsed && parsed.qtdBase > 0 && it.valor > 0) {
+          const uVal = (it.valor * fator) / parsed.qtdBase;
+          unitTag = parsed.tipo === 'unidade'
+            ? ` <small style="color:#25D366;">(${fmt(uVal)}/un)</small>`
+            : ` <small style="color:#25D366;">(${fmtMl(uVal)})</small>`;
+        }
+        return `
+          <div class="insumo-recibo-linha">
+            <div class="desc">
+              <span>• ${esc(it.nome)}</span>
+              ${it.quantidade ? `<small>(${esc(it.quantidade)})</small>` : ''}
+              <small>[${esc(infoCategoriaInsumo(it.categoria).curto)}]</small>${unitTag}
+            </div>
+            <div class="val">${fmt(it.valor)}</div>
           </div>
-          <div class="val">${fmt(it.valor)}</div>
-        </div>
-      `).join('') + (frete > 0 ? `
+        `;
+      }).join('') + (frete > 0 ? `
         <div class="insumo-recibo-linha frete">
           <div class="desc">🚚 Frete / Entrega</div>
           <div class="val">+ ${fmt(frete)}</div>
@@ -5227,9 +6375,19 @@
     }));
   }
 
+  function textoPreviewUnitarioLinha(qtdStr, catStr, valNum) {
+    if (!valNum || valNum <= 0) return { texto: 'Informe valor e medida (ex: 5L, 100ml, 50 un) para calcular o custo unitário.', aviso: true };
+    const parsed = parseQuantidadeInsumo(qtdStr, catStr);
+    if (!parsed || parsed.qtdBase <= 0) return { texto: 'Informe a medida (ex: 5L, 100ml, 50 un) para calcular R$/ml ou R$/un.', aviso: true };
+    const unit = valNum / parsed.qtdBase;
+    if (parsed.tipo === 'unidade') return { texto: `📊 Custo unitário do item: ${fmt(unit)} / un`, aviso: false };
+    return { texto: `📊 Custo unitário do item: ${fmtMl(unit)}${parsed.aproxPeso ? ' (peso≈ml)' : ''}`, aviso: false };
+  }
+
   function renderizarLinhasInsumoModal() {
     const cont = document.getElementById('insumoItensContainer');
     if (!cont) return;
+    atualizarDatalistNomesInsumos();
     if (!Array.isArray(insumoItensDraft) || insumoItensDraft.length === 0) {
       insumoItensDraft = [{ nome: '', categoria: 'essencia', quantidade: '', valor: 0 }];
     }
@@ -5238,6 +6396,7 @@
       const catOpts = CATEGORIAS_INSUMO_ITEM.map(c =>
         `<option value="${c.id}" ${item.categoria === c.id ? 'selected' : ''}>${esc(c.label)}</option>`
       ).join('') + (item.categoria === 'frete' ? '<option value="frete" selected>🚚 Frete / Logística</option>' : '');
+      const prev = textoPreviewUnitarioLinha(item.quantidade, item.categoria, item.valor);
 
       return `
         <div class="insumo-caixa-row">
@@ -5247,12 +6406,12 @@
           </div>
           <div class="input-group" style="margin-bottom:8px;">
             <label>Nome do Item *</label>
-            <input type="text" class="caixa-item-nome" value="${esc(item.nome)}" placeholder="Ex: Essência Sauvage 100ml, Frasco 50ml..." maxlength="90" autocomplete="off">
+            <input type="text" class="caixa-item-nome" list="listaNomesInsumos" value="${esc(item.nome)}" placeholder="Ex: Álcool 96 GL, Frasco 50ml, Essência..." maxlength="90" autocomplete="off">
           </div>
           <div class="grid-inputs" style="margin-bottom:0;">
             <div class="input-group" style="margin-bottom:8px;">
               <label>Categoria *</label>
-              <select class="caixa-item-cat">${catOpts}</select>
+              <select class="caixa-item-cat" onchange="atualizarTotalCaixaModal()">${catOpts}</select>
             </div>
             <div class="input-group" style="margin-bottom:8px;">
               <label>Valor do Item *</label>
@@ -5260,8 +6419,9 @@
             </div>
           </div>
           <div class="input-group" style="margin-bottom:0;">
-            <label>Quantidade / Medida (opcional)</label>
-            <input type="text" class="caixa-item-qtd" value="${esc(item.quantidade)}" placeholder="Ex: 100ml, 5L, 50 un" maxlength="40" autocomplete="off">
+            <label>Quantidade / Medida (para cálculo de custo)</label>
+            <input type="text" class="caixa-item-qtd" value="${esc(item.quantidade)}" placeholder="Ex: 5L, 100ml, 50 un" maxlength="40" autocomplete="off" oninput="atualizarTotalCaixaModal()">
+            <div class="caixa-unit-preview ${prev.aviso ? 'aviso' : ''}">${esc(prev.texto)}</div>
           </div>
         </div>
       `;
@@ -5309,7 +6469,16 @@
     const rows = document.querySelectorAll('#insumoItensContainer .insumo-caixa-row');
     let subtotal = 0;
     rows.forEach(row => {
-      subtotal += moedaParaNumero(row.querySelector('.caixa-item-val')?.value || '');
+      const val = moedaParaNumero(row.querySelector('.caixa-item-val')?.value || '');
+      const qtd = row.querySelector('.caixa-item-qtd')?.value || '';
+      const cat = row.querySelector('.caixa-item-cat')?.value || 'outros';
+      const prevEl = row.querySelector('.caixa-unit-preview');
+      if (prevEl) {
+        const prev = textoPreviewUnitarioLinha(qtd, cat, val);
+        prevEl.textContent = prev.texto;
+        prevEl.className = 'caixa-unit-preview' + (prev.aviso ? ' aviso' : '');
+      }
+      subtotal += val;
     });
     const frete = moedaParaNumero(document.getElementById('insumoFrete')?.value || '');
     const desconto = moedaParaNumero(document.getElementById('insumoDesconto')?.value || '');
