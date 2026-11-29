@@ -5918,7 +5918,7 @@
       ingredientesCustom,
       concentracao: conc,
       essenciaInsumoKey,
-      essenciaMlManual,
+      essenciaMlManual: essMlManual > 0 ? essMlManual : (macEssenciaModoSel === 'manual' ? 0 : null),
       essenciaModoCusto: macEssenciaModoSel,
       volumeLote
     });
