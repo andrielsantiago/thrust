@@ -1292,8 +1292,9 @@
 
       <div class="essencia-helper-box">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:5px;">
-          <span style="font-size:0.66rem; color:#aaa;">🧮 Calcular R$/ml rápido (se não estiver em Insumos):</span>
+          <span style="font-size:0.66rem; color:#aaa;">🧮 Calcular R$/ml rápido (ou completar medida em ml):</span>
         </div>
+        <div id="macEssenciaAvisoSemMedida" style="display:none; font-size:0.68rem; color:#ffb74d; background:rgba(255,152,0,0.1); border:1px solid rgba(255,152,0,0.35); border-radius:6px; padding:6px 8px; margin-bottom:7px; line-height:1.35;"></div>
         <div class="essencia-helper-grid">
           <input type="text" id="macEssCalcValor" placeholder="Valor pago (R$)" inputmode="numeric" oninput="mascaraMoeda(this)">
           <input type="number" id="macEssCalcMl" min="1" step="0.1" placeholder="Qtd (ml)">
@@ -4351,6 +4352,8 @@
     document.getElementById('macEssenciaCustoMl').value = '';
     document.getElementById('macEssCalcValor').value = '';
     document.getElementById('macEssCalcMl').value = '';
+    const avisoSemMed = document.getElementById('macEssenciaAvisoSemMedida');
+    if (avisoSemMed) { avisoSemMed.style.display = 'none'; avisoSemMed.textContent = ''; }
     document.getElementById('macTipoOnde').value = '';
     document.getElementById('macLinkSite').value = '';
     document.getElementById('macNomeVendedor').value = '';
@@ -5113,15 +5116,47 @@
     const raw = String(texto || '').trim();
     if (!raw) return null;
     const limpo = normalizarTexto(raw).replace(/,/g, '.');
+    const ehEmbalagem = categoria === 'frasco' || categoria === 'embalagem' || categoria === 'equipamento';
+
+    if (!ehEmbalagem) {
+      const embVolMatch = limpo.match(/^(\d+(?:\.\d+)?)\s*(?:frascos?|vidros?|un|und|unid|unidades?|pcs?|cx|caixas?)\s*(?:de\s*)?(\d+(?:\.\d+)?)\s*(mls?|mililitros?|l|lt|lts|litros?|g|gr|grs|grms|gramas?|kg|kgs|kilos?|quilos?)\b/i);
+      if (embVolMatch) {
+        const qtdEmb = parseFloat(embVolMatch[1]);
+        const qtdInterna = parseFloat(embVolMatch[2]);
+        const unInt = embVolMatch[3].toLowerCase();
+        if (!isNaN(qtdEmb) && qtdEmb > 0 && !isNaN(qtdInterna) && qtdInterna > 0) {
+          const total = qtdEmb * qtdInterna;
+          if (/^(ml|mls|mililitro|mililitros)$/.test(unInt)) return { qtdBase: total, tipo: 'volume', unidade: 'ml', aproxPeso: false };
+          if (/^(l|lt|lts|litro|litros)$/.test(unInt)) return { qtdBase: total * 1000, tipo: 'volume', unidade: 'ml', aproxPeso: false };
+          if (/^(g|gr|grs|grms|grama|gramas)$/.test(unInt)) return { qtdBase: total, tipo: 'peso', unidade: 'g', aproxPeso: true };
+          if (/^(kg|kgs|kilo|kilos|quilo|quilos)$/.test(unInt)) return { qtdBase: total * 1000, tipo: 'peso', unidade: 'g', aproxPeso: true };
+        }
+      }
+    }
 
     let mult = 1;
     let resto = limpo;
-    const multMatch = limpo.match(/^(\d+(?:\.\d+)?)\s*[x\*]\s*(.+)$/i);
+    const multMatch = limpo.match(/^(\d+(?:\.\d+)?)\s*[x\*]\s*(?:de\s*)?(.+)$/i);
     if (multMatch) {
       const mVal = parseFloat(multMatch[1]);
       if (!isNaN(mVal) && mVal > 0) {
         mult = mVal;
         resto = multMatch[2].trim();
+      }
+    }
+
+    if (!ehEmbalagem) {
+      const liqMatch = resto.match(/(\d+(?:\.\d+)?)\s*(mls?|mililitros?|l|lt|lts|litros?|g|gr|grs|grms|gramas?|kg|kgs|kilos?|quilos?)\b/i);
+      if (liqMatch) {
+        const numLiq = parseFloat(liqMatch[1]);
+        const unLiq = liqMatch[2].toLowerCase();
+        if (!isNaN(numLiq) && numLiq > 0) {
+          const totalLiq = numLiq * mult;
+          if (/^(ml|mls|mililitro|mililitros)$/.test(unLiq)) return { qtdBase: totalLiq, tipo: 'volume', unidade: 'ml', aproxPeso: false };
+          if (/^(l|lt|lts|litro|litros)$/.test(unLiq)) return { qtdBase: totalLiq * 1000, tipo: 'volume', unidade: 'ml', aproxPeso: false };
+          if (/^(g|gr|grs|grms|grama|gramas)$/.test(unLiq)) return { qtdBase: totalLiq, tipo: 'peso', unidade: 'g', aproxPeso: true };
+          if (/^(kg|kgs|kilo|kilos|quilo|quilos)$/.test(unLiq)) return { qtdBase: totalLiq * 1000, tipo: 'peso', unidade: 'g', aproxPeso: true };
+        }
       }
     }
 
@@ -5132,23 +5167,26 @@
     const totalNum = num * mult;
     const un = (numMatch[2] || '').toLowerCase();
 
-    if (/^(ml|mililitro|mililitros)$/.test(un)) {
+    if (/^(ml|mls|mililitro|mililitros)$/.test(un)) {
       return { qtdBase: totalNum, tipo: 'volume', unidade: 'ml', aproxPeso: false };
     }
     if (/^(l|lt|lts|litro|litros)$/.test(un)) {
       return { qtdBase: totalNum * 1000, tipo: 'volume', unidade: 'ml', aproxPeso: false };
     }
-    if (/^(g|gr|grama|gramas)$/.test(un)) {
+    if (/^(g|gr|grs|grms|grama|gramas)$/.test(un)) {
       return { qtdBase: totalNum, tipo: 'peso', unidade: 'g', aproxPeso: true };
     }
-    if (/^(kg|kilo|kilos|quilo|quilos)$/.test(un)) {
+    if (/^(kg|kgs|kilo|kilos|quilo|quilos)$/.test(un)) {
       return { qtdBase: totalNum * 1000, tipo: 'peso', unidade: 'g', aproxPeso: true };
     }
     if (/^(un|und|unid|unidade|unidades|pc|pcs|frasco|frascos|vidro|vidros|cx|caixa|caixas|etiqueta|etiquetas|folha|folhas|rolo|rolos|valvula|valvulas|tampa|tampas)$/.test(un)) {
       return { qtdBase: totalNum, tipo: 'unidade', unidade: 'un', aproxPeso: false };
     }
-    if (!un && (categoria === 'frasco' || categoria === 'embalagem' || categoria === 'equipamento')) {
+    if (!un && ehEmbalagem) {
       return { qtdBase: totalNum, tipo: 'unidade', unidade: 'un', aproxPeso: false };
+    }
+    if (!un && categoria === 'essencia' && totalNum >= 5) {
+      return { qtdBase: totalNum, tipo: 'volume', unidade: 'ml', aproxPeso: false };
     }
     return null;
   }
@@ -5196,6 +5234,53 @@
       mapa,
       lista: Array.from(mapa.values())
     };
+  }
+
+  function listarEssenciasInsumos() {
+    const cfg = garantirConfigCustos();
+    const mapa = new Map();
+
+    todosInsumosAdmin.forEach(compra => {
+      const { itens, subtotalItens, total } = calcularTotaisCompra(compra);
+      const fator = (cfg.ratearFreteDesconto && subtotalItens > 0) ? (total / subtotalItens) : 1;
+      const d = dataInsumoObj(compra);
+      const dataStr = (d && !isNaN(d.getTime())) ? d.toLocaleDateString('pt-BR', { timeZone: 'UTC' }) : '';
+
+      itens.forEach((it, itIdx) => {
+        const keyBase = normalizarTexto(it.nome);
+        if (!keyBase) return;
+        const ehEssencia = it.categoria === 'essencia' || keyBase.includes('essencia');
+        if (!ehEssencia) return;
+
+        const custoEfetivo = Number(it.valor || 0) * fator;
+        if (custoEfetivo <= 0) return;
+
+        const parsed = parseQuantidadeInsumo(it.quantidade, 'essencia');
+        const temMedida = Boolean(parsed && (parsed.tipo === 'volume' || parsed.tipo === 'peso') && parsed.qtdBase > 0);
+        const custoUnit = temMedida ? (custoEfetivo / parsed.qtdBase) : 0;
+
+        const key = (keyBase === 'essencia' || keyBase === 'essencias')
+          ? `${keyBase}__${compra.id}__${itIdx}`
+          : keyBase;
+
+        if (!mapa.has(key)) {
+          mapa.set(key, {
+            itemKey: key,
+            nome: it.nome,
+            categoria: it.categoria,
+            quantidade: it.quantidade,
+            valorItem: Number(it.valor || 0),
+            custoEfetivo,
+            temMedida,
+            custoUnit,
+            fornecedor: compra.fornecedor || '',
+            dataStr
+          });
+        }
+      });
+    });
+
+    return Array.from(mapa.values());
   }
 
   function textoCorrespondeKeywords(textoNorm, keywordGroups) {
@@ -5354,11 +5439,15 @@
   }
 
   function resolverCustoEssenciaMac(m, indice = null) {
-    const { mapa } = indice || construirIndiceItensInsumo();
     const key = normalizarTexto(m?.essenciaInsumoKey || '');
-    if (m?.essenciaModoCusto !== 'manual' && key && mapa.has(key)) {
-      const info = mapa.get(key);
-      if (info.tipo === 'volume' || info.tipo === 'peso') return info.custoUnit;
+    if (m?.essenciaModoCusto !== 'manual' && key) {
+      const essItem = listarEssenciasInsumos().find(x => x.itemKey === key);
+      if (essItem && essItem.temMedida && essItem.custoUnit > 0) return essItem.custoUnit;
+      const { mapa } = indice || construirIndiceItensInsumo();
+      if (mapa.has(key)) {
+        const info = mapa.get(key);
+        if (info.tipo === 'volume' || info.tipo === 'peso') return info.custoUnit;
+      }
     }
     return Number(m?.essenciaCustoMl || 0);
   }
@@ -5599,11 +5688,14 @@
     if (essSelEl && essSelEl.value !== simEssenciaKey) {
       simEssenciaKey = essSelEl.value;
       if (simEssenciaKey) {
-        const idx = construirIndiceItensInsumo();
-        const found = idx.mapa.get(simEssenciaKey);
-        if (found) {
+        const found = listarEssenciasInsumos().find(x => x.itemKey === simEssenciaKey);
+        if (found && found.temMedida) {
           simEssenciaMlManual = found.custoUnit;
           if (essMlEl) essMlEl.value = String(found.custoUnit.toFixed(4)).replace(/\.?0+$/, '').replace('.', ',');
+        } else {
+          simEssenciaMlManual = 0;
+          if (essMlEl) essMlEl.value = '';
+          if (found) mostrarMsg(`"${found.nome}" está sem medida em ml em Insumos — informe os ml na compra ou digite o R$/ml ao lado.`, 'erro');
         }
       } else {
         simEssenciaMlManual = 0;
@@ -5634,7 +5726,7 @@
     const indice = construirIndiceItensInsumo();
     const liquidos = indice.lista.filter(x => x.tipo === 'volume' || x.tipo === 'peso');
     const unitarios = indice.lista.filter(x => x.tipo === 'unidade');
-    const essencias = liquidos.filter(x => x.categoria === 'essencia');
+    const essencias = listarEssenciasInsumos();
     const insumosBaseLista = liquidos.filter(x => x.categoria === 'base' || x.categoria === 'outros' || x.categoria === 'essencia');
 
     const basesHtml = BASES_MAC.filter(b => b.id !== 'propria').map(b => {
@@ -5750,9 +5842,10 @@
     const emb50 = resolverCustoEmbalagem('frasco50', indice).custoUn + resolverCustoEmbalagem('caixa', indice).custoUn + resolverCustoEmbalagem('etiqueta', indice).custoUn;
     const emb100 = resolverCustoEmbalagem('frasco100', indice).custoUn + resolverCustoEmbalagem('caixa', indice).custoUn + resolverCustoEmbalagem('etiqueta', indice).custoUn;
 
-    if (simEssenciaKey && !indice.mapa.has(simEssenciaKey)) simEssenciaKey = '';
+    if (simEssenciaKey && !essencias.some(e => e.itemKey === simEssenciaKey)) simEssenciaKey = '';
     if (simEssenciaKey && simEssenciaMlManual <= 0) {
-      simEssenciaMlManual = indice.mapa.get(simEssenciaKey)?.custoUnit || 0;
+      const foundSim = essencias.find(e => e.itemKey === simEssenciaKey);
+      if (foundSim && foundSim.temMedida) simEssenciaMlManual = foundSim.custoUnit || 0;
     }
 
     const custoSim = calcularCustoPerfumeCatalogo({
@@ -5761,9 +5854,12 @@
       essenciaMlManual: simEssenciaMlManual
     }, indice);
 
-    const simEssOpts = essencias.map(x =>
-      `<option value="${esc(x.itemKey)}" ${simEssenciaKey === x.itemKey ? 'selected' : ''}>${esc(x.nome)} (${esc(x.quantidade)} · ${esc(fmtMl(x.custoUnit))})</option>`
-    ).join('');
+    const simEssOpts = essencias.map(x => {
+      const label = x.temMedida
+        ? `${x.nome}${x.fornecedor ? ' · ' + x.fornecedor : ''} (${x.quantidade} · ${fmtMl(x.custoUnit)})`
+        : `${x.nome}${x.fornecedor ? ' · ' + x.fornecedor : ''} (${x.quantidade ? x.quantidade + ' · ' : ''}${fmt(x.custoEfetivo)} · falta ml)`;
+      return `<option value="${esc(x.itemKey)}" ${simEssenciaKey === x.itemKey ? 'selected' : ''}>${esc(label)}</option>`;
+    }).join('');
 
     const simEssManualStr = simEssenciaMlManual > 0 ? String(simEssenciaMlManual.toFixed(4)).replace(/\.?0+$/, '').replace('.', ',') : '';
 
@@ -5843,24 +5939,45 @@
   function popularSelectEssenciasMac(selectedKey = '') {
     const sel = document.getElementById('macEssenciaInsumo');
     if (!sel) return;
-    const indice = construirIndiceItensInsumo();
-    const essencias = indice.lista.filter(x => x.categoria === 'essencia' && (x.tipo === 'volume' || x.tipo === 'peso'));
-    sel.innerHTML = '<option value="">Selecionar compra de essência...</option>' + essencias.map(x =>
-      `<option value="${esc(x.itemKey)}" ${selectedKey === x.itemKey ? 'selected' : ''}>${esc(x.nome)} (${esc(x.quantidade)} · ${esc(fmtMl(x.custoUnit))})</option>`
-    ).join('');
+    const essencias = listarEssenciasInsumos();
+    sel.innerHTML = '<option value="">Selecionar compra de essência...</option>' + essencias.map(x => {
+      const detalhe = x.temMedida
+        ? `${x.quantidade} · ${fmtMl(x.custoUnit)}`
+        : `${x.quantidade ? x.quantidade + ' · ' : ''}${fmt(x.custoEfetivo)} · informar ml`;
+      const fornTxt = x.fornecedor ? ` · ${x.fornecedor}` : '';
+      return `<option value="${esc(x.itemKey)}" ${selectedKey === x.itemKey ? 'selected' : ''}>${esc(x.nome)}${esc(fornTxt)} (${esc(detalhe)})</option>`;
+    }).join('');
   }
 
   window.onChangeMacEssenciaInsumo = function() {
     const sel = document.getElementById('macEssenciaInsumo');
     const inp = document.getElementById('macEssenciaCustoMl');
+    const avisoEl = document.getElementById('macEssenciaAvisoSemMedida');
+    const calcValEl = document.getElementById('macEssCalcValor');
+    const calcMlEl = document.getElementById('macEssCalcMl');
     if (!sel || !inp) return;
     const key = sel.value;
+    if (avisoEl) { avisoEl.style.display = 'none'; avisoEl.textContent = ''; }
+
     if (key) {
-      macEssenciaModoSel = 'auto';
-      const idx = construirIndiceItensInsumo();
-      const info = idx.mapa.get(key);
-      if (info) {
+      const info = listarEssenciasInsumos().find(x => x.itemKey === key);
+      if (info && info.temMedida) {
+        macEssenciaModoSel = 'auto';
         inp.value = String(info.custoUnit.toFixed(4)).replace(/\.?0+$/, '').replace('.', ',');
+        if (calcValEl) calcValEl.value = mascaraMoedaValor(info.custoEfetivo);
+      } else if (info) {
+        macEssenciaModoSel = 'manual';
+        inp.value = '';
+        if (calcValEl) calcValEl.value = mascaraMoedaValor(info.custoEfetivo);
+        if (avisoEl) {
+          const atualQtd = info.quantidade ? ` (medida atual: "${info.quantidade}")` : ' (sem medida cadastrada)';
+          avisoEl.textContent = `⚠️ A compra "${info.nome}" (${fmt(info.custoEfetivo)}) está sem medida em ml/g em Insumos${atualQtd}. Digite os ml abaixo e clique em "Aplicar" para calcular o R$/ml.`;
+          avisoEl.style.display = 'block';
+        }
+        if (calcMlEl) {
+          calcMlEl.value = '';
+          setTimeout(() => calcMlEl.focus(), 50);
+        }
       }
     } else {
       macEssenciaModoSel = 'manual';
@@ -5871,6 +5988,8 @@
   window.onInputMacEssenciaCustoMl = function(el) {
     el.value = el.value.replace(/[^0-9.,]/g, '');
     macEssenciaModoSel = 'manual';
+    const avisoEl = document.getElementById('macEssenciaAvisoSemMedida');
+    if (avisoEl) { avisoEl.style.display = 'none'; avisoEl.textContent = ''; }
     atualizarPreviewCustoMac();
   };
 
@@ -5882,9 +6001,10 @@
       return;
     }
     const porMl = val / ml;
-    document.getElementById('macEssenciaInsumo').value = '';
     macEssenciaModoSel = 'manual';
     document.getElementById('macEssenciaCustoMl').value = String(porMl.toFixed(4)).replace(/\.?0+$/, '').replace('.', ',');
+    const avisoEl = document.getElementById('macEssenciaAvisoSemMedida');
+    if (avisoEl) { avisoEl.style.display = 'none'; avisoEl.textContent = ''; }
     atualizarPreviewCustoMac();
     mostrarMsg(`Essência calculada: ${fmtMl(porMl)}`, "sucesso");
   };
