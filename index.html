@@ -714,10 +714,48 @@
   .tam-custo-info { margin-top: 6px; padding-top: 5px; border-top: 1px dashed #2e2e2e; font-size: 0.65rem; color: #ccc; line-height: 1.35; text-align: center; }
   .tam-custo-info strong.lucro { color: #25D366; }
   .tam-custo-info strong.alerta { color: #ff6b6b; }
-  .essencia-helper-box { background: #101010; border: 1px dashed #3a3a3a; border-radius: 8px; padding: 8px 10px; margin-top: 6px; }
-  .essencia-helper-grid { display: grid; grid-template-columns: 1fr 1fr auto; gap: 6px; align-items: end; }
-  .essencia-helper-grid input { padding: 7px 8px; font-size: 0.76rem; }
-  .essencia-helper-grid button { background: rgba(212,175,55,0.16); border: 1px solid var(--dourado); color: var(--dourado-claro); border-radius: 6px; padding: 8px 10px; font-size: 0.72rem; font-weight: 800; cursor: pointer; white-space: nowrap; }
+  .essencia-helper-box { background: #101010; border: 1px dashed #3a3a3a; border-radius: 8px; padding: 7px 9px; margin-top: 8px; }
+  .essencia-helper-grid { display: grid; grid-template-columns: 1fr 0.8fr auto; gap: 5px; align-items: stretch; }
+  .essencia-helper-grid input { width: 100%; min-width: 0; height: 36px; min-height: 36px; padding: 5px 8px; font-size: 0.8rem; border-radius: 6px; border: 1px solid #383838; background: #161616; color: #fff; font-family: inherit; }
+  .essencia-helper-grid input:focus { outline: none; border-color: var(--dourado); }
+  .essencia-helper-grid button { background: rgba(212,175,55,0.16); border: 1px solid var(--dourado); color: var(--dourado-claro); border-radius: 6px; padding: 0 11px; height: 36px; min-height: 36px; font-size: 0.72rem; font-weight: 800; cursor: pointer; white-space: nowrap; }
+  @media (max-width: 480px) {
+    .modal-mac-content { padding: 15px 11px; }
+    .mac-form-secao { padding: 10px; }
+    .essencia-helper-grid { grid-template-columns: 1fr 0.78fr auto; gap: 4px; }
+    .essencia-helper-grid input { height: 34px; min-height: 34px; padding: 4px 7px; font-size: 0.78rem; }
+    .essencia-helper-grid button { height: 34px; min-height: 34px; padding: 0 9px; font-size: 0.7rem; }
+  }
+
+  .mac-lote-calc-box { margin-top: 10px; background: #101010; border: 1px solid rgba(212,175,55,0.38); border-radius: 9px; padding: 10px; }
+  .mac-lote-calc-head { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+  .mac-lote-calc-head span { font-size: 0.73rem; font-weight: 800; color: var(--dourado-claro); }
+  .mac-modo-pills { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; margin-bottom: 8px; }
+  .mac-modo-pill { background: #161616; border: 1px solid #333; color: #aaa; padding: 6px 8px; border-radius: 7px; font-size: 0.69rem; font-weight: 700; cursor: pointer; text-align: center; transition: 0.15s; }
+  .mac-modo-pill.ativo { border-color: var(--dourado); background: rgba(212,175,55,0.16); color: var(--dourado-claro); }
+  .mac-lote-resumo { background: #0a0a0a; border: 1px dashed #333; border-radius: 7px; padding: 7px 9px; font-size: 0.71rem; color: #ccc; line-height: 1.45; margin-bottom: 8px; }
+  .mac-lote-resumo strong { color: var(--dourado-claro); }
+  .mac-envase-lista { display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; }
+  .mac-envase-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; background: #151515; border: 1px solid #2b2b2b; border-radius: 7px; padding: 6px 8px; }
+  .mac-envase-info { display: flex; align-items: center; gap: 6px; min-width: 0; flex: 1; flex-wrap: wrap; }
+  .mac-envase-info strong { font-size: 0.76rem; color: var(--dourado-claro); }
+  .mac-envase-max { background: rgba(212,175,55,0.12); border: 1px solid rgba(212,175,55,0.35); color: var(--dourado-claro); font-size: 0.62rem; font-weight: 700; padding: 2px 6px; border-radius: 5px; cursor: pointer; }
+  .mac-envase-subml { font-size: 0.66rem; color: #888; font-weight: 600; }
+  .mac-envase-stepper { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
+  .mac-envase-stepper button { width: 30px; height: 30px; border-radius: 6px; border: 1px solid #444; background: #0e0e0e; color: var(--dourado-claro); font-size: 1rem; font-weight: 800; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .mac-envase-stepper button:active { background: var(--dourado); color: #0d0d0d; }
+  .mac-envase-stepper input { width: 42px; height: 30px; min-height: 30px; text-align: center; border-radius: 6px; border: 1px solid #444; background: #0b0b0b; color: #fff; font-weight: 800; font-size: 0.8rem; padding: 2px; }
+  .mac-sobra-bar { background: #0b0b0b; border: 1px solid #2c2c2c; border-radius: 7px; padding: 7px 9px; font-size: 0.7rem; color: #bbb; display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .mac-sobra-bar.excesso { border-color: #c94a4a; color: #ff6b6b; background: rgba(201,74,74,0.08); }
+  .mac-sobra-bar.ok { border-color: rgba(37,211,102,0.45); color: #25D366; }
+  .mac-sobra-btn { width: 100%; margin-top: 7px; padding: 8px 10px; border-radius: 7px; border: 1px dashed #555; background: #151515; color: #ccc; font-size: 0.71rem; font-weight: 700; cursor: pointer; text-align: left; line-height: 1.35; transition: 0.15s; }
+  .mac-sobra-btn.ativo { border-style: solid; border-color: #25D366; background: rgba(37,211,102,0.12); color: #25D366; }
+
+  .mac-tam-selector-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 7px 0; }
+  .mac-tam-pill { background: #141414; border: 1px solid #333; border-radius: 7px; padding: 7px 6px; font-size: 0.73rem; font-weight: 800; color: #888; cursor: pointer; text-align: center; transition: 0.15s; user-select: none; }
+  .mac-tam-pill.ativo { border-color: #25D366; background: rgba(37,211,102,0.12); color: #25D366; }
+  .custo-sim-card.inativo { opacity: 0.42; border-color: #262626; }
+  .custo-sim-frasco-sel { width: 100%; margin-top: 6px; padding: 5px 6px; font-size: 0.66rem; border-radius: 5px; border: 1px solid #333; background: #161616; color: #ddd; font-family: inherit; }
 </style>
 <script src="/_aistudio-iframe.js?v=29045eb3"></script></head>
 <body>
@@ -1259,13 +1297,13 @@
         <div class="input-group">
           <label>Concentração (%) *</label>
           <div class="mac-input-sufixo">
-            <input type="text" id="macConcentracao" placeholder="Ex: 30" maxlength="8" oninput="this.value=this.value.replace(/[^0-9.,]/g,''); atualizarPreviewCustoMac();">
+            <input type="text" id="macConcentracao" placeholder="Ex: 30" maxlength="8" oninput="this.value=this.value.replace(/[^0-9.,]/g,''); onInputConcentracaoMac();">
             <span>%</span>
           </div>
         </div>
         <div class="input-group">
           <label>Volume / Quantidade *</label>
-          <input type="text" id="macVolumeLote" placeholder="Ex: 100ml ou 50g" maxlength="30" autocomplete="off" oninput="atualizarPreviewCustoMac()">
+          <input type="text" id="macVolumeLote" placeholder="Ex: 100ml ou 50g" maxlength="30" autocomplete="off" oninput="onInputVolumeLoteMac()">
         </div>
       </div>
 
@@ -1341,6 +1379,61 @@
         <label style="display:block; font-size:0.68rem; color:#aaa; margin-bottom:6px; font-weight:700; text-transform:uppercase;">Ingredientes da sua base (%) *</label>
         <div id="macIngredientesCustom"></div>
         <button type="button" class="btn-mac-ing-add" onclick="adicionarIngredienteMac()">+ Adicionar ingrediente</button>
+      </div>
+
+      <div id="macLoteCalcBox" class="mac-lote-calc-box">
+        <div class="mac-lote-calc-head">
+          <span>🍾 Rendimento do Lote &amp; Envase (opcional)</span>
+        </div>
+        <div class="mac-modo-pills">
+          <button type="button" class="mac-modo-pill ativo" id="macModoPillEssencia" onclick="mudarModoCalculoLoteMac('essencia')">🧪 Tenho X ml de essência</button>
+          <button type="button" class="mac-modo-pill" id="macModoPillLote" onclick="mudarModoCalculoLoteMac('lote')">⚗️ Pelo volume total</button>
+        </div>
+        <div id="macLoteEssenciaRow" class="input-group" style="margin-bottom:8px;">
+          <label>Essência disponível para este lote (ml)</label>
+          <input type="number" id="macLoteEssenciaMl" min="0" step="0.1" placeholder="Ex: 100" inputmode="decimal" oninput="onInputLoteEssenciaMac()" style="height:36px; min-height:36px; padding:6px 10px; font-size:0.85rem;">
+        </div>
+        <div id="macLoteResumo" class="mac-lote-resumo">Informe a concentração (%) e a essência em ml (ou o volume do lote) para calcular quantos frascos rende.</div>
+        <div class="mac-envase-lista">
+          <div class="mac-envase-row">
+            <div class="mac-envase-info">
+              <strong>30 ml</strong>
+              <button type="button" class="mac-envase-max" id="macEnvMax30" onclick="preencherMaxFrascoLoteMac(30)">máx 0</button>
+              <span class="mac-envase-subml" id="macEnvSub30"></span>
+            </div>
+            <div class="mac-envase-stepper">
+              <button type="button" onclick="ajustarFrascoLoteMac(30, -1)">−</button>
+              <input type="number" id="macFrascos30" min="0" step="1" value="0" inputmode="numeric" oninput="onInputFrascoLoteMac(30)">
+              <button type="button" onclick="ajustarFrascoLoteMac(30, 1)">+</button>
+            </div>
+          </div>
+          <div class="mac-envase-row">
+            <div class="mac-envase-info">
+              <strong>50 ml</strong>
+              <button type="button" class="mac-envase-max" id="macEnvMax50" onclick="preencherMaxFrascoLoteMac(50)">máx 0</button>
+              <span class="mac-envase-subml" id="macEnvSub50"></span>
+            </div>
+            <div class="mac-envase-stepper">
+              <button type="button" onclick="ajustarFrascoLoteMac(50, -1)">−</button>
+              <input type="number" id="macFrascos50" min="0" step="1" value="0" inputmode="numeric" oninput="onInputFrascoLoteMac(50)">
+              <button type="button" onclick="ajustarFrascoLoteMac(50, 1)">+</button>
+            </div>
+          </div>
+          <div class="mac-envase-row">
+            <div class="mac-envase-info">
+              <strong>100 ml</strong>
+              <button type="button" class="mac-envase-max" id="macEnvMax100" onclick="preencherMaxFrascoLoteMac(100)">máx 0</button>
+              <span class="mac-envase-subml" id="macEnvSub100"></span>
+            </div>
+            <div class="mac-envase-stepper">
+              <button type="button" onclick="ajustarFrascoLoteMac(100, -1)">−</button>
+              <input type="number" id="macFrascos100" min="0" step="1" value="0" inputmode="numeric" oninput="onInputFrascoLoteMac(100)">
+              <button type="button" onclick="ajustarFrascoLoteMac(100, 1)">+</button>
+            </div>
+          </div>
+        </div>
+        <div id="macLoteSobraBar" class="mac-sobra-bar">Envasado: 0 ml · Sobra: 0 ml</div>
+        <button type="button" id="btnToggleAbsorverSobra" class="mac-sobra-btn" style="display:none;" onclick="toggleAbsorverSobraMac()"></button>
       </div>
 
       <div id="macPreviewCustoCatalogo" class="mac-custo-preview-box" style="display:none;"></div>
@@ -1686,6 +1779,11 @@
   let insumoPagamentoSel = 'pix';
   let insumoCartaoModSel = 'avista';
   let macEssenciaModoSel = 'auto';
+  let macTamanhosSel = [30, 50, 100];
+  let macFrascosCustom = { '30': '', '50': '', '100': '' };
+  let macModoCalculoLote = 'essencia';
+  let macFrascosLote = { '30': 0, '50': 0, '100': 0 };
+  let macAbsorverSobra = false;
   let simBaseSel = 'turbo-nickson-v2';
   let simConcSel = '30';
   let simEssenciaKey = '';
@@ -3746,6 +3844,7 @@
     } else {
       grupoCustom.style.display = 'none';
     }
+    if (typeof atualizarCalculoLoteMac === 'function') atualizarCalculoLoteMac();
     if (typeof atualizarPreviewCustoMac === 'function') atualizarPreviewCustoMac();
   };
 
@@ -4043,12 +4142,27 @@
     if (!m) return;
     limparFormulario();
     macOrigemId.value = m.id;
+
+    const tamsEscolhidos = Array.isArray(m.tamanhosCatalogo)
+      ? m.tamanhosCatalogo.map(Number).filter(t => [30, 50, 100].includes(t))
+      : [];
+    if (tamsEscolhidos.length > 0) {
+      [30, 50, 100].forEach(tam => {
+        const chk = document.getElementById('chk-' + tam);
+        if (chk) chk.checked = tamsEscolhidos.includes(tam);
+        atualizarCardTamanho(String(tam));
+      });
+    }
+
     const macBanner = document.getElementById('mac-origem-banner');
     if (macBanner) {
       const loteTxt = m.numeroLote ? `<strong>${esc(m.numeroLote)}</strong> · ` : '';
       const custoRes = typeof calcularCustoPerfumeCatalogo === 'function' ? calcularCustoPerfumeCatalogo(m) : null;
-      const resumoCustos = (custoRes && (custoRes.tamanhos[30].total > 0 || custoRes.tamanhos[50].total > 0 || custoRes.tamanhos[100].total > 0))
-        ? `<div style="margin-top:6px; padding-top:6px; border-top:1px dashed rgba(212,175,55,0.35); color:#25D366; font-weight:700;">💰 Custo estimado: 30ml <strong>${fmt(custoRes.tamanhos[30].total)}</strong> · 50ml <strong>${fmt(custoRes.tamanhos[50].total)}</strong> · 100ml <strong>${fmt(custoRes.tamanhos[100].total)}</strong></div>`
+      const tamsMostrar = tamsEscolhidos.length > 0 ? tamsEscolhidos : [30, 50, 100];
+      const temCusto = custoRes && tamsMostrar.some(t => custoRes.tamanhos[t]?.total > 0);
+      const partes = tamsMostrar.map(t => `${t}ml <strong>${fmt(custoRes.tamanhos[t].total)}</strong>`).join(' · ');
+      const resumoCustos = temCusto
+        ? `<div style="margin-top:6px; padding-top:6px; border-top:1px dashed rgba(212,175,55,0.35); color:#25D366; font-weight:700;">💰 Custo estimado: ${partes}</div>`
         : '';
       macBanner.innerHTML = `⏳ Lote vinculado à maceração: ${loteTxt}<strong>${esc(capitalizeWords(m.nome || ''))}</strong>. Ao salvar no catálogo, este lote será registrado automaticamente no <strong>Histórico de Maceração</strong>.${resumoCustos}`;
       macBanner.style.display = 'block';
@@ -4134,10 +4248,18 @@
     else if (m.resultado === 'reprovado') tags.push(`<span class="mac-tag red">❌ Reprovado</span>`);
     if (m.notaMedia > 0) tags.push(`<span class="mac-tag gold">⭐ ${Number(m.notaMedia).toFixed(1)}/10</span>`);
     if (m.compartilhada) tags.push(`<span class="mac-tag blue">🔗 Link ativo</span>`);
+    if (m.frascosLote && typeof m.frascosLote === 'object') {
+      const fPartes = [30, 50, 100].filter(t => Number(m.frascosLote[t] || 0) > 0).map(t => `${m.frascosLote[t]}× ${t}ml`);
+      if (fPartes.length > 0) tags.push(`<span class="mac-tag">🍾 ${fPartes.join(' · ')}</span>`);
+    }
     if (typeof calcularCustoPerfumeCatalogo === 'function') {
       const custoRes = calcularCustoPerfumeCatalogo(m);
-      if (custoRes && (custoRes.baseInfo.custoPorMl > 0 || custoRes.essenciaMl > 0)) {
-        tags.push(`<span class="mac-tag green">💰 30ml: ${fmt(custoRes.tamanhos[30].total)} · 50ml: ${fmt(custoRes.tamanhos[50].total)} · 100ml: ${fmt(custoRes.tamanhos[100].total)}</span>`);
+      const tamsMostrar = Array.isArray(m.tamanhosCatalogo) && m.tamanhosCatalogo.length > 0
+        ? m.tamanhosCatalogo.map(Number).filter(t => [30, 50, 100].includes(t))
+        : [30, 50, 100];
+      if (custoRes && (custoRes.baseInfo.custoPorMl > 0 || custoRes.essenciaMl > 0) && tamsMostrar.length > 0) {
+        const resumo = tamsMostrar.map(t => `${t}ml: ${fmt(custoRes.tamanhos[t].total)}`).join(' · ');
+        tags.push(`<span class="mac-tag green">💰 ${resumo}${custoRes.sobraRateadaAtiva ? ' (c/ sobra)' : ''}</span>`);
       }
     }
     return tags.length ? `<div class="mac-tags-row">${tags.join('')}</div>` : '';
@@ -4220,8 +4342,9 @@
             <div class="bloco"><div class="lbl">Macerado</div><div class="val">${diasFinal}d</div></div>
             <div class="bloco"><div class="lbl">${labelCol4}</div><div class="val" style="font-size: 0.78rem; color:${corCol4};">${esc(dataHistFormatada)}</div></div>
           </div>
-          <div class="mac-acoes" style="grid-template-columns: 1fr 1fr 1fr;">
+          <div class="mac-acoes duas">
             <button class="btn-mac-acao btn-mac-ficha" onclick="abrirFichaMac('${esc(m.id)}')">📋 Ficha</button>
+            <button class="btn-mac-acao btn-mac-editar" onclick="abrirEdicaoMac('${esc(m.id)}')">✏️ Editar</button>
             <button class="btn-mac-acao btn-mac-duplicar" onclick="duplicarMac('${esc(m.id)}')">📑 Novo Lote</button>
             <button class="btn-mac-acao btn-mac-excluir" onclick="excluirMac('${esc(m.id)}', true)">🗑️ Excluir</button>
           </div>
@@ -4386,6 +4509,19 @@
     toggleMacAvaliacaoNotas();
 
     document.getElementById('macFeedback').value = '';
+    macTamanhosSel = [30, 50, 100];
+    macFrascosCustom = { '30': '', '50': '', '100': '' };
+    macModoCalculoLote = 'essencia';
+    macFrascosLote = { '30': 0, '50': 0, '100': 0 };
+    macAbsorverSobra = false;
+    const loteEssEl = document.getElementById('macLoteEssenciaMl');
+    if (loteEssEl) loteEssEl.value = '';
+    [30, 50, 100].forEach(t => {
+      const fEl = document.getElementById('macFrascos' + t);
+      if (fEl) fEl.value = '0';
+    });
+    if (typeof sincronizarUICalculadoraLoteMac === 'function') sincronizarUICalculadoraLoteMac();
+
     document.getElementById('modalMacTitulo').innerText = '⏳ Novo Perfume em Maceração';
     document.getElementById('btnSalvarMac').innerText = 'Salvar';
     if (typeof atualizarPreviewCustoMac === 'function') atualizarPreviewCustoMac();
@@ -4460,7 +4596,48 @@
     toggleMacAvaliacaoNotas();
 
     document.getElementById('macFeedback').value = modoDuplicar ? '' : (m.feedback || '');
+
+    macTamanhosSel = (Array.isArray(m.tamanhosCatalogo) && m.tamanhosCatalogo.length > 0)
+      ? m.tamanhosCatalogo.map(Number).filter(t => [30, 50, 100].includes(t))
+      : [30, 50, 100];
+    if (macTamanhosSel.length === 0) macTamanhosSel = [30, 50, 100];
+    macFrascosCustom = {
+      '30': String(m.frascosCustom?.['30'] || ''),
+      '50': String(m.frascosCustom?.['50'] || ''),
+      '100': String(m.frascosCustom?.['100'] || '')
+    };
+    macModoCalculoLote = m.modoCalculoLote === 'lote' ? 'lote' : (m.essenciaLoteMl > 0 ? 'essencia' : (m.volumeLote ? 'lote' : 'essencia'));
+    const loteEssEl = document.getElementById('macLoteEssenciaMl');
+    if (loteEssEl) {
+      if (m.essenciaLoteMl > 0) {
+        loteEssEl.value = String(m.essenciaLoteMl);
+      } else {
+        const parsedL = parseQuantidadeInsumo(m.volumeLote || '', 'base');
+        const concN = parseFloat(String(m.concentracao || '').replace(',', '.')) || 0;
+        if (parsedL && (parsedL.tipo === 'volume' || parsedL.tipo === 'peso') && concN > 0) {
+          loteEssEl.value = String(Number((parsedL.qtdBase * (concN / 100)).toFixed(1)));
+        } else {
+          loteEssEl.value = '';
+        }
+      }
+    }
+    macFrascosLote = {
+      '30': Math.max(0, parseInt(m.frascosLote?.['30'] || 0, 10) || 0),
+      '50': Math.max(0, parseInt(m.frascosLote?.['50'] || 0, 10) || 0),
+      '100': Math.max(0, parseInt(m.frascosLote?.['100'] || 0, 10) || 0)
+    };
+    [30, 50, 100].forEach(t => {
+      const fEl = document.getElementById('macFrascos' + t);
+      if (fEl) fEl.value = String(macFrascosLote[t]);
+    });
+    macAbsorverSobra = Boolean(m.absorverSobraCusto);
+    if (typeof sincronizarUICalculadoraLoteMac === 'function') sincronizarUICalculadoraLoteMac();
     if (typeof atualizarPreviewCustoMac === 'function') atualizarPreviewCustoMac();
+  }
+
+  function rolarModalMacAoTopo() {
+    const mc = document.querySelector('#modalMac .modal-mac-content');
+    if (mc) mc.scrollTop = 0;
   }
 
   window.abrirModalNovaMac = function() {
@@ -4468,6 +4645,7 @@
     atualizarDatalistsMac();
     atualizarStatusImgbbUI();
     document.getElementById('modalMac').classList.add('ativo');
+    rolarModalMacAoTopo();
   };
 
   window.abrirEdicaoMac = function(id) {
@@ -4481,6 +4659,7 @@
     document.getElementById('btnSalvarMac').innerText = 'Salvar Alterações';
     atualizarStatusImgbbUI();
     document.getElementById('modalMac').classList.add('ativo');
+    rolarModalMacAoTopo();
   };
 
   window.duplicarMac = function(id) {
@@ -4494,6 +4673,7 @@
     document.getElementById('btnSalvarMac').innerText = 'Criar Novo Lote';
     atualizarStatusImgbbUI();
     document.getElementById('modalMac').classList.add('ativo');
+    rolarModalMacAoTopo();
     mostrarMsg("Ajuste concentração, base ou dias e salve o novo lote.", "sucesso");
   };
 
@@ -4577,6 +4757,9 @@
     const essenciaInsumoKey = document.getElementById('macEssenciaInsumo')?.value || '';
     const essenciaCustoMlRaw = parseFloat(String(document.getElementById('macEssenciaCustoMl')?.value || '').replace(',', '.'));
     const essenciaCustoMl = (!isNaN(essenciaCustoMlRaw) && essenciaCustoMlRaw > 0) ? Number(essenciaCustoMlRaw.toFixed(4)) : 0;
+    const essLoteRaw = parseFloat(String(document.getElementById('macLoteEssenciaMl')?.value || '').replace(',', '.'));
+    const essenciaLoteMl = (!isNaN(essLoteRaw) && essLoteRaw > 0) ? Number(essLoteRaw.toFixed(2)) : 0;
+    const tamanhosCatalogo = macTamanhosSel.length > 0 ? macTamanhosSel.slice().sort((a, b) => a - b) : [30, 50, 100];
 
     try {
       const dados = {
@@ -4594,6 +4777,20 @@
         essenciaInsumoKey,
         essenciaCustoMl,
         essenciaModoCusto: macEssenciaModoSel === 'manual' ? 'manual' : 'auto',
+        tamanhosCatalogo,
+        frascosCustom: {
+          '30': String(macFrascosCustom['30'] || ''),
+          '50': String(macFrascosCustom['50'] || ''),
+          '100': String(macFrascosCustom['100'] || '')
+        },
+        modoCalculoLote: macModoCalculoLote === 'lote' ? 'lote' : 'essencia',
+        essenciaLoteMl,
+        frascosLote: {
+          '30': Math.max(0, parseInt(macFrascosLote['30'] || 0, 10) || 0),
+          '50': Math.max(0, parseInt(macFrascosLote['50'] || 0, 10) || 0),
+          '100': Math.max(0, parseInt(macFrascosLote['100'] || 0, 10) || 0)
+        },
+        absorverSobraCusto: Boolean(macAbsorverSobra),
         tipoOnde,
         linkSite,
         nomeVendedor: tipoOnde === 'vendedor' ? nomeVendedor : '',
@@ -5404,12 +5601,24 @@
     };
   }
 
-  function resolverCustoEmbalagem(slotKey, indice = null) {
+  function listarFrascosInsumos(indice = null) {
+    const { lista } = indice || construirIndiceItensInsumo();
+    return lista.filter(x => x.tipo === 'unidade' && (x.categoria === 'frasco' || /frasco|vidro/i.test(x.itemKey)));
+  }
+
+  function resolverCustoEmbalagem(slotKey, indice = null, customItemKey = '') {
     const cfg = garantirConfigCustos();
     const { mapa, lista } = indice || construirIndiceItensInsumo();
     const slot = EMBALAGENS_PADRAO_SLOTS.find(s => s.key === slotKey);
     const reg = cfg.embalagens[slotKey] || { itemKey: '', custoManualUn: 0, modo: 'auto' };
     const manual = Number(reg.custoManualUn || 0);
+
+    if (customItemKey && mapa.has(customItemKey)) {
+      const customInfo = mapa.get(customItemKey);
+      if (customInfo.tipo === 'unidade') {
+        return { custoUn: customInfo.custoUnit, origem: 'custom-lote', itemInfo: customInfo, reg };
+      }
+    }
 
     if (reg.modo === 'manual') {
       return { custoUn: manual > 0 ? manual : 0, origem: manual > 0 ? 'manual' : 'sem-custo', itemInfo: null, reg };
@@ -5463,13 +5672,62 @@
       ? calcularCustoBaseMac(params.baseId, params.ingredientesCustom, idx)
       : { baseId: '', baseNome: 'Base não selecionada', custoPorMl: 0, custoPor100ml: 0, custoPorLitro: 0, detalhesLinhas: [], faltando: 0 };
 
+    const frascosCustom = params?.frascosCustom || {};
     const emb = {
-      frasco30: resolverCustoEmbalagem('frasco30', idx),
-      frasco50: resolverCustoEmbalagem('frasco50', idx),
-      frasco100: resolverCustoEmbalagem('frasco100', idx),
+      frasco30: resolverCustoEmbalagem('frasco30', idx, frascosCustom['30'] || ''),
+      frasco50: resolverCustoEmbalagem('frasco50', idx, frascosCustom['50'] || ''),
+      frasco100: resolverCustoEmbalagem('frasco100', idx, frascosCustom['100'] || ''),
       caixa: resolverCustoEmbalagem('caixa', idx),
       etiqueta: resolverCustoEmbalagem('etiqueta', idx)
     };
+
+    let volLote = 0;
+    let volEssLote = 0;
+    let volBaseLote = 0;
+    const essLoteInput = Number(params?.essenciaLoteMl || 0);
+    if (params?.modoCalculoLote === 'essencia' && essLoteInput > 0 && concPct > 0) {
+      volEssLote = essLoteInput;
+      volLote = essLoteInput / (concPct / 100);
+      volBaseLote = Math.max(0, volLote - volEssLote);
+    } else {
+      const parsedLote = parseQuantidadeInsumo(params?.volumeLote || '', 'base');
+      if (parsedLote && (parsedLote.tipo === 'volume' || parsedLote.tipo === 'peso') && parsedLote.qtdBase > 0) {
+        volLote = parsedLote.qtdBase;
+        if (concPct > 0) {
+          volEssLote = volLote * (concPct / 100);
+          volBaseLote = Math.max(0, volLote - volEssLote);
+        }
+      } else if (essLoteInput > 0 && concPct > 0) {
+        volEssLote = essLoteInput;
+        volLote = essLoteInput / (concPct / 100);
+        volBaseLote = Math.max(0, volLote - volEssLote);
+      }
+    }
+
+    let custoLote = null;
+    if (volLote > 0 && concPct > 0) {
+      const custoEssLote = volEssLote * essenciaMl;
+      const custoBaseLote = volBaseLote * baseInfo.custoPorMl;
+      custoLote = {
+        volumeMl: volLote,
+        volEssLote,
+        volBaseLote,
+        custoEssLote,
+        custoBaseLote,
+        totalLiquido: custoEssLote + custoBaseLote
+      };
+    }
+
+    const frascosLote = params?.frascosLote || {};
+    const q30 = Math.max(0, parseInt(frascosLote['30'] || 0, 10) || 0);
+    const q50 = Math.max(0, parseInt(frascosLote['50'] || 0, 10) || 0);
+    const q100 = Math.max(0, parseInt(frascosLote['100'] || 0, 10) || 0);
+    const volumeEnvasado = q30 * 30 + q50 * 50 + q100 * 100;
+    const sobraMl = volLote > 0 ? (volLote - volumeEnvasado) : 0;
+    const custoLiqPorMlNormal = (concPct / 100) * essenciaMl + (1 - concPct / 100) * baseInfo.custoPorMl;
+    const custoSobra = sobraMl > 0 ? sobraMl * custoLiqPorMlNormal : 0;
+    const sobraRateadaAtiva = Boolean(params?.absorverSobraCusto && custoLote && volumeEnvasado > 0 && sobraMl > 0.01);
+    const extraPorMlSobra = sobraRateadaAtiva ? (custoSobra / volumeEnvasado) : 0;
 
     const tamanhos = {};
     [30, 50, 100].forEach(tam => {
@@ -5477,7 +5735,9 @@
       const volBase = tam * (1 - concPct / 100);
       const custoEss = volEss * essenciaMl;
       const custoBase = volBase * baseInfo.custoPorMl;
-      const custoLiquido = custoEss + custoBase;
+      const qtdTam = Math.max(0, parseInt(frascosLote[tam] || 0, 10) || 0);
+      const custoRateioSobra = (sobraRateadaAtiva && qtdTam > 0) ? (tam * extraPorMlSobra) : 0;
+      const custoLiquido = custoEss + custoBase + custoRateioSobra;
       const custoFrasco = emb[`frasco${tam}`].custoUn;
       const custoCaixa = emb.caixa.custoUn;
       const custoEtiqueta = emb.etiqueta.custoUn;
@@ -5489,6 +5749,7 @@
         volBase,
         custoEss,
         custoBase,
+        custoRateioSobra,
         custoLiquido,
         custoFrasco,
         custoCaixa,
@@ -5498,28 +5759,16 @@
       };
     });
 
-    const parsedLote = parseQuantidadeInsumo(params?.volumeLote || '', 'base');
-    let custoLote = null;
-    if (parsedLote && (parsedLote.tipo === 'volume' || parsedLote.tipo === 'peso') && concPct > 0) {
-      const volLote = parsedLote.qtdBase;
-      const volEssLote = volLote * (concPct / 100);
-      const volBaseLote = volLote * (1 - concPct / 100);
-      custoLote = {
-        volumeMl: volLote,
-        volEssLote,
-        volBaseLote,
-        custoEssLote: volEssLote * essenciaMl,
-        custoBaseLote: volBaseLote * baseInfo.custoPorMl,
-        totalLiquido: volEssLote * essenciaMl + volBaseLote * baseInfo.custoPorMl
-      };
-    }
+    const tamsCheck = (Array.isArray(params?.tamanhosCatalogo) && params.tamanhosCatalogo.length > 0)
+      ? params.tamanhosCatalogo.map(Number).filter(t => [30, 50, 100].includes(t))
+      : [30, 50, 100];
 
     const faltas = [];
     if (!params?.baseId) faltas.push('selecione uma base');
     else if (baseInfo.faltando > 0) faltas.push(`${baseInfo.faltando} ingrediente(s) da base sem preço`);
     if (concPct <= 0) faltas.push('informe a % de essência');
     if (essenciaMl <= 0) faltas.push('custo da essência (R$/ml)');
-    if (emb.frasco30.custoUn <= 0 || emb.frasco50.custoUn <= 0 || emb.frasco100.custoUn <= 0) faltas.push('algum frasco sem preço');
+    if (tamsCheck.some(t => emb[`frasco${t}`].custoUn <= 0)) faltas.push('frasco selecionado sem preço');
     if (emb.caixa.custoUn <= 0) faltas.push('caixa sem preço');
     if (emb.etiqueta.custoUn <= 0) faltas.push('etiqueta sem preço');
 
@@ -5530,27 +5779,50 @@
       emb,
       tamanhos,
       custoLote,
+      volumeEnvasado,
+      sobraMl,
+      custoSobra,
+      sobraRateadaAtiva,
       faltas
     };
   }
 
-  function renderCardsSimulacao3050100(custoRes) {
+  function renderCardsSimulacao3050100(custoRes, opts = {}) {
+    const selecionados = Array.isArray(opts.tamanhosSelecionados) && opts.tamanhosSelecionados.length > 0
+      ? opts.tamanhosSelecionados
+      : [30, 50, 100];
+    const interativo = Boolean(opts.interativo);
+    const frascosOpts = Array.isArray(opts.frascosDisponiveis) ? opts.frascosDisponiveis : [];
+    const frascosCustom = opts.frascosCustom || {};
+    const listaTams = interativo ? [30, 50, 100] : selecionados;
+
     return `<div class="custo-sim-grid">
-      ${[30, 50, 100].map(tam => {
+      ${listaTams.map(tam => {
         const d = custoRes.tamanhos[tam];
+        const ativo = selecionados.includes(tam);
+        const customKey = frascosCustom[String(tam)] || '';
+        const mostrarSelectVidro = interativo && (frascosOpts.length > 1 || Boolean(customKey));
+        const selectVidroHtml = mostrarSelectVidro ? `
+          <select class="custo-sim-frasco-sel" onchange="alterarFrascoCustomMac(${tam}, this.value)">
+            <option value="">Vidro padrão (config)</option>
+            ${frascosOpts.map(f => `<option value="${esc(f.itemKey)}" ${customKey === f.itemKey ? 'selected' : ''}>${esc(f.nome)} (${fmt(f.custoUnit)})</option>`).join('')}
+          </select>
+        ` : '';
         return `
-          <div class="custo-sim-card">
+          <div class="custo-sim-card ${interativo && !ativo ? 'inativo' : ''}">
             <div class="custo-sim-card-head">
-              <span>${tam} ml</span>
+              <span>${tam} ml${interativo ? (ativo ? ' ✓' : '') : ''}</span>
               <strong>${fmt(d.total)}</strong>
             </div>
             <div class="custo-sim-det">
               <div><span>Essência (${d.volEss.toFixed(1).replace('.', ',')}ml)</span><span>${fmt(d.custoEss)}</span></div>
               <div><span>Base (${d.volBase.toFixed(1).replace('.', ',')}ml)</span><span>${fmt(d.custoBase)}</span></div>
+              ${d.custoRateioSobra > 0 ? `<div style="color:#25D366;"><span>+ Rateio sobra</span><span>${fmt(d.custoRateioSobra)}</span></div>` : ''}
               <div><span>Frasco ${tam}ml</span><span>${fmt(d.custoFrasco)}</span></div>
               <div><span>Caixa</span><span>${fmt(d.custoCaixa)}</span></div>
               <div><span>Etiqueta</span><span>${fmt(d.custoEtiqueta)}</span></div>
             </div>
+            ${selectVidroHtml}
           </div>
         `;
       }).join('')}
@@ -5569,6 +5841,7 @@
       }
       if (document.getElementById('modalMac')?.classList.contains('ativo')) {
         renderBasesMac();
+        atualizarCalculoLoteMac();
         atualizarPreviewCustoMac();
       }
       if (document.getElementById('section-form')?.classList.contains('active')) {
@@ -5982,6 +6255,7 @@
     } else {
       macEssenciaModoSel = 'manual';
     }
+    atualizarCalculoLoteMac();
     atualizarPreviewCustoMac();
   };
 
@@ -5990,6 +6264,7 @@
     macEssenciaModoSel = 'manual';
     const avisoEl = document.getElementById('macEssenciaAvisoSemMedida');
     if (avisoEl) { avisoEl.style.display = 'none'; avisoEl.textContent = ''; }
+    atualizarCalculoLoteMac();
     atualizarPreviewCustoMac();
   };
 
@@ -6005,9 +6280,222 @@
     document.getElementById('macEssenciaCustoMl').value = String(porMl.toFixed(4)).replace(/\.?0+$/, '').replace('.', ',');
     const avisoEl = document.getElementById('macEssenciaAvisoSemMedida');
     if (avisoEl) { avisoEl.style.display = 'none'; avisoEl.textContent = ''; }
+    atualizarCalculoLoteMac();
     atualizarPreviewCustoMac();
     mostrarMsg(`Essência calculada: ${fmtMl(porMl)}`, "sucesso");
   };
+
+  function fmtVolMl(n) {
+    const val = Number(n || 0);
+    if (Math.abs(val - Math.round(val)) < 0.05) return String(Math.round(val));
+    return val.toFixed(1).replace('.', ',');
+  }
+
+  function obterVolumeTotalLoteModalMac() {
+    const concPct = parseFloat(String(document.getElementById('macConcentracao')?.value || '').replace(',', '.')) || 0;
+    const essMl = parseFloat(String(document.getElementById('macLoteEssenciaMl')?.value || '').replace(',', '.')) || 0;
+    if (macModoCalculoLote === 'essencia' && essMl > 0 && concPct > 0) {
+      const totalMl = essMl / (concPct / 100);
+      return { totalMl, essMl, baseMl: Math.max(0, totalMl - essMl), concPct };
+    }
+    const parsedLote = parseQuantidadeInsumo(document.getElementById('macVolumeLote')?.value || '', 'base');
+    if (parsedLote && (parsedLote.tipo === 'volume' || parsedLote.tipo === 'peso') && parsedLote.qtdBase > 0) {
+      const totalMl = parsedLote.qtdBase;
+      const e = concPct > 0 ? totalMl * (concPct / 100) : 0;
+      return { totalMl, essMl: e, baseMl: Math.max(0, totalMl - e), concPct };
+    }
+    if (essMl > 0 && concPct > 0) {
+      const totalMl = essMl / (concPct / 100);
+      return { totalMl, essMl, baseMl: Math.max(0, totalMl - essMl), concPct };
+    }
+    return { totalMl: 0, essMl: 0, baseMl: 0, concPct };
+  }
+
+  function sincronizarUICalculadoraLoteMac() {
+    const pillEss = document.getElementById('macModoPillEssencia');
+    const pillLote = document.getElementById('macModoPillLote');
+    const rowEss = document.getElementById('macLoteEssenciaRow');
+    if (pillEss) pillEss.classList.toggle('ativo', macModoCalculoLote === 'essencia');
+    if (pillLote) pillLote.classList.toggle('ativo', macModoCalculoLote === 'lote');
+    if (rowEss) rowEss.style.display = macModoCalculoLote === 'essencia' ? 'block' : 'none';
+    atualizarCalculoLoteMac();
+  }
+
+  window.mudarModoCalculoLoteMac = function(modo) {
+    macModoCalculoLote = modo === 'lote' ? 'lote' : 'essencia';
+    sincronizarUICalculadoraLoteMac();
+    atualizarPreviewCustoMac();
+  };
+
+  window.onInputConcentracaoMac = function() {
+    if (macModoCalculoLote === 'essencia') {
+      const essMl = parseFloat(String(document.getElementById('macLoteEssenciaMl')?.value || '').replace(',', '.')) || 0;
+      const concPct = parseFloat(String(document.getElementById('macConcentracao')?.value || '').replace(',', '.')) || 0;
+      const volInput = document.getElementById('macVolumeLote');
+      if (volInput && essMl > 0 && concPct > 0) {
+        const tot = essMl / (concPct / 100);
+        volInput.value = (Math.abs(tot - Math.round(tot)) < 0.05 ? String(Math.round(tot)) : tot.toFixed(1)) + 'ml';
+      }
+    }
+    atualizarCalculoLoteMac();
+    atualizarPreviewCustoMac();
+  };
+
+  window.onInputLoteEssenciaMac = function() {
+    const essMl = parseFloat(String(document.getElementById('macLoteEssenciaMl')?.value || '').replace(',', '.')) || 0;
+    const concPct = parseFloat(String(document.getElementById('macConcentracao')?.value || '').replace(',', '.')) || 0;
+    const volInput = document.getElementById('macVolumeLote');
+    if (volInput && essMl > 0 && concPct > 0) {
+      const tot = essMl / (concPct / 100);
+      volInput.value = (Math.abs(tot - Math.round(tot)) < 0.05 ? String(Math.round(tot)) : tot.toFixed(1)) + 'ml';
+    }
+    atualizarCalculoLoteMac();
+    atualizarPreviewCustoMac();
+  };
+
+  window.onInputVolumeLoteMac = function() {
+    if (macModoCalculoLote === 'lote') {
+      const parsedL = parseQuantidadeInsumo(document.getElementById('macVolumeLote')?.value || '', 'base');
+      const concPct = parseFloat(String(document.getElementById('macConcentracao')?.value || '').replace(',', '.')) || 0;
+      const essInput = document.getElementById('macLoteEssenciaMl');
+      if (essInput && parsedL && (parsedL.tipo === 'volume' || parsedL.tipo === 'peso') && concPct > 0) {
+        essInput.value = String(Number((parsedL.qtdBase * (concPct / 100)).toFixed(1)));
+      }
+    }
+    atualizarCalculoLoteMac();
+    atualizarPreviewCustoMac();
+  };
+
+  window.ajustarFrascoLoteMac = function(tam, delta) {
+    const atual = Math.max(0, parseInt(macFrascosLote[tam] || 0, 10) || 0);
+    const novo = Math.max(0, atual + delta);
+    macFrascosLote[tam] = novo;
+    const inp = document.getElementById('macFrascos' + tam);
+    if (inp) inp.value = String(novo);
+    atualizarCalculoLoteMac();
+    atualizarPreviewCustoMac();
+  };
+
+  window.onInputFrascoLoteMac = function(tam) {
+    const inp = document.getElementById('macFrascos' + tam);
+    const val = Math.max(0, parseInt(inp?.value || '0', 10) || 0);
+    macFrascosLote[tam] = val;
+    atualizarCalculoLoteMac();
+    atualizarPreviewCustoMac();
+  };
+
+  window.preencherMaxFrascoLoteMac = function(tam) {
+    const { totalMl } = obterVolumeTotalLoteModalMac();
+    if (totalMl <= 0) {
+      mostrarMsg("Informe primeiro a concentração (%) e a essência/volume do lote.", "erro");
+      return;
+    }
+    const outrosMl = [30, 50, 100].filter(t => t !== tam).reduce((s, t) => s + (macFrascosLote[t] || 0) * t, 0);
+    const restante = Math.max(0, totalMl - outrosMl);
+    const maxQtd = Math.floor((restante + 0.01) / tam);
+    macFrascosLote[tam] = maxQtd;
+    const inp = document.getElementById('macFrascos' + tam);
+    if (inp) inp.value = String(maxQtd);
+    atualizarCalculoLoteMac();
+    atualizarPreviewCustoMac();
+  };
+
+  window.toggleAbsorverSobraMac = function() {
+    macAbsorverSobra = !macAbsorverSobra;
+    atualizarCalculoLoteMac();
+    atualizarPreviewCustoMac();
+  };
+
+  window.toggleTamanhoMacCatalogo = function(tam) {
+    const t = Number(tam);
+    if (macTamanhosSel.includes(t)) {
+      if (macTamanhosSel.length === 1) {
+        mostrarMsg("Mantenha pelo menos 1 tamanho selecionado.", "erro");
+        return;
+      }
+      macTamanhosSel = macTamanhosSel.filter(x => x !== t);
+    } else {
+      macTamanhosSel = [...macTamanhosSel, t].sort((a, b) => a - b);
+    }
+    atualizarPreviewCustoMac();
+  };
+
+  window.alterarFrascoCustomMac = function(tam, key) {
+    macFrascosCustom[String(tam)] = String(key || '');
+    atualizarPreviewCustoMac();
+  };
+
+  function atualizarCalculoLoteMac() {
+    const resumoEl = document.getElementById('macLoteResumo');
+    const sobraBar = document.getElementById('macLoteSobraBar');
+    const btnSobra = document.getElementById('btnToggleAbsorverSobra');
+    if (!resumoEl || !sobraBar) return;
+
+    const { totalMl, essMl, baseMl, concPct } = obterVolumeTotalLoteModalMac();
+    if (totalMl <= 0 || concPct <= 0) {
+      resumoEl.innerHTML = 'Informe a <strong>Concentração (%)</strong> e a <strong>Essência (ml)</strong> ou <strong>Volume</strong> para ver o rendimento do lote.';
+    } else {
+      resumoEl.innerHTML = `Total do lote: <strong>${fmtVolMl(totalMl)} ml</strong> → <strong>${fmtVolMl(essMl)} ml</strong> essência + <strong>${fmtVolMl(baseMl)} ml</strong> base`;
+    }
+
+    const q30 = Math.max(0, parseInt(macFrascosLote['30'] || 0, 10) || 0);
+    const q50 = Math.max(0, parseInt(macFrascosLote['50'] || 0, 10) || 0);
+    const q100 = Math.max(0, parseInt(macFrascosLote['100'] || 0, 10) || 0);
+    const envasado = q30 * 30 + q50 * 50 + q100 * 100;
+
+    [30, 50, 100].forEach(t => {
+      const outrosMl = [30, 50, 100].filter(x => x !== t).reduce((s, x) => s + (macFrascosLote[x] || 0) * x, 0);
+      const dispParaEste = Math.max(0, totalMl - outrosMl);
+      const maxNeste = totalMl > 0 ? Math.floor((dispParaEste + 0.01) / t) : 0;
+      const btnMax = document.getElementById('macEnvMax' + t);
+      if (btnMax) btnMax.textContent = `máx ${maxNeste}`;
+      const subEl = document.getElementById('macEnvSub' + t);
+      const qtd = macFrascosLote[t] || 0;
+      if (subEl) subEl.textContent = qtd > 0 ? `= ${qtd * t} ml` : '';
+    });
+
+    const sobra = totalMl > 0 ? (totalMl - envasado) : 0;
+    sobraBar.classList.remove('excesso', 'ok');
+    if (totalMl <= 0) {
+      sobraBar.innerHTML = `<span>Envasado: <strong>${envasado} ml</strong></span><span>Aguardando volume do lote</span>`;
+      if (btnSobra) btnSobra.style.display = 'none';
+      return;
+    }
+
+    if (sobra < -0.05) {
+      sobraBar.classList.add('excesso');
+      sobraBar.innerHTML = `<span>Envasado: <strong>${envasado} ml</strong></span><span>⚠️ Passou <strong>${fmtVolMl(Math.abs(sobra))} ml</strong> do lote</span>`;
+      if (btnSobra) btnSobra.style.display = 'none';
+      return;
+    }
+
+    if (sobra <= 0.05) {
+      sobraBar.classList.add('ok');
+      sobraBar.innerHTML = `<span>Envasado: <strong>${envasado} ml</strong></span><span>✓ Lote 100% utilizado!</span>`;
+      if (btnSobra) btnSobra.style.display = 'none';
+      return;
+    }
+
+    const essMlRaw = parseFloat(String(document.getElementById('macEssenciaCustoMl')?.value || '').replace(',', '.')) || 0;
+    const baseInfo = macBaseSel ? calcularCustoBaseMac(macBaseSel) : { custoPorMl: 0 };
+    const custoLiqMl = (concPct / 100) * essMlRaw + (1 - concPct / 100) * baseInfo.custoPorMl;
+    const valorSobra = sobra * custoLiqMl;
+
+    sobraBar.innerHTML = `<span>Envasado: <strong>${envasado} ml</strong></span><span>Sobra p/ amostras: <strong style="color:var(--dourado-claro);">${fmtVolMl(sobra)} ml</strong>${valorSobra > 0 ? ` (${fmt(valorSobra)})` : ''}</span>`;
+
+    if (btnSobra) {
+      if (envasado > 0) {
+        btnSobra.style.display = 'block';
+        btnSobra.classList.toggle('ativo', macAbsorverSobra);
+        const valTxt = valorSobra > 0 ? ` (${fmt(valorSobra)})` : '';
+        btnSobra.innerHTML = macAbsorverSobra
+          ? `✅ <strong>Sobra de ${fmtVolMl(sobra)} ml${valTxt} inclusa no custo dos frascos</strong> — toque para desativar`
+          : `🧪 <strong>Jogar sobra de ${fmtVolMl(sobra)} ml${valTxt} no custo dos frascos?</strong> (Usarei em amostras)`;
+      } else {
+        btnSobra.style.display = 'none';
+      }
+    }
+  }
 
   window.atualizarPreviewCustoMac = function() {
     const box = document.getElementById('macPreviewCustoCatalogo');
@@ -6017,6 +6505,7 @@
     const essenciaInsumoKey = document.getElementById('macEssenciaInsumo')?.value || '';
     const essMlRaw = parseFloat(String(document.getElementById('macEssenciaCustoMl')?.value || '').replace(',', '.'));
     const essMlManual = (!isNaN(essMlRaw) && essMlRaw > 0) ? essMlRaw : 0;
+    const essenciaLoteMl = parseFloat(String(document.getElementById('macLoteEssenciaMl')?.value || '').replace(',', '.')) || 0;
 
     let ingredientesCustom = null;
     if (macBaseSel === 'propria') {
@@ -6028,11 +6517,7 @@
       });
     }
 
-    if (!macBaseSel && !conc && essMlManual <= 0) {
-      box.style.display = 'none';
-      return;
-    }
-
+    const idx = construirIndiceItensInsumo();
     const custoRes = calcularCustoPerfumeCatalogo({
       baseId: macBaseSel,
       ingredientesCustom,
@@ -6040,11 +6525,28 @@
       essenciaInsumoKey,
       essenciaMlManual: essMlManual > 0 ? essMlManual : (macEssenciaModoSel === 'manual' ? 0 : null),
       essenciaModoCusto: macEssenciaModoSel,
-      volumeLote
-    });
+      volumeLote,
+      modoCalculoLote: macModoCalculoLote,
+      essenciaLoteMl,
+      frascosLote: macFrascosLote,
+      absorverSobraCusto: macAbsorverSobra,
+      tamanhosCatalogo: macTamanhosSel,
+      frascosCustom: macFrascosCustom
+    }, idx);
+
+    const frascosDisponiveis = listarFrascosInsumos(idx);
+    const pillsTamsHtml = `
+      <div style="font-size:0.65rem; color:#999; margin-top:4px;">Selecione quais tamanhos este perfume terá no catálogo (pode marcar mais de um):</div>
+      <div class="mac-tam-selector-row">
+        ${[30, 50, 100].map(t => {
+          const ativo = macTamanhosSel.includes(t);
+          return `<button type="button" class="mac-tam-pill ${ativo ? 'ativo' : ''}" onclick="toggleTamanhoMacCatalogo(${t})">${ativo ? '☑' : '☐'} ${t} ml</button>`;
+        }).join('')}
+      </div>
+    `;
 
     const loteTxt = custoRes.custoLote
-      ? `<div class="mac-custo-lote-sub">⚗️ Custo líquido deste lote (${custoRes.custoLote.volumeMl}ml): <strong style="color:var(--dourado-claro);">${fmt(custoRes.custoLote.totalLiquido)}</strong> (${custoRes.custoLote.volEssLote.toFixed(1).replace('.', ',')}ml ess. + ${custoRes.custoLote.volBaseLote.toFixed(1).replace('.', ',')}ml base)</div>`
+      ? `<div class="mac-custo-lote-sub">⚗️ Custo líquido deste lote (${fmtVolMl(custoRes.custoLote.volumeMl)}ml): <strong style="color:var(--dourado-claro);">${fmt(custoRes.custoLote.totalLiquido)}</strong> (${fmtVolMl(custoRes.custoLote.volEssLote)}ml ess. + ${fmtVolMl(custoRes.custoLote.volBaseLote)}ml base)${custoRes.sobraRateadaAtiva ? ` · <span style="color:#25D366;">sobra rateada em ${custoRes.volumeEnvasado}ml</span>` : ''}</div>`
       : '';
 
     box.style.display = 'block';
@@ -6053,27 +6555,36 @@
         <span>💰 Custo Estimado para o Catálogo</span>
         <span>Base: ${esc(fmtMl(custoRes.baseInfo.custoPorMl))}</span>
       </div>
+      ${pillsTamsHtml}
       ${loteTxt}
-      ${renderCardsSimulacao3050100(custoRes)}
+      ${renderCardsSimulacao3050100(custoRes, {
+        interativo: true,
+        tamanhosSelecionados: macTamanhosSel,
+        frascosDisponiveis,
+        frascosCustom: macFrascosCustom
+      })}
       ${custoRes.faltas.length > 0 ? `<div class="custo-sim-aviso">⚠️ Para completar: ${esc(custoRes.faltas.join(', '))} (configure em Insumos → Custos de Bases & Produção).</div>` : ''}
     `;
   };
 
   function renderBlocoCustoFichaMac(m) {
     const custoRes = calcularCustoPerfumeCatalogo(m);
-    const temAlgum = custoRes.baseInfo.custoPorMl > 0 || custoRes.essenciaMl > 0 || custoRes.tamanhos[50].total > 0;
+    const tamsSel = Array.isArray(m.tamanhosCatalogo) && m.tamanhosCatalogo.length > 0
+      ? m.tamanhosCatalogo.map(Number).filter(t => [30, 50, 100].includes(t))
+      : [30, 50, 100];
+    const temAlgum = custoRes.baseInfo.custoPorMl > 0 || custoRes.essenciaMl > 0 || tamsSel.some(t => custoRes.tamanhos[t]?.total > 0);
     if (!temAlgum) return '';
     const loteLinha = custoRes.custoLote
-      ? `<div style="font-size:0.73rem; color:#ccc; margin-bottom:6px;">⚗️ Custo líquido do lote (${custoRes.custoLote.volumeMl}ml): <strong style="color:var(--dourado-claro);">${fmt(custoRes.custoLote.totalLiquido)}</strong></div>`
+      ? `<div style="font-size:0.73rem; color:#ccc; margin-bottom:6px;">⚗️ Custo líquido do lote (${fmtVolMl(custoRes.custoLote.volumeMl)}ml): <strong style="color:var(--dourado-claro);">${fmt(custoRes.custoLote.totalLiquido)}</strong>${custoRes.sobraRateadaAtiva ? ` · <span style="color:#25D366;">sobra de ${fmtVolMl(custoRes.sobraMl)}ml (${fmt(custoRes.custoSobra)}) rateada</span>` : ''}</div>`
       : '';
     return `
       <div class="mac-ficha-bloco">
-        <h4>💰 Custo de Produção para o Catálogo (30ml / 50ml / 100ml)</h4>
+        <h4>💰 Custo de Produção para o Catálogo (${tamsSel.map(t => t + 'ml').join(' / ')})</h4>
         <div style="font-size:0.72rem; color:#aaa; margin-bottom:6px;">
           Base: <strong style="color:#eee;">${esc(fmtMl(custoRes.baseInfo.custoPorMl))}</strong> · Essência: <strong style="color:#eee;">${esc(fmtMl(custoRes.essenciaMl))}</strong> · Concentração: <strong style="color:#eee;">${custoRes.concPct}%</strong>
         </div>
         ${loteLinha}
-        ${renderCardsSimulacao3050100(custoRes)}
+        ${renderCardsSimulacao3050100(custoRes, { tamanhosSelecionados: tamsSel })}
       </div>
     `;
   }
