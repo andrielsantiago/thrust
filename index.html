@@ -759,6 +759,16 @@
   .mac-tam-selector-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 7px 0; }
   .mac-tam-pill { background: #141414; border: 1px solid #333; border-radius: 7px; padding: 7px 6px; font-size: 0.73rem; font-weight: 800; color: #888; cursor: pointer; text-align: center; transition: 0.15s; user-select: none; }
   .mac-tam-pill.ativo { border-color: #25D366; background: rgba(37,211,102,0.12); color: #25D366; }
+  .mac-tam-dropdown-wrap { margin: 7px 0 8px; }
+  .mac-tam-opcoes { display: flex; flex-direction: column; gap: 6px; margin-top: 7px; }
+  .mac-tam-opcao { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px; background: #0f0f0f; border: 1px solid #2e2e2e; border-radius: 8px; padding: 9px 11px; cursor: pointer; text-align: left; font-family: inherit; transition: 0.15s; }
+  .mac-tam-opcao:hover { border-color: rgba(212,175,55,0.5); }
+  .mac-tam-opcao.selecionada { border-color: var(--dourado); background: rgba(212,175,55,0.1); }
+  .mac-tam-opcao strong { font-size: 0.78rem; color: #ddd; }
+  .mac-tam-opcao.selecionada strong { color: var(--dourado-claro); }
+  .mac-tam-opcao small { font-size: 0.68rem; color: #888; font-weight: 700; }
+  .mac-tam-opcao.selecionada small { color: #25D366; }
+  .mac-tam-fechar-btn { width: 100%; background: rgba(212,175,55,0.14); border: 1px solid rgba(212,175,55,0.45); color: var(--dourado-claro); border-radius: 7px; padding: 7px 10px; font-size: 0.71rem; font-weight: 800; cursor: pointer; font-family: inherit; }
   .custo-sim-card.inativo { opacity: 0.42; border-color: #262626; }
   .custo-sim-frasco-sel { width: 100%; margin-top: 6px; padding: 5px 6px; font-size: 0.66rem; border-radius: 5px; border: 1px solid #333; background: #161616; color: #ddd; font-family: inherit; }
 </style>
@@ -1775,6 +1785,7 @@
   let insumoCartaoModSel = 'avista';
   let macEssenciaModoSel = 'auto';
   let macBasesMenuAberto = false;
+  let macTamanhosMenuAberto = false;
   let macTamanhosSel = [50];
   let macFrascosCustom = { '30': '', '50': '', '100': '' };
   let macModoCalculoLote = 'essencia';
@@ -4549,6 +4560,7 @@
 
     document.getElementById('macFeedback').value = '';
     macTamanhosSel = [50];
+    macTamanhosMenuAberto = false;
     macFrascosCustom = { '30': '', '50': '', '100': '' };
     macModoCalculoLote = 'essencia';
     macFrascosLote = { '30': 0, '50': 0, '100': 0 };
@@ -4638,6 +4650,7 @@
       ? m.tamanhosCatalogo.map(Number).filter(t => [30, 50, 100].includes(t))
       : [50];
     if (macTamanhosSel.length === 0) macTamanhosSel = [50];
+    macTamanhosMenuAberto = false;
     macFrascosCustom = {
       '30': String(m.frascosCustom?.['30'] || ''),
       '50': String(m.frascosCustom?.['50'] || ''),
@@ -6406,6 +6419,11 @@
     atualizarPreviewCustoMac();
   };
 
+  window.toggleListaTamanhosMac = function() {
+    macTamanhosMenuAberto = !macTamanhosMenuAberto;
+    atualizarPreviewCustoMac();
+  };
+
   window.toggleTamanhoMacCatalogo = function(tam) {
     const t = Number(tam);
     if (macTamanhosSel.includes(t)) {
@@ -6537,13 +6555,33 @@
     }, idx);
 
     const frascosDisponiveis = listarFrascosInsumos(idx);
+    const tamsOrdenados = macTamanhosSel.slice().sort((a, b) => a - b);
+    const tamsResumoTxt = tamsOrdenados.map(t => `${t} ml`).join(', ');
     const pillsTamsHtml = `
-      <div style="font-size:0.65rem; color:#999; margin-top:4px;">Selecione quais tamanhos este perfume terá no catálogo (pode marcar mais de um):</div>
-      <div class="mac-tam-selector-row">
-        ${[30, 50, 100].map(t => {
-          const ativo = macTamanhosSel.includes(t);
-          return `<button type="button" class="mac-tam-pill ${ativo ? 'ativo' : ''}" onclick="toggleTamanhoMacCatalogo(${t})">${ativo ? '☑' : '☐'} ${t} ml</button>`;
-        }).join('')}
+      <div class="mac-tam-dropdown-wrap">
+        <button type="button" class="mac-base-dropdown-btn selecionada" id="macTamanhosTriggerBtn" onclick="toggleListaTamanhosMac()">
+          <div class="mac-base-dropdown-info">
+            <strong>✅ Tamanhos no catálogo: ${esc(tamsResumoTxt)}</strong>
+            <small>Pode marcar mais de um tamanho (padrão: 50 ml)</small>
+          </div>
+          <span class="mac-base-dropdown-seta">${macTamanhosMenuAberto ? '▴ Fechar' : '▾ Alterar'}</span>
+        </button>
+        <div class="mac-tam-opcoes" id="macTamanhosOpcoes" style="display:${macTamanhosMenuAberto ? 'flex' : 'none'};">
+          ${[30, 50, 100].map(t => {
+            const ativo = macTamanhosSel.includes(t);
+            const custoTam = Number(custoRes.tamanhos[t]?.total || 0);
+            const detalheTxt = custoTam > 0
+              ? `💰 ${fmt(custoTam)}`
+              : (ativo ? 'Selecionado' : 'Toque para incluir');
+            return `
+              <button type="button" class="mac-tam-opcao ${ativo ? 'selecionada' : ''}" onclick="toggleTamanhoMacCatalogo(${t})">
+                <strong>${ativo ? '☑' : '☐'} ${t} ml${t === 50 ? ' <span style="font-size:0.62rem;color:#999;font-weight:600;">(padrão)</span>' : ''}</strong>
+                <small>${esc(detalheTxt)}</small>
+              </button>
+            `;
+          }).join('')}
+          <button type="button" class="mac-tam-fechar-btn" onclick="toggleListaTamanhosMac()">✓ Concluir (${esc(tamsResumoTxt)})</button>
+        </div>
       </div>
     `;
 
