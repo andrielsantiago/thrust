@@ -5310,7 +5310,8 @@
     { key: 'frasco50', nome: '🍾 Vidro / Frasco 50ml', cats: ['frasco', 'embalagem'], keywords: [['frasco', '50'], ['vidro', '50'], ['50ml'], ['50 ml']] },
     { key: 'frasco100', nome: '🍾 Vidro / Frasco 100ml', cats: ['frasco', 'embalagem'], keywords: [['frasco', '100'], ['vidro', '100'], ['100ml'], ['100 ml']] },
     { key: 'caixa', nome: '📦 Caixa do Perfume', cats: ['embalagem', 'frasco', 'outros'], keywords: [['caixa'], ['cartucho']] },
-    { key: 'etiqueta', nome: '🏷️ Etiqueta do Vidro', cats: ['embalagem', 'outros'], keywords: [['etiqueta'], ['rotulo'], ['adesivo']] }
+    { key: 'etiqueta', nome: '🏷️ Etiqueta do Vidro', cats: ['embalagem', 'outros'], keywords: [['etiqueta'], ['rotulo'], ['adesivo']] },
+    { key: 'sacola', nome: '🛍️ Sacola', cats: ['embalagem', 'outros'], keywords: [['sacola'], ['sacolinha'], ['bag']] }
   ];
 
   function criarConfigCustosPadrao() {
@@ -5795,7 +5796,8 @@
       frasco50: resolverCustoEmbalagem('frasco50', idx, frascosCustom['50'] || ''),
       frasco100: resolverCustoEmbalagem('frasco100', idx, frascosCustom['100'] || ''),
       caixa: resolverCustoEmbalagem('caixa', idx),
-      etiqueta: resolverCustoEmbalagem('etiqueta', idx)
+      etiqueta: resolverCustoEmbalagem('etiqueta', idx),
+      sacola: resolverCustoEmbalagem('sacola', idx)
     };
     const usedEmbKeys = new Set(
       Object.values(emb)
@@ -5873,7 +5875,8 @@
       const custoFrasco = emb[`frasco${tam}`].custoUn;
       const custoCaixa = emb.caixa.custoUn;
       const custoEtiqueta = emb.etiqueta.custoUn;
-      const custoEmbalagem = custoFrasco + custoCaixa + custoEtiqueta + custoExtras;
+      const custoSacola = emb.sacola.custoUn;
+      const custoEmbalagem = custoFrasco + custoCaixa + custoEtiqueta + custoSacola + custoExtras;
       const total = custoLiquido + custoEmbalagem;
       tamanhos[tam] = {
         tam,
@@ -5886,6 +5889,7 @@
         custoFrasco,
         custoCaixa,
         custoEtiqueta,
+        custoSacola,
         custoExtras,
         extras: extrasAtivos.map(ex => ({ itemKey: ex.itemKey, nome: ex.nome, custoUn: ex.custoUn })),
         custoEmbalagem,
@@ -5905,6 +5909,7 @@
     if (tamsCheck.some(t => emb[`frasco${t}`].custoUn <= 0)) faltas.push('frasco selecionado sem preço');
     if (emb.caixa.custoUn <= 0) faltas.push('caixa sem preço');
     if (emb.etiqueta.custoUn <= 0) faltas.push('etiqueta sem preço');
+    if (emb.sacola.custoUn <= 0) faltas.push('sacola sem preço');
 
     return {
       concPct,
@@ -5955,6 +5960,7 @@
               <div><span>Frasco ${tam}ml</span><span>${fmt(d.custoFrasco)}</span></div>
               <div><span>Caixa</span><span>${fmt(d.custoCaixa)}</span></div>
               <div><span>Etiqueta</span><span>${fmt(d.custoEtiqueta)}</span></div>
+              <div><span>Sacola</span><span>${fmt(d.custoSacola)}</span></div>
               ${Array.isArray(d.extras) ? d.extras.map(ex => `<div><span>${esc(ex.nome)}</span><span>${fmt(ex.custoUn)}</span></div>`).join('') : ''}
             </div>
             ${selectVidroHtml}
@@ -6313,9 +6319,13 @@
       : '<div style="font-size:0.72rem; color:#777; padding:8px 10px; background:#101010; border:1px dashed #2a2a2a; border-radius:8px;">Nenhum item extra cadastrado ainda em <strong>🏷️ Rótulos & Embalagens</strong> (ex: sacola personalizada, panfleto). Quando cadastrar na aba Compras, aparecerá aqui como opcional.</div>';
 
     const extrasAtivosSoma = extrasEmbalagensLista.filter(ex => ex.ativo).reduce((s, ex) => s + Number(ex.custoUn || 0), 0);
-    const emb30 = resolverCustoEmbalagem('frasco30', indice).custoUn + resolverCustoEmbalagem('caixa', indice).custoUn + resolverCustoEmbalagem('etiqueta', indice).custoUn + extrasAtivosSoma;
-    const emb50 = resolverCustoEmbalagem('frasco50', indice).custoUn + resolverCustoEmbalagem('caixa', indice).custoUn + resolverCustoEmbalagem('etiqueta', indice).custoUn + extrasAtivosSoma;
-    const emb100 = resolverCustoEmbalagem('frasco100', indice).custoUn + resolverCustoEmbalagem('caixa', indice).custoUn + resolverCustoEmbalagem('etiqueta', indice).custoUn + extrasAtivosSoma;
+    const baseFixaEmb = resolverCustoEmbalagem('caixa', indice).custoUn
+      + resolverCustoEmbalagem('etiqueta', indice).custoUn
+      + resolverCustoEmbalagem('sacola', indice).custoUn
+      + extrasAtivosSoma;
+    const emb30 = resolverCustoEmbalagem('frasco30', indice).custoUn + baseFixaEmb;
+    const emb50 = resolverCustoEmbalagem('frasco50', indice).custoUn + baseFixaEmb;
+    const emb100 = resolverCustoEmbalagem('frasco100', indice).custoUn + baseFixaEmb;
 
     if (simEssenciaKey && !essencias.some(e => e.itemKey === simEssenciaKey)) simEssenciaKey = '';
     if (simEssenciaKey && simEssenciaMlManual <= 0) {
@@ -6364,13 +6374,13 @@
 
       <div class="custos-bloco">
         <div class="custos-bloco-head">
-          <h3>📦 Embalagens por Perfume (Vidros, Caixa, Etiqueta e Opcionais)</h3>
+          <h3>📦 Embalagens por Perfume (Vidros, Caixa, Etiqueta, Sacola e Opcionais)</h3>
         </div>
         <div class="custos-bloco-sub">Soma de embalagem aplicada ao calcular cada perfume pronto:<br>
           <strong style="color:var(--dourado-claro);">30ml: ${fmt(emb30)} · 50ml: ${fmt(emb50)} · 100ml: ${fmt(emb100)}</strong>
         </div>
         <div class="custo-map-lista">${embalagensHtml}</div>
-        <div class="custo-map-subtitulo">✨ Opcionais de Rótulos & Embalagens (Sacolas, Panfletos, etc.)</div>
+        <div class="custo-map-subtitulo">✨ Outros Opcionais de Rótulos & Embalagens (Panfletos, etc.)</div>
         <div class="custo-map-lista">${extrasEmbalagensHtml}</div>
         <button type="button" class="btn-salvar" style="margin-top:12px;" onclick="salvarCustosProducaoBtn()">💾 Salvar Configuração de Custos</button>
       </div>
@@ -6379,7 +6389,7 @@
         <div class="custos-bloco-head">
           <h3>🧮 Simulador Rápido (30ml, 50ml e 100ml)</h3>
         </div>
-        <div class="custos-bloco-sub">Simule o custo total de qualquer perfume unindo base + essência + % + frasco + caixa + etiqueta.</div>
+        <div class="custos-bloco-sub">Simule o custo total de qualquer perfume unindo base + essência + % + frasco + caixa + etiqueta + sacola.</div>
         <div class="grid-inputs" style="margin-bottom:8px;">
           <div class="input-group" style="margin-bottom:0;">
             <label>Base da Maceração</label>
