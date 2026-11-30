@@ -32,13 +32,13 @@
   .btn-google:hover { background: #eee; transform: scale(0.98); }
 
   #painel { max-width: 720px; margin: 0 auto; }
-  .header-admin { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--borda); padding-bottom: 15px; margin-bottom: 20px; }
-  .header-admin h1 { font-family: 'Playfair Display', serif; color: var(--dourado-claro); font-size: 1.35rem; }
-  .header-actions { display: flex; align-items: center; gap: 8px; }
-  .btn-config-imgbb { background: rgba(212,175,55,0.12); border: 1px solid var(--dourado); color: var(--dourado-claro); padding: 8px 12px; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 0.78rem; transition: 0.2s; }
+  .header-admin { display: flex; justify-content: space-between; align-items: center; gap: 8px; border-bottom: 1px solid var(--borda); padding-bottom: 12px; margin-bottom: 16px; }
+  .header-admin h1 { font-family: 'Playfair Display', serif; color: var(--dourado-claro); font-size: 1.25rem; white-space: nowrap; }
+  .header-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .btn-config-imgbb { background: rgba(212,175,55,0.12); border: 1px solid var(--dourado); color: var(--dourado-claro); padding: 7px 10px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 0.74rem; transition: 0.2s; white-space: nowrap; }
   .btn-config-imgbb:hover { background: var(--dourado); color: #0d0d0d; }
   .btn-config-imgbb.pendente { border-color: #ff9800; color: #ff9800; background: rgba(255,152,0,0.1); }
-  .btn-sair { background: transparent; border: 1px solid #c94a4a; color: #c94a4a; padding: 8px 12px; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 0.8rem; }
+  .btn-sair { background: transparent; border: 1px solid #c94a4a; color: #c94a4a; padding: 7px 10px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 0.74rem; white-space: nowrap; }
   .btn-sair:hover { background: #c94a4a; color: #fff; }
   .imgbb-status-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 0.7rem; margin-top: 4px; color: #888; }
   .imgbb-status-row .ok { color: #25D366; font-weight: 700; }
@@ -553,8 +553,13 @@
       font-size: 16px;
       min-height: 44px;
     }
-    .btn-acao, .btn-pedido, .btn-cupom-acao, .btn-mac-acao, .btn-config-imgbb, .btn-sair {
+    .btn-acao, .btn-pedido, .btn-cupom-acao, .btn-mac-acao {
       min-height: 42px;
+    }
+    .header-actions .btn-config-imgbb, .header-actions .btn-sair, .header-actions .btn-instalar-pwa {
+      min-height: 36px;
+      padding: 6px 9px;
+      font-size: 0.72rem;
     }
     .modal-editar-content, .modal-cupom-content {
       max-height: 92dvh;
@@ -567,41 +572,30 @@
   }
   @media (max-width: 440px) {
     .grid-inputs { grid-template-columns: 1fr; }
-    .header-admin { flex-wrap: wrap; gap: 10px; }
+    .header-admin { gap: 6px; }
+    .header-admin h1 { font-size: 1.15rem; }
     .item-acoes { grid-template-columns: 1fr 1fr; }
     .mac-info { grid-template-columns: 1fr 1fr; gap: 6px; }
     .mac-info .bloco { padding: 8px 4px; }
   }
   .offline-banner { display: none; background: #c94a4a; color: #fff; text-align: center; padding: 8px 12px; font-size: 0.74rem; font-weight: 700; border-radius: 8px; margin-bottom: 12px; }
   .offline-banner.ativo { display: block; }
-  .btn-instalar-pwa { display: none; background: rgba(212,175,55,0.12); border: 1px solid var(--dourado); color: var(--dourado-claro); padding: 8px 11px; border-radius: 5px; cursor: pointer; font-weight: bold; font-size: 0.78rem; transition: 0.2s; }
+  .btn-instalar-pwa { display: none; background: rgba(212,175,55,0.12); border: 1px solid var(--dourado); color: var(--dourado-claro); padding: 7px 10px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 0.74rem; transition: 0.2s; white-space: nowrap; }
   .btn-instalar-pwa.visivel { display: inline-flex; align-items: center; gap: 4px; }
   .btn-instalar-pwa:hover { background: var(--dourado); color: #0d0d0d; }
   .ios-steps { text-align: left; color: #ccc; font-size: 0.82rem; line-height: 1.65; margin: 12px 0 18px; background: #111; border: 1px solid var(--borda); border-radius: 10px; padding: 12px 14px; }
   .ios-steps li { margin-left: 18px; margin-bottom: 6px; }
   .ios-steps strong { color: var(--dourado-claro); }
 
-  /* INTERRUPTOR ON/OFF VENDAS DA LOJA */
-  .loja-status-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: #151515; border: 1px solid #333; border-radius: 12px; padding: 12px 14px; margin-bottom: 14px; transition: 0.25s; }
-  .loja-status-bar.on { border-color: rgba(37,211,102,0.5); background: linear-gradient(135deg, rgba(37,211,102,0.08), rgba(21,21,21,0.95)); }
-  .loja-status-bar.off { border-color: rgba(255,152,0,0.6); background: linear-gradient(135deg, rgba(201,74,74,0.14), rgba(255,152,0,0.08)); }
-  .loja-status-info { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
-  .loja-status-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
-  .loja-status-bar.on .loja-status-dot { background: #25D366; box-shadow: 0 0 10px rgba(37,211,102,0.8); animation: pulsoOn 1.8s infinite; }
-  .loja-status-bar.off .loja-status-dot { background: #ff9800; box-shadow: 0 0 10px rgba(255,152,0,0.8); }
-  @keyframes pulsoOn { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.2); opacity: 0.7; } }
-  .loja-status-txt strong { display: block; font-size: 0.82rem; font-weight: 800; color: #fff; line-height: 1.2; }
-  .loja-status-bar.on .loja-status-txt strong { color: #25D366; }
-  .loja-status-bar.off .loja-status-txt strong { color: #ffb74d; }
-  .loja-status-txt small { display: block; font-size: 0.68rem; color: #aaa; margin-top: 2px; line-height: 1.3; }
-  .loja-toggle-btn { display: inline-flex; align-items: center; gap: 8px; border: 1px solid #444; background: #101010; color: #fff; border-radius: 30px; padding: 6px 12px 6px 8px; cursor: pointer; font-weight: 800; font-size: 0.75rem; min-height: 44px; flex-shrink: 0; transition: 0.2s; }
+  /* INTERRUPTOR COMPACTO ON/OFF VITRINE NO CABEÇALHO */
+  .loja-toggle-btn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid #444; background: #101010; color: #fff; border-radius: 20px; padding: 4px 10px 4px 6px; cursor: pointer; font-weight: 800; font-size: 0.72rem; height: 36px; min-height: 36px; flex-shrink: 0; transition: 0.2s; white-space: nowrap; }
   .loja-toggle-btn:hover { transform: scale(1.02); }
   .loja-toggle-btn:disabled { opacity: 0.55; cursor: wait; }
-  .loja-toggle-track { width: 38px; height: 22px; border-radius: 20px; background: #444; position: relative; transition: 0.25s; flex-shrink: 0; }
-  .loja-toggle-knob { position: absolute; top: 3px; left: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: 0.25s; box-shadow: 0 1px 4px rgba(0,0,0,0.4); }
+  .loja-toggle-track { width: 32px; height: 18px; border-radius: 20px; background: #444; position: relative; transition: 0.25s; flex-shrink: 0; }
+  .loja-toggle-knob { position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: 0.25s; box-shadow: 0 1px 4px rgba(0,0,0,0.4); }
   .loja-toggle-btn.on { border-color: #25D366; color: #25D366; background: rgba(37,211,102,0.12); }
   .loja-toggle-btn.on .loja-toggle-track { background: #25D366; }
-  .loja-toggle-btn.on .loja-toggle-knob { transform: translateX(16px); }
+  .loja-toggle-btn.on .loja-toggle-knob { transform: translateX(14px); }
   .loja-toggle-btn.off { border-color: #ff9800; color: #ffb74d; background: rgba(255,152,0,0.12); }
   .loja-toggle-btn.off .loja-toggle-track { background: #c94a4a; }
 
@@ -702,6 +696,10 @@
   .custo-map-controles label { display: block; font-size: 0.62rem; color: #888; text-transform: uppercase; font-weight: 700; margin-bottom: 3px; }
   .custo-map-controles select, .custo-map-controles input { width: 100%; padding: 8px 9px; border-radius: 7px; border: 1px solid #333; background: #161616; color: #fff; font-size: 0.78rem; font-family: inherit; }
   .custo-map-hint { font-size: 0.65rem; color: #888; margin-top: 5px; line-height: 1.35; }
+  .custo-map-subtitulo { font-size: 0.72rem; font-weight: 800; color: var(--dourado-claro); margin: 12px 0 6px; text-transform: uppercase; letter-spacing: 0.4px; }
+  .custo-extra-toggle { display: inline-flex; align-items: center; gap: 7px; font-size: 0.75rem; font-weight: 700; color: #ccc; cursor: pointer; background: #151515; border: 1px solid #333; border-radius: 7px; padding: 7px 10px; width: 100%; min-height: 36px; transition: 0.15s; }
+  .custo-extra-toggle.ativo { border-color: rgba(37,211,102,0.5); background: rgba(37,211,102,0.1); color: #25D366; }
+  .custo-extra-toggle input { width: 16px; height: 16px; accent-color: #25D366; cursor: pointer; margin: 0; flex-shrink: 0; }
 
   .custo-sim-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 7px; margin-top: 8px; }
   @media (max-width: 440px) { .custo-sim-grid { grid-template-columns: 1fr; } }
@@ -795,29 +793,19 @@
 
 <div id="painel">
   <div class="header-admin">
-    <h1>Painel Admin</h1>
+    <h1>Admin</h1>
     <div class="header-actions">
       <button type="button" class="btn-instalar-pwa" id="btnInstalarPwaAdmin" onclick="instalarPwaAdmin()" title="Instalar App Admin">📲 App</button>
+      <button type="button" class="loja-toggle-btn on" id="btnToggleVendasLoja" onclick="toggleVendasLoja()" aria-pressed="true" title="Status da Vitrine (ON / OFF)">
+        <span class="loja-toggle-track"><span class="loja-toggle-knob"></span></span>
+        <span id="lojaToggleLabel">ON</span>
+      </button>
       <button type="button" class="btn-config-imgbb" id="btn-config-imgbb" onclick="abrirModalImgbb()">⚙️ ImgBB</button>
       <button class="btn-sair" id="btn-sair">Sair</button>
     </div>
   </div>
 
   <div class="msg" id="mensagem"></div>
-
-  <div class="loja-status-bar on" id="lojaStatusBar">
-    <div class="loja-status-info">
-      <span class="loja-status-dot"></span>
-      <div class="loja-status-txt">
-        <strong id="lojaStatusTitulo">Vendas do Catálogo: LIBERADAS (ON)</strong>
-        <small id="lojaStatusSub">Clientes podem comprar e finalizar pedidos normalmente</small>
-      </div>
-    </div>
-    <button type="button" class="loja-toggle-btn on" id="btnToggleVendasLoja" onclick="toggleVendasLoja()" aria-pressed="true">
-      <span class="loja-toggle-track"><span class="loja-toggle-knob"></span></span>
-      <span id="lojaToggleLabel">ON</span>
-    </button>
-  </div>
 
   <div class="dashboard" id="dashboard">
     <div class="dash-card" onclick="abrirSecao('lista')">
@@ -5242,27 +5230,17 @@
      CONTROLE DE VENDAS DA LOJA (ON / OFF)
      ============================================================ */
   function atualizarUiStatusLoja() {
-    const bar = document.getElementById('lojaStatusBar');
-    const titulo = document.getElementById('lojaStatusTitulo');
-    const sub = document.getElementById('lojaStatusSub');
     const btn = document.getElementById('btnToggleVendasLoja');
     const lbl = document.getElementById('lojaToggleLabel');
-    if (!bar || !titulo || !sub || !btn || !lbl) return;
+    if (!btn || !lbl) return;
 
-    bar.classList.toggle('on', vendasAtivasAdmin);
-    bar.classList.toggle('off', !vendasAtivasAdmin);
     btn.classList.toggle('on', vendasAtivasAdmin);
     btn.classList.toggle('off', !vendasAtivasAdmin);
     btn.setAttribute('aria-pressed', String(vendasAtivasAdmin));
+    btn.title = vendasAtivasAdmin
+      ? 'Vitrine ON — vendas liberadas (toque para pausar)'
+      : 'Vitrine OFF — vendas pausadas (toque para liberar)';
     lbl.innerText = vendasAtivasAdmin ? 'ON' : 'OFF';
-
-    if (vendasAtivasAdmin) {
-      titulo.innerText = 'Vendas do Catálogo: LIBERADAS (ON)';
-      sub.innerText = 'Clientes podem comprar e finalizar pedidos normalmente';
-    } else {
-      titulo.innerText = 'Vendas do Catálogo: PAUSADAS (OFF)';
-      sub.innerText = 'Vitrine exibe aviso de pausa e bloqueia novas compras';
-    }
   }
 
   function carregarLojaStatus() {
@@ -5347,7 +5325,8 @@
     return {
       ratearFreteDesconto: true,
       ingredientesBase,
-      embalagens
+      embalagens,
+      embalagensExtras: {}
     };
   }
 
@@ -5360,6 +5339,7 @@
     custosConfigAdmin.ratearFreteDesconto = custosConfigAdmin.ratearFreteDesconto !== false;
     custosConfigAdmin.ingredientesBase = { ...basePadrao.ingredientesBase, ...(custosConfigAdmin.ingredientesBase || {}) };
     custosConfigAdmin.embalagens = { ...basePadrao.embalagens, ...(custosConfigAdmin.embalagens || {}) };
+    custosConfigAdmin.embalagensExtras = { ...(custosConfigAdmin.embalagensExtras || {}) };
     return custosConfigAdmin;
   }
 
@@ -5444,10 +5424,10 @@
     if (/^(kg|kgs|kilo|kilos|quilo|quilos)$/.test(un)) {
       return { qtdBase: totalNum * 1000, tipo: 'peso', unidade: 'g', aproxPeso: true };
     }
-    if (/^(un|und|unid|unidade|unidades|pc|pcs|frasco|frascos|vidro|vidros|cx|caixa|caixas|etiqueta|etiquetas|folha|folhas|rolo|rolos|valvula|valvulas|tampa|tampas)$/.test(un)) {
+    if (/^(un|und|unid|unidade|unidades|pc|pcs|frasco|frascos|vidro|vidros|cx|caixa|caixas|etiqueta|etiquetas|folha|folhas|rolo|rolos|valvula|valvulas|tampa|tampas|sacola|sacolas|panfleto|panfletos|cartao|cartoes|saco|sacos|lacre|lacres|fita|fitas|adesivo|adesivos|rotulo|rotulos|amostra|amostras)$/.test(un)) {
       return { qtdBase: totalNum, tipo: 'unidade', unidade: 'un', aproxPeso: false };
     }
-    if (!un && ehEmbalagem) {
+    if (ehEmbalagem && !/^(ml|mls|mililitro|mililitros|l|lt|lts|litro|litros|g|gr|grs|grms|grama|gramas|kg|kgs|kilo|kilos|quilo|quilos)$/.test(un)) {
       return { qtdBase: totalNum, tipo: 'unidade', unidade: 'un', aproxPeso: false };
     }
     if (!un && categoria === 'essencia' && totalNum >= 5) {
@@ -5715,6 +5695,75 @@
     return { custoUn: 0, origem: 'sem-custo', itemInfo: null, reg };
   }
 
+  function listarEmbalagensExtrasInsumos(excludeKeys = new Set()) {
+    const cfg = garantirConfigCustos();
+    const mapa = new Map();
+
+    todosInsumosAdmin.forEach(compra => {
+      const { itens, subtotalItens, total } = calcularTotaisCompra(compra);
+      const fator = (cfg.ratearFreteDesconto && subtotalItens > 0) ? (total / subtotalItens) : 1;
+      const d = dataInsumoObj(compra);
+      const dataStr = (d && !isNaN(d.getTime())) ? d.toLocaleDateString('pt-BR', { timeZone: 'UTC' }) : '';
+
+      itens.forEach(it => {
+        if (it.categoria !== 'embalagem') return;
+        const key = normalizarTexto(it.nome);
+        if (!key || excludeKeys.has(key)) return;
+
+        const custoEfetivo = Number(it.valor || 0) * fator;
+        const parsed = parseQuantidadeInsumo(it.quantidade, 'embalagem');
+        const temMedida = Boolean(parsed && parsed.tipo === 'unidade' && parsed.qtdBase > 0);
+        const custoUnit = (temMedida && custoEfetivo > 0) ? (custoEfetivo / parsed.qtdBase) : 0;
+
+        if (!mapa.has(key)) {
+          mapa.set(key, {
+            itemKey: key,
+            nome: it.nome,
+            categoria: it.categoria,
+            quantidade: it.quantidade || '',
+            custoEfetivo,
+            temMedida,
+            custoUnit,
+            fornecedor: compra.fornecedor || '',
+            dataStr
+          });
+        }
+      });
+    });
+
+    return Array.from(mapa.values());
+  }
+
+  function resolverCustoEmbalagemExtra(itemInfo) {
+    const cfg = garantirConfigCustos();
+    const key = itemInfo.itemKey;
+    const reg = cfg.embalagensExtras[key] || { ativo: false, custoManualUn: 0, modo: 'auto' };
+    const manual = Number(reg.custoManualUn || 0);
+
+    let custoUn = 0;
+    let origem = 'sem-custo';
+    if (reg.modo === 'manual') {
+      custoUn = manual > 0 ? manual : 0;
+      origem = custoUn > 0 ? 'manual' : 'sem-custo';
+    } else if (itemInfo.temMedida && itemInfo.custoUnit > 0) {
+      custoUn = itemInfo.custoUnit;
+      origem = 'auto';
+    } else if (manual > 0) {
+      custoUn = manual;
+      origem = 'manual-fallback';
+    }
+
+    return {
+      itemKey: key,
+      nome: itemInfo.nome,
+      ativo: Boolean(reg.ativo),
+      custoUn,
+      origem,
+      itemInfo,
+      reg
+    };
+  }
+
   function resolverCustoEssenciaMac(m, indice = null) {
     const key = normalizarTexto(m?.essenciaInsumoKey || '');
     if (m?.essenciaModoCusto !== 'manual' && key) {
@@ -5748,6 +5797,15 @@
       caixa: resolverCustoEmbalagem('caixa', idx),
       etiqueta: resolverCustoEmbalagem('etiqueta', idx)
     };
+    const usedEmbKeys = new Set(
+      Object.values(emb)
+        .map(r => r?.itemInfo?.itemKey)
+        .filter(Boolean)
+    );
+    const extrasAtivos = listarEmbalagensExtrasInsumos(usedEmbKeys)
+      .map(it => resolverCustoEmbalagemExtra(it))
+      .filter(ex => ex.ativo);
+    const custoExtras = extrasAtivos.reduce((s, ex) => s + Number(ex.custoUn || 0), 0);
 
     let volLote = 0;
     let volEssLote = 0;
@@ -5815,7 +5873,7 @@
       const custoFrasco = emb[`frasco${tam}`].custoUn;
       const custoCaixa = emb.caixa.custoUn;
       const custoEtiqueta = emb.etiqueta.custoUn;
-      const custoEmbalagem = custoFrasco + custoCaixa + custoEtiqueta;
+      const custoEmbalagem = custoFrasco + custoCaixa + custoEtiqueta + custoExtras;
       const total = custoLiquido + custoEmbalagem;
       tamanhos[tam] = {
         tam,
@@ -5828,6 +5886,8 @@
         custoFrasco,
         custoCaixa,
         custoEtiqueta,
+        custoExtras,
+        extras: extrasAtivos.map(ex => ({ itemKey: ex.itemKey, nome: ex.nome, custoUn: ex.custoUn })),
         custoEmbalagem,
         total
       };
@@ -5895,6 +5955,7 @@
               <div><span>Frasco ${tam}ml</span><span>${fmt(d.custoFrasco)}</span></div>
               <div><span>Caixa</span><span>${fmt(d.custoCaixa)}</span></div>
               <div><span>Etiqueta</span><span>${fmt(d.custoEtiqueta)}</span></div>
+              ${Array.isArray(d.extras) ? d.extras.map(ex => `<div><span>${esc(ex.nome)}</span><span>${fmt(ex.custoUn)}</span></div>`).join('') : ''}
             </div>
             ${selectVidroHtml}
           </div>
@@ -6016,6 +6077,33 @@
       cfg.embalagens[slotKey].custoManualUn = 0;
       if (cfg.embalagens[slotKey].modo === 'manual' && !String(rawVal || '').trim()) {
         cfg.embalagens[slotKey].modo = 'auto';
+      }
+    }
+  };
+
+  window.toggleEmbalagemExtraCustos = async function(itemKey, checked) {
+    const cfg = garantirConfigCustos();
+    const key = String(itemKey || '');
+    if (!key) return;
+    if (!cfg.embalagensExtras[key]) cfg.embalagensExtras[key] = { ativo: false, custoManualUn: 0, modo: 'auto' };
+    cfg.embalagensExtras[key].ativo = Boolean(checked);
+    await persistirCustosProducao(true);
+    renderizarCustosProducao();
+  };
+
+  window.alterarManualEmbalagemExtra = function(itemKey, rawVal) {
+    const cfg = garantirConfigCustos();
+    const key = String(itemKey || '');
+    if (!key) return;
+    if (!cfg.embalagensExtras[key]) cfg.embalagensExtras[key] = { ativo: false, custoManualUn: 0, modo: 'auto' };
+    const valNum = moedaParaNumero(rawVal) || 0;
+    if (valNum > 0) {
+      cfg.embalagensExtras[key].custoManualUn = valNum;
+      cfg.embalagensExtras[key].modo = 'manual';
+    } else {
+      cfg.embalagensExtras[key].custoManualUn = 0;
+      if (cfg.embalagensExtras[key].modo === 'manual' && !String(rawVal || '').trim()) {
+        cfg.embalagensExtras[key].modo = 'auto';
       }
     }
   };
@@ -6145,8 +6233,12 @@
       `;
     }).join('');
 
+    const usedStandardEmbKeys = new Set();
     const embalagensHtml = EMBALAGENS_PADRAO_SLOTS.map(slot => {
       const res = resolverCustoEmbalagem(slot.key, indice);
+      if (res.itemInfo?.itemKey && (res.origem === 'vinculado' || res.origem === 'auto')) {
+        usedStandardEmbKeys.add(res.itemInfo.itemKey);
+      }
       const valSel = res.reg.modo === 'manual' ? '__manual__' : (res.reg.itemKey || '');
       const opcoesItens = unitarios.map(x =>
         `<option value="${esc(x.itemKey)}" ${valSel === x.itemKey ? 'selected' : ''}>${esc(x.nome)} (${esc(x.quantidade)} · ${fmt(x.custoUnit)}/un)</option>`
@@ -6185,9 +6277,45 @@
       `;
     }).join('');
 
-    const emb30 = resolverCustoEmbalagem('frasco30', indice).custoUn + resolverCustoEmbalagem('caixa', indice).custoUn + resolverCustoEmbalagem('etiqueta', indice).custoUn;
-    const emb50 = resolverCustoEmbalagem('frasco50', indice).custoUn + resolverCustoEmbalagem('caixa', indice).custoUn + resolverCustoEmbalagem('etiqueta', indice).custoUn;
-    const emb100 = resolverCustoEmbalagem('frasco100', indice).custoUn + resolverCustoEmbalagem('caixa', indice).custoUn + resolverCustoEmbalagem('etiqueta', indice).custoUn;
+    const extrasEmbalagensLista = listarEmbalagensExtrasInsumos(usedStandardEmbKeys).map(it => resolverCustoEmbalagemExtra(it));
+    const extrasEmbalagensHtml = extrasEmbalagensLista.length > 0
+      ? extrasEmbalagensLista.map(ex => {
+          const manualStr = ex.reg.custoManualUn > 0 ? mascaraMoedaValor(ex.reg.custoManualUn) : '';
+          const badgeTxt = ex.custoUn > 0 ? `${fmt(ex.custoUn)}/un` : 'Sem medida/un';
+          const origemHint = ex.origem === 'auto'
+            ? `⚡ Auto da compra "${ex.itemInfo.nome}" (${ex.itemInfo.quantidade || 'un'})`
+            : (ex.origem === 'manual' || ex.origem === 'manual-fallback')
+              ? '✏️ Usando valor manual por unidade'
+              : `⚠️ Compra sem quantidade em unidades${ex.itemInfo.quantidade ? ` ("${ex.itemInfo.quantidade}")` : ''} — informe ex: 50 un na compra ou digite o valor manual.`;
+          return `
+            <div class="custo-map-row">
+              <div class="custo-map-row-top">
+                <strong>🏷️ ${esc(ex.nome)} <small style="color:#888; font-weight:600;">(Opcional)</small></strong>
+                <span class="custo-map-badge ${ex.custoUn > 0 ? 'ok' : 'warn'}">${esc(badgeTxt)}</span>
+              </div>
+              <div class="custo-map-controles">
+                <div>
+                  <label>Uso no cálculo</label>
+                  <label class="custo-extra-toggle ${ex.ativo ? 'ativo' : ''}">
+                    <input type="checkbox" ${ex.ativo ? 'checked' : ''} data-extrakey="${esc(ex.itemKey)}" onchange="toggleEmbalagemExtraCustos(this.dataset.extrakey, this.checked)">
+                    <span>${ex.ativo ? 'Incluído no custo do perfume' : 'Opcional (não somado)'}</span>
+                  </label>
+                </div>
+                <div>
+                  <label>Valor manual (R$/un)</label>
+                  <input type="text" value="${esc(manualStr)}" data-extrakey="${esc(ex.itemKey)}" placeholder="R$ 0,00" inputmode="numeric" oninput="mascaraMoeda(this); alterarManualEmbalagemExtra(this.dataset.extrakey, this.value);" onblur="salvarCustosProducaoBtn()">
+                </div>
+              </div>
+              <div class="custo-map-hint">${esc(origemHint)}</div>
+            </div>
+          `;
+        }).join('')
+      : '<div style="font-size:0.72rem; color:#777; padding:8px 10px; background:#101010; border:1px dashed #2a2a2a; border-radius:8px;">Nenhum item extra cadastrado ainda em <strong>🏷️ Rótulos & Embalagens</strong> (ex: sacola personalizada, panfleto). Quando cadastrar na aba Compras, aparecerá aqui como opcional.</div>';
+
+    const extrasAtivosSoma = extrasEmbalagensLista.filter(ex => ex.ativo).reduce((s, ex) => s + Number(ex.custoUn || 0), 0);
+    const emb30 = resolverCustoEmbalagem('frasco30', indice).custoUn + resolverCustoEmbalagem('caixa', indice).custoUn + resolverCustoEmbalagem('etiqueta', indice).custoUn + extrasAtivosSoma;
+    const emb50 = resolverCustoEmbalagem('frasco50', indice).custoUn + resolverCustoEmbalagem('caixa', indice).custoUn + resolverCustoEmbalagem('etiqueta', indice).custoUn + extrasAtivosSoma;
+    const emb100 = resolverCustoEmbalagem('frasco100', indice).custoUn + resolverCustoEmbalagem('caixa', indice).custoUn + resolverCustoEmbalagem('etiqueta', indice).custoUn + extrasAtivosSoma;
 
     if (simEssenciaKey && !essencias.some(e => e.itemKey === simEssenciaKey)) simEssenciaKey = '';
     if (simEssenciaKey && simEssenciaMlManual <= 0) {
@@ -6236,12 +6364,14 @@
 
       <div class="custos-bloco">
         <div class="custos-bloco-head">
-          <h3>📦 Embalagens por Perfume (Vidros, Caixa e Etiqueta)</h3>
+          <h3>📦 Embalagens por Perfume (Vidros, Caixa, Etiqueta e Opcionais)</h3>
         </div>
-        <div class="custos-bloco-sub">Soma fixa de embalagem aplicada ao calcular cada perfume pronto:<br>
+        <div class="custos-bloco-sub">Soma de embalagem aplicada ao calcular cada perfume pronto:<br>
           <strong style="color:var(--dourado-claro);">30ml: ${fmt(emb30)} · 50ml: ${fmt(emb50)} · 100ml: ${fmt(emb100)}</strong>
         </div>
         <div class="custo-map-lista">${embalagensHtml}</div>
+        <div class="custo-map-subtitulo">✨ Opcionais de Rótulos & Embalagens (Sacolas, Panfletos, etc.)</div>
+        <div class="custo-map-lista">${extrasEmbalagensHtml}</div>
         <button type="button" class="btn-salvar" style="margin-top:12px;" onclick="salvarCustosProducaoBtn()">💾 Salvar Configuração de Custos</button>
       </div>
 
