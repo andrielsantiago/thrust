@@ -1803,12 +1803,17 @@
   let macModoCalculoLote = 'essencia';
   let macFrascosLote = { '30': 0, '50': 0, '100': 0 };
   let macAbsorverSobra = false;
-  let simBaseSel = 'turbo-nickson-v2';
+  let simBaseSel = 'clean-nickson';
   let simBasesMenuAberto = false;
   let simConcSel = '26';
   let simEssValorStr = '';
   let simEssQtdMlStr = '';
   let simEssenciaMlManual = 0;
+  let simFrascosLote = { '30': 0, '50': 0, '100': 0 };
+  let simAbsorverSobra = false;
+  let simTamanhosSel = [30, 50, 100];
+  let simTamanhosMenuAberto = false;
+  let simFrascosCustom = { '30': '', '50': '', '100': '' };
 
   /* ============================================================
      UTILITÁRIOS DE SEGURANÇA, TEXTO E MOEDA
@@ -5960,6 +5965,7 @@
     const interativo = Boolean(opts.interativo);
     const frascosOpts = Array.isArray(opts.frascosDisponiveis) ? opts.frascosDisponiveis : [];
     const frascosCustom = opts.frascosCustom || {};
+    const onAlterarFrasco = opts.onAlterarFrasco || 'alterarFrascoCustomMac';
     const listaTams = selecionados;
 
     return `<div class="custo-sim-grid">
@@ -5969,7 +5975,7 @@
         const customKey = frascosCustom[String(tam)] || '';
         const mostrarSelectVidro = interativo && (frascosOpts.length > 1 || Boolean(customKey));
         const selectVidroHtml = mostrarSelectVidro ? `
-          <select class="custo-sim-frasco-sel" onchange="alterarFrascoCustomMac(${tam}, this.value)">
+          <select class="custo-sim-frasco-sel" onchange="${onAlterarFrasco}(${tam}, this.value)">
             <option value="">Vidro padrão (config)</option>
             ${frascosOpts.map(f => `<option value="${esc(f.itemKey)}" ${customKey === f.itemKey ? 'selected' : ''}>${esc(f.nome)} (${fmt(f.custoUnit)})</option>`).join('')}
           </select>
@@ -6238,12 +6244,153 @@
     atualizarSimuladorCustos();
   };
 
+  function obterVolumeTotalLoteSim() {
+    const concPct = Math.max(0, Math.min(100, parseFloat(String(simConcSel || '').replace(',', '.')) || 0));
+    const qtdMlNum = parseFloat(String(simEssQtdMlStr || '').replace(',', '.'));
+    const essMl = (!isNaN(qtdMlNum) && qtdMlNum > 0) ? qtdMlNum : 0;
+    if (essMl <= 0 || concPct <= 0) {
+      return { totalMl: 0, essMl, baseMl: 0, concPct };
+    }
+    const totalMl = essMl / (concPct / 100);
+    return { totalMl, essMl, baseMl: Math.max(0, totalMl - essMl), concPct };
+  }
+
+  window.ajustarFrascoLoteSim = function(tam, delta) {
+    const atual = Math.max(0, parseInt(simFrascosLote[tam] || 0, 10) || 0);
+    const novo = Math.max(0, atual + delta);
+    simFrascosLote[tam] = novo;
+    const inp = document.getElementById('simFrascos' + tam);
+    if (inp) inp.value = String(novo);
+    atualizarSimuladorCustos();
+  };
+
+  window.onInputFrascoLoteSim = function(tam) {
+    const inp = document.getElementById('simFrascos' + tam);
+    const val = Math.max(0, parseInt(inp?.value || '0', 10) || 0);
+    simFrascosLote[tam] = val;
+    atualizarSimuladorCustos();
+  };
+
+  window.preencherMaxFrascoLoteSim = function(tam) {
+    const { totalMl } = obterVolumeTotalLoteSim();
+    if (totalMl <= 0) {
+      mostrarMsg("Informe primeiro a concentração (%) e a quantidade de essência (ml).", "erro");
+      return;
+    }
+    const outrosMl = [30, 50, 100].filter(t => t !== tam).reduce((s, t) => s + (simFrascosLote[t] || 0) * t, 0);
+    const restante = Math.max(0, totalMl - outrosMl);
+    const maxQtd = Math.floor((restante + 0.01) / tam);
+    simFrascosLote[tam] = maxQtd;
+    const inp = document.getElementById('simFrascos' + tam);
+    if (inp) inp.value = String(maxQtd);
+    atualizarSimuladorCustos();
+  };
+
+  window.toggleAbsorverSobraSim = function() {
+    simAbsorverSobra = !simAbsorverSobra;
+    atualizarSimuladorCustos();
+  };
+
+  window.toggleListaTamanhosSim = function() {
+    simTamanhosMenuAberto = !simTamanhosMenuAberto;
+    atualizarSimuladorCustos();
+  };
+
+  window.toggleTamanhoSimCatalogo = function(tam) {
+    const t = Number(tam);
+    if (simTamanhosSel.includes(t)) {
+      if (simTamanhosSel.length === 1) {
+        mostrarMsg("Mantenha pelo menos 1 tamanho selecionado.", "erro");
+        return;
+      }
+      simTamanhosSel = simTamanhosSel.filter(x => x !== t);
+    } else {
+      simTamanhosSel = [...simTamanhosSel, t].sort((a, b) => a - b);
+    }
+    atualizarSimuladorCustos();
+  };
+
+  window.alterarFrascoCustomSim = function(tam, key) {
+    simFrascosCustom[String(tam)] = String(key || '');
+    atualizarSimuladorCustos();
+  };
+
+  function atualizarCalculoLoteSim(idx = null) {
+    const resumoEl = document.getElementById('simLoteResumo');
+    const sobraBar = document.getElementById('simLoteSobraBar');
+    const btnSobra = document.getElementById('btnToggleAbsorverSobraSim');
+    if (!resumoEl || !sobraBar) return;
+
+    const { totalMl, essMl, baseMl, concPct } = obterVolumeTotalLoteSim();
+    if (totalMl <= 0 || concPct <= 0) {
+      resumoEl.innerHTML = 'Informe a <strong>Concentração (%)</strong> e a <strong>Quantidade (ml)</strong> da essência para ver a medida total de perfume criado.';
+    } else {
+      resumoEl.innerHTML = `Medida total do perfume criado: <strong>${fmtVolMl(totalMl)} ml</strong> → <strong>${fmtVolMl(essMl)} ml</strong> essência + <strong>${fmtVolMl(baseMl)} ml</strong> base`;
+    }
+
+    const q30 = Math.max(0, parseInt(simFrascosLote['30'] || 0, 10) || 0);
+    const q50 = Math.max(0, parseInt(simFrascosLote['50'] || 0, 10) || 0);
+    const q100 = Math.max(0, parseInt(simFrascosLote['100'] || 0, 10) || 0);
+    const envasado = q30 * 30 + q50 * 50 + q100 * 100;
+
+    [30, 50, 100].forEach(t => {
+      const outrosMl = [30, 50, 100].filter(x => x !== t).reduce((s, x) => s + (simFrascosLote[x] || 0) * x, 0);
+      const dispParaEste = Math.max(0, totalMl - outrosMl);
+      const maxNeste = totalMl > 0 ? Math.floor((dispParaEste + 0.01) / t) : 0;
+      const btnMax = document.getElementById('simEnvMax' + t);
+      if (btnMax) btnMax.textContent = `máx ${maxNeste}`;
+      const subEl = document.getElementById('simEnvSub' + t);
+      const qtd = simFrascosLote[t] || 0;
+      if (subEl) subEl.textContent = qtd > 0 ? `= ${qtd * t} ml` : '';
+    });
+
+    const sobra = totalMl > 0 ? (totalMl - envasado) : 0;
+    sobraBar.classList.remove('excesso', 'ok');
+    if (totalMl <= 0) {
+      sobraBar.innerHTML = `<span>Envasado: <strong>${envasado} ml</strong></span><span>Aguardando ml da essência</span>`;
+      if (btnSobra) btnSobra.style.display = 'none';
+      return;
+    }
+
+    if (sobra < -0.05) {
+      sobraBar.classList.add('excesso');
+      sobraBar.innerHTML = `<span>Envasado: <strong>${envasado} ml</strong></span><span>⚠️ Passou <strong>${fmtVolMl(Math.abs(sobra))} ml</strong> do lote</span>`;
+      if (btnSobra) btnSobra.style.display = 'none';
+      return;
+    }
+
+    if (sobra <= 0.05) {
+      sobraBar.classList.add('ok');
+      sobraBar.innerHTML = `<span>Envasado: <strong>${envasado} ml</strong></span><span>✓ Lote 100% utilizado!</span>`;
+      if (btnSobra) btnSobra.style.display = 'none';
+      return;
+    }
+
+    const baseInfo = simBaseSel ? calcularCustoBaseMac(simBaseSel, null, idx) : { custoPorMl: 0 };
+    const custoLiqMl = (concPct / 100) * simEssenciaMlManual + (1 - concPct / 100) * baseInfo.custoPorMl;
+    const valorSobra = sobra * custoLiqMl;
+
+    sobraBar.innerHTML = `<span>Envasado: <strong>${envasado} ml</strong></span><span>Sobra p/ amostras: <strong style="color:var(--dourado-claro);">${fmtVolMl(sobra)} ml</strong>${valorSobra > 0 ? ` (${fmt(valorSobra)})` : ''}</span>`;
+
+    if (btnSobra) {
+      if (envasado > 0) {
+        btnSobra.style.display = 'block';
+        btnSobra.classList.toggle('ativo', simAbsorverSobra);
+        const valTxt = valorSobra > 0 ? ` (${fmt(valorSobra)})` : '';
+        btnSobra.innerHTML = simAbsorverSobra
+          ? `✅ <strong>Sobra de ${fmtVolMl(sobra)} ml${valTxt} inclusa no custo dos frascos</strong> — toque para desativar`
+          : `🧪 <strong>Jogar sobra de ${fmtVolMl(sobra)} ml${valTxt} no custo dos frascos?</strong> (Usarei em amostras)`;
+      } else {
+        btnSobra.style.display = 'none';
+      }
+    }
+  }
+
   function atualizarSimuladorCustos() {
     const concEl = document.getElementById('simCustoConc');
     const valEl = document.getElementById('simEssValor');
     const mlEl = document.getElementById('simEssQtdMl');
     const custoMlEl = document.getElementById('simEssCustoMlCalc');
-    const rendEl = document.getElementById('simEssRendimentoInfo');
     if (concEl) simConcSel = concEl.value;
     if (valEl) simEssValorStr = valEl.value;
     if (mlEl) simEssQtdMlStr = mlEl.value;
@@ -6260,34 +6407,75 @@
       custoMlEl.value = simEssenciaMlManual > 0 ? fmtMl(simEssenciaMlManual) : '';
     }
 
-    const concNum = Math.max(0, Math.min(100, parseFloat(String(simConcSel || '').replace(',', '.')) || 0));
-    if (rendEl) {
-      if (!isNaN(qtdMlNum) && qtdMlNum > 0 && concNum > 0) {
-        const volTotal = qtdMlNum / (concNum / 100);
-        const volBase = Math.max(0, volTotal - qtdMlNum);
-        const f30 = Math.floor(volTotal / 30);
-        const f50 = Math.floor(volTotal / 50);
-        const f100 = Math.floor(volTotal / 100);
-        rendEl.style.display = 'block';
-        rendEl.innerHTML = `💧 ${qtdMlNum.toFixed(1).replace('.', ',')}ml a ${String(concNum).replace('.', ',')}% rende <strong>${volTotal.toFixed(1).replace('.', ',')}ml</strong> (${volBase.toFixed(1).replace('.', ',')}ml de base) · ~${f30}×30ml ou ~${f50}×50ml ou ~${f100}×100ml`;
-      } else {
-        rendEl.style.display = 'none';
-        rendEl.innerHTML = '';
-      }
-    }
+    const idx = construirIndiceItensInsumo();
+    atualizarCalculoLoteSim(idx);
 
     const resEl = document.getElementById('simCustoResultado');
     if (!resEl) return;
     const custoRes = calcularCustoPerfumeCatalogo({
       baseId: simBaseSel,
       concentracaoPct: simConcSel,
-      essenciaMlManual: simEssenciaMlManual
-    });
-    resEl.innerHTML = renderCardsSimulacao3050100(custoRes) + (
-      custoRes.faltas.length > 0
-        ? `<div class="custo-sim-aviso">⚠️ Faltam dados para precisão total: ${esc(custoRes.faltas.join(', '))}.</div>`
-        : ''
-    );
+      essenciaMlManual: simEssenciaMlManual,
+      volumeLote: (!isNaN(qtdMlNum) && qtdMlNum > 0) ? `${qtdMlNum}ml` : '',
+      modoCalculoLote: 'essencia',
+      essenciaLoteMl: (!isNaN(qtdMlNum) && qtdMlNum > 0) ? qtdMlNum : 0,
+      frascosLote: simFrascosLote,
+      absorverSobraCusto: simAbsorverSobra,
+      tamanhosCatalogo: simTamanhosSel,
+      frascosCustom: simFrascosCustom
+    }, idx);
+
+    const frascosDisponiveis = listarFrascosInsumos(idx);
+    const tamsOrdenados = simTamanhosSel.slice().sort((a, b) => a - b);
+    const tamsResumoTxt = tamsOrdenados.map(t => `${t} ml`).join(', ');
+    const pillsTamsHtml = `
+      <div class="mac-tam-dropdown-wrap">
+        <button type="button" class="mac-base-dropdown-btn selecionada" id="simTamanhosTriggerBtn" onclick="toggleListaTamanhosSim()">
+          <div class="mac-base-dropdown-info">
+            <strong>✅ Tamanhos simulados: ${esc(tamsResumoTxt)}</strong>
+            <small>Toque para escolher quais frascos deseja comparar</small>
+          </div>
+          <span class="mac-base-dropdown-seta">${simTamanhosMenuAberto ? '▴ Fechar' : '▾ Alterar'}</span>
+        </button>
+        <div class="mac-tam-opcoes" id="simTamanhosOpcoes" style="display:${simTamanhosMenuAberto ? 'flex' : 'none'};">
+          ${[30, 50, 100].map(t => {
+            const ativo = simTamanhosSel.includes(t);
+            const custoTam = Number(custoRes.tamanhos[t]?.total || 0);
+            const detalheTxt = custoTam > 0
+              ? `💰 ${fmt(custoTam)}`
+              : (ativo ? 'Selecionado' : 'Toque para incluir');
+            return `
+              <button type="button" class="mac-tam-opcao ${ativo ? 'selecionada' : ''}" onclick="toggleTamanhoSimCatalogo(${t})">
+                <strong>${ativo ? '☑' : '☐'} ${t} ml</strong>
+                <small>${esc(detalheTxt)}</small>
+              </button>
+            `;
+          }).join('')}
+          <button type="button" class="mac-tam-fechar-btn" onclick="toggleListaTamanhosSim()">✓ Concluir (${esc(tamsResumoTxt)})</button>
+        </div>
+      </div>
+    `;
+
+    const loteTxt = custoRes.custoLote
+      ? `<div class="mac-custo-lote-sub">⚗️ Custo líquido deste lote (${fmtVolMl(custoRes.custoLote.volumeMl)}ml): <strong style="color:var(--dourado-claro);">${fmt(custoRes.custoLote.totalLiquido)}</strong> (${fmtVolMl(custoRes.custoLote.volEssLote)}ml ess. + ${fmtVolMl(custoRes.custoLote.volBaseLote)}ml base)${custoRes.sobraRateadaAtiva ? ` · <span style="color:#25D366;">sobra rateada em ${custoRes.volumeEnvasado}ml</span>` : ''}</div>`
+      : '';
+
+    resEl.innerHTML = `
+      <div class="mac-custo-preview-head">
+        <span>💰 Custo Estimado por Frasco</span>
+        <span>Base: ${esc(fmtMl(custoRes.baseInfo.custoPorMl))}</span>
+      </div>
+      ${pillsTamsHtml}
+      ${loteTxt}
+      ${renderCardsSimulacao3050100(custoRes, {
+        interativo: true,
+        tamanhosSelecionados: simTamanhosSel,
+        frascosDisponiveis,
+        frascosCustom: simFrascosCustom,
+        onAlterarFrasco: 'alterarFrascoCustomSim'
+      })}
+      ${custoRes.faltas.length > 0 ? `<div class="custo-sim-aviso">⚠️ Faltam dados para precisão total: ${esc(custoRes.faltas.join(', '))}.</div>` : ''}
+    `;
   }
   window.atualizarSimuladorCustos = atualizarSimuladorCustos;
 
@@ -6296,7 +6484,7 @@
     if (!cont) return;
     const basesDisp = BASES_MAC.filter(b => b.id !== 'propria');
     if (!simBaseSel || !basesDisp.some(b => b.id === simBaseSel)) {
-      simBaseSel = basesDisp[0]?.id || 'turbo-nickson-v2';
+      simBaseSel = basesDisp.find(b => b.id === 'clean-nickson')?.id || basesDisp[0]?.id || 'clean-nickson';
     }
     const concNum = parseFloat(String(simConcSel || '').replace(',', '.'));
 
@@ -6328,7 +6516,7 @@
         <div class="custos-bloco-head">
           <h3>💧 Valor da Essência</h3>
         </div>
-        <div class="custos-bloco-sub">Informe quanto custa a essência e a quantidade em ml para calcular o custo por ml automaticamente.</div>
+        <div class="custos-bloco-sub">Informe quanto custa a essência e a quantidade em ml para calcular o custo por ml e o rendimento total.</div>
         <div class="sim-essence-row" style="margin-bottom:10px;">
           <div class="input-group" style="margin-bottom:0;">
             <label>Valor da Essência (R$) *</label>
@@ -6343,16 +6531,56 @@
           <label>Custo da Essência (R$/ml)</label>
           <input type="text" id="simEssCustoMlCalc" readonly placeholder="Automático (Valor ÷ ml)" style="background:#0b0b0b; color:#25D366; font-weight:800; cursor:default;">
         </div>
-        <div id="simEssRendimentoInfo" style="display:none; margin-top:8px; font-size:0.7rem; color:#ccc; background:#0f0f0f; border:1px dashed rgba(212,175,55,0.4); border-radius:7px; padding:7px 9px; line-height:1.45;"></div>
       </div>
 
-      <div class="custos-bloco">
-        <div class="custos-bloco-head">
-          <h3>💰 Custo Estimado por Frasco (30ml, 50ml e 100ml)</h3>
+      <div id="simLoteCalcBox" class="mac-lote-calc-box" style="margin-top:0; margin-bottom:12px;">
+        <div class="mac-lote-calc-head">
+          <span>🍾 Rendimento do Lote &amp; Envase</span>
         </div>
-        <div class="custos-bloco-sub">Inclui essência + base + vidro + caixa + etiqueta + sacola + opcionais ativos em Insumos.</div>
-        <div id="simCustoResultado"></div>
+        <div id="simLoteResumo" class="mac-lote-resumo">Informe a <strong>Concentração (%)</strong> e a <strong>Quantidade (ml)</strong> da essência para ver a medida total de perfume criado.</div>
+        <div class="mac-envase-lista">
+          <div class="mac-envase-row">
+            <div class="mac-envase-info">
+              <strong>30 ml</strong>
+              <button type="button" class="mac-envase-max" id="simEnvMax30" onclick="preencherMaxFrascoLoteSim(30)">máx 0</button>
+              <span class="mac-envase-subml" id="simEnvSub30"></span>
+            </div>
+            <div class="mac-envase-stepper">
+              <button type="button" onclick="ajustarFrascoLoteSim(30, -1)">−</button>
+              <input type="number" id="simFrascos30" min="0" step="1" value="${simFrascosLote['30'] || 0}" inputmode="numeric" oninput="onInputFrascoLoteSim(30)">
+              <button type="button" onclick="ajustarFrascoLoteSim(30, 1)">+</button>
+            </div>
+          </div>
+          <div class="mac-envase-row">
+            <div class="mac-envase-info">
+              <strong>50 ml</strong>
+              <button type="button" class="mac-envase-max" id="simEnvMax50" onclick="preencherMaxFrascoLoteSim(50)">máx 0</button>
+              <span class="mac-envase-subml" id="simEnvSub50"></span>
+            </div>
+            <div class="mac-envase-stepper">
+              <button type="button" onclick="ajustarFrascoLoteSim(50, -1)">−</button>
+              <input type="number" id="simFrascos50" min="0" step="1" value="${simFrascosLote['50'] || 0}" inputmode="numeric" oninput="onInputFrascoLoteSim(50)">
+              <button type="button" onclick="ajustarFrascoLoteSim(50, 1)">+</button>
+            </div>
+          </div>
+          <div class="mac-envase-row">
+            <div class="mac-envase-info">
+              <strong>100 ml</strong>
+              <button type="button" class="mac-envase-max" id="simEnvMax100" onclick="preencherMaxFrascoLoteSim(100)">máx 0</button>
+              <span class="mac-envase-subml" id="simEnvSub100"></span>
+            </div>
+            <div class="mac-envase-stepper">
+              <button type="button" onclick="ajustarFrascoLoteSim(100, -1)">−</button>
+              <input type="number" id="simFrascos100" min="0" step="1" value="${simFrascosLote['100'] || 0}" inputmode="numeric" oninput="onInputFrascoLoteSim(100)">
+              <button type="button" onclick="ajustarFrascoLoteSim(100, 1)">+</button>
+            </div>
+          </div>
+        </div>
+        <div id="simLoteSobraBar" class="mac-sobra-bar">Envasado: 0 ml · Sobra: 0 ml</div>
+        <button type="button" id="btnToggleAbsorverSobraSim" class="mac-sobra-btn" style="display:none;" onclick="toggleAbsorverSobraSim()"></button>
       </div>
+
+      <div id="simCustoResultado" class="mac-custo-preview-box" style="margin-top:0;"></div>
     `;
 
     renderBasesSim();
