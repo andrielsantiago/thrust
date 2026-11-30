@@ -2304,15 +2304,24 @@
         limparFormulario();
       } else {
         dadosPerfume.criadoEm = new Date();
+        const macOrig = macOrigemId.value ? todosMacAdmin.find(x => x.id === macOrigemId.value) : null;
+        const temEnvaseMac = Boolean(
+          macOrig?.frascosLote &&
+          [30, 50, 100].some(t => Number(macOrig.frascosLote[String(t)] || 0) > 0)
+        );
         const estoqueInicial = {};
         Object.keys(tamanhos).forEach(tam => {
-          estoqueInicial[tam] = (tam === "50ml") ? 5 : 0;
+          const numTam = tam.replace('ml', '');
+          if (temEnvaseMac) {
+            estoqueInicial[tam] = Math.max(0, parseInt(macOrig.frascosLote[numTam] || 0, 10) || 0);
+          } else {
+            estoqueInicial[tam] = (tam === "50ml") ? 5 : 0;
+          }
         });
         dadosPerfume.estoque = estoqueInicial;
         const novoPerfumeRef = await addDoc(collection(db, "perfumes"), dadosPerfume);
 
         if (macOrigemId.value) {
-          const macOrig = todosMacAdmin.find(x => x.id === macOrigemId.value);
           const diasMaceradosFinal = macOrig ? calcularDiasMac(macOrig).decorridos : (macOrig?.diasTotais || 0);
           await updateDoc(doc(db, "maceracao", macOrigemId.value), {
             publicadoNoCatalogo: true,
@@ -4194,28 +4203,38 @@
     const tamsEscolhidos = Array.isArray(m.tamanhosCatalogo)
       ? m.tamanhosCatalogo.map(Number).filter(t => [30, 50, 100].includes(t))
       : [];
-    if (tamsEscolhidos.length > 0) {
+    const tamsEnvasePositivos = [30, 50, 100].filter(t => Number(m.frascosLote?.[String(t)] || 0) > 0);
+    const tamsParaMarcar = [...new Set([...tamsEscolhidos, ...tamsEnvasePositivos])].sort((a, b) => a - b);
+    if (tamsParaMarcar.length > 0) {
       [30, 50, 100].forEach(tam => {
         const chk = document.getElementById('chk-' + tam);
-        if (chk) chk.checked = tamsEscolhidos.includes(tam);
+        if (chk) chk.checked = tamsParaMarcar.includes(tam);
         atualizarCardTamanho(String(tam));
       });
     }
+
+    const nomeEssenciaCatalogo = typeof obterNomeEssenciaLimpoMac === 'function'
+      ? obterNomeEssenciaLimpoMac(m)
+      : capitalizeWords(m.essenciaNome || m.nome || '');
 
     const macBanner = document.getElementById('mac-origem-banner');
     if (macBanner) {
       const loteTxt = m.numeroLote ? `<strong>${esc(m.numeroLote)}</strong> · ` : '';
       const custoRes = typeof calcularCustoPerfumeCatalogo === 'function' ? calcularCustoPerfumeCatalogo(m) : null;
-      const tamsMostrar = tamsEscolhidos.length > 0 ? tamsEscolhidos : [30, 50, 100];
+      const tamsMostrar = tamsParaMarcar.length > 0 ? tamsParaMarcar : [30, 50, 100];
       const temCusto = custoRes && tamsMostrar.some(t => custoRes.tamanhos[t]?.total > 0);
       const partes = tamsMostrar.map(t => `${t}ml <strong>${fmt(custoRes.tamanhos[t].total)}</strong>`).join(' · ');
       const resumoCustos = temCusto
         ? `<div style="margin-top:6px; padding-top:6px; border-top:1px dashed rgba(212,175,55,0.35); color:#25D366; font-weight:700;">💰 Custo estimado: ${partes}</div>`
         : '';
-      macBanner.innerHTML = `⏳ Lote vinculado à maceração: ${loteTxt}<strong>${esc(capitalizeWords(m.nome || ''))}</strong>. Ao salvar no catálogo, este lote será registrado automaticamente no <strong>Histórico de Maceração</strong>.${resumoCustos}`;
+      const envasePartes = tamsEnvasePositivos.map(t => `${t}ml: <strong>${parseInt(m.frascosLote[String(t)], 10)} un.</strong>`).join(' · ');
+      const resumoEstoque = envasePartes
+        ? `<div style="margin-top:5px; color:#7bb4f5; font-weight:700;">📦 Envase → Estoque ao salvar: ${envasePartes}</div>`
+        : '';
+      macBanner.innerHTML = `⏳ Lote vinculado à maceração: ${loteTxt}<strong>${esc(nomeEssenciaCatalogo)}</strong>. Ao salvar no catálogo, este lote será registrado automaticamente no <strong>Histórico de Maceração</strong>.${resumoCustos}${resumoEstoque}`;
       macBanner.style.display = 'block';
     }
-    document.getElementById('nome').value = capitalizeWords(m.nome || '');
+    document.getElementById('nome').value = nomeEssenciaCatalogo;
     document.getElementById('insp').value = capitalizeWords(m.insp || '');
     document.getElementById('img').value = m.img || '';
     if (m.genero && ['feminino', 'masculino', 'compartilhado'].includes(m.genero)) {
@@ -4595,8 +4614,8 @@
     document.getElementById('macConcentracao').value = m.concentracao || '';
     if (typeof sincronizarPillsConcMac === 'function') sincronizarPillsConcMac();
     document.getElementById('macVolumeLote').value = m.volumeLote || '';
-    macEssenciaModoSel = m.essenciaModoCusto === 'manual' ? 'manual' : 'auto';
-    const selKey = m.essenciaInsumoKey || (m.nome ? '__manual__' : '');
+    macEssenciaModoSel = 'auto';
+    const selKey = m.essenciaInsumoKey || '';
     if (typeof popularSelectEssenciasMac === 'function') popularSelectEssenciasMac(selKey);
     document.getElementById('macEssenciaInsumo').value = selKey;
     const essValResolvido = typeof resolverCustoEssenciaMac === 'function' ? resolverCustoEssenciaMac(m) : Number(m.essenciaCustoMl || 0);
@@ -4742,7 +4761,7 @@
     const btn = document.getElementById('btnSalvarMac');
 
     const essenciaSelRaw = document.getElementById('macEssenciaInsumo')?.value || '';
-    if (!essenciaSelRaw) { mostrarMsg("Selecione a essência nos Insumos (ou escolha digitar manualmente).", "erro"); return; }
+    if (!essenciaSelRaw || essenciaSelRaw === '__manual__') { mostrarMsg("Obrigatório selecionar uma Essência Concentrada cadastrada em Insumos.", "erro"); return; }
     if (!nome || nome.length < 2) { mostrarMsg("Nome do perfume é obrigatório.", "erro"); return; }
     if (!insp || insp.length < 2) { mostrarMsg("Perfume inspirado é obrigatório.", "erro"); return; }
     if (!macGeneroSel) { mostrarMsg("Selecione o gênero.", "erro"); return; }
@@ -4799,7 +4818,13 @@
     btn.disabled = true;
     btn.innerText = macEmEdicao ? "Salvando..." : "Criando...";
 
-    const essenciaInsumoKey = essenciaSelRaw === '__manual__' ? '' : essenciaSelRaw;
+    const essenciaInsumoKey = essenciaSelRaw;
+    const infoEssSel = typeof listarEssenciasInsumos === 'function'
+      ? listarEssenciasInsumos().find(x => x.itemKey === essenciaInsumoKey)
+      : null;
+    const essenciaNome = infoEssSel
+      ? limparNomeEssenciaSelect(infoEssSel.nome)
+      : limparNomeEssenciaSelect(essenciaInsumoKey);
     const essenciaCustoMlRaw = parseFloat(String(document.getElementById('macEssenciaCustoMl')?.value || '').replace(',', '.'));
     const essenciaCustoMl = (!isNaN(essenciaCustoMlRaw) && essenciaCustoMlRaw > 0) ? Number(essenciaCustoMlRaw.toFixed(4)) : 0;
     const calcLoteDados = typeof obterVolumeTotalLoteModalMac === 'function' ? obterVolumeTotalLoteModalMac() : { essMl: 0 };
@@ -4820,8 +4845,9 @@
         concentracao,
         volumeLote,
         essenciaInsumoKey,
+        essenciaNome,
         essenciaCustoMl,
-        essenciaModoCusto: macEssenciaModoSel === 'manual' ? 'manual' : 'auto',
+        essenciaModoCusto: 'auto',
         tamanhosCatalogo,
         frascosCustom: {
           '30': String(macFrascosCustom['30'] || ''),
@@ -6264,6 +6290,18 @@
     return capitalizeWords(limpo || String(nome || '').trim());
   }
 
+  function obterNomeEssenciaLimpoMac(m) {
+    if (!m) return '';
+    if (m.essenciaNome && String(m.essenciaNome).trim()) return capitalizeWords(String(m.essenciaNome).trim());
+    if (m.essenciaInsumoKey) {
+      const info = typeof listarEssenciasInsumos === 'function'
+        ? listarEssenciasInsumos().find(x => x.itemKey === m.essenciaInsumoKey)
+        : null;
+      return limparNomeEssenciaSelect(info?.nome || m.essenciaInsumoKey);
+    }
+    return capitalizeWords(m.nome || '');
+  }
+
   function popularSelectEssenciasMac(selectedKey = '') {
     const sel = document.getElementById('macEssenciaInsumo');
     if (!sel) return;
@@ -6272,24 +6310,23 @@
       const nomeLimpo = limparNomeEssenciaSelect(x.nome);
       return `<option value="${esc(x.itemKey)}" ${selectedKey === x.itemKey ? 'selected' : ''}>${esc(nomeLimpo)}</option>`;
     }).join('');
-    sel.innerHTML = `<option value="">Selecione a essência concentrada... *</option>${optsEss}<option value="__manual__" ${selectedKey === '__manual__' ? 'selected' : ''}>✏️ Não está nos Insumos (digitar manualmente)</option>`;
+    const vazioOpt = essencias.length === 0
+      ? '<option value="" disabled>⚠️ Cadastre uma essência na aba Insumos primeiro</option>'
+      : '';
+    sel.innerHTML = `<option value="">Selecione a essência concentrada... *</option>${optsEss}${vazioOpt}`;
   }
 
   window.onChangeMacEssenciaInsumo = function() {
     const sel = document.getElementById('macEssenciaInsumo');
     const inp = document.getElementById('macEssenciaCustoMl');
-    const nomeInp = document.getElementById('macNome');
     const casaInp = document.getElementById('macCasaEssencia');
     const avisoEl = document.getElementById('macEssenciaAvisoSemMedida');
     if (!sel || !inp) return;
     const key = sel.value;
     if (avisoEl) { avisoEl.style.display = 'none'; avisoEl.textContent = ''; }
 
-    if (key === '__manual__') {
-      macEssenciaModoSel = 'manual';
-      inp.value = '';
-      if (nomeInp && !macEmEdicao) nomeInp.focus();
-    } else if (key) {
+    macEssenciaModoSel = 'auto';
+    if (key) {
       const info = listarEssenciasInsumos().find(x => x.itemKey === key);
       if (info) {
         if (casaInp && !casaInp.value.trim() && info.fornecedor) {
@@ -6297,10 +6334,8 @@
           if (typeof onInputCasaMac === 'function') onInputCasaMac();
         }
         if (info.temMedida) {
-          macEssenciaModoSel = 'auto';
           inp.value = String(info.custoUnit.toFixed(4)).replace(/\.?0+$/, '').replace('.', ',');
         } else {
-          macEssenciaModoSel = 'auto';
           inp.value = '';
           if (avisoEl) {
             const atualQtd = info.quantidade ? ` (medida atual: "${info.quantidade}")` : ' (sem medida em ml)';
@@ -6310,7 +6345,6 @@
         }
       }
     } else {
-      macEssenciaModoSel = 'auto';
       inp.value = '';
     }
     atualizarCalculoLoteMac();
@@ -6520,8 +6554,7 @@
     if (!box) return;
     const conc = document.getElementById('macConcentracao')?.value || '';
     const volumeLote = document.getElementById('macVolumeLote')?.value || '';
-    const essenciaSelRaw = document.getElementById('macEssenciaInsumo')?.value || '';
-    const essenciaInsumoKey = essenciaSelRaw === '__manual__' ? '' : essenciaSelRaw;
+    const essenciaInsumoKey = document.getElementById('macEssenciaInsumo')?.value || '';
     const essMlRaw = parseFloat(String(document.getElementById('macEssenciaCustoMl')?.value || '').replace(',', '.'));
     const essMlManual = (!isNaN(essMlRaw) && essMlRaw > 0) ? essMlRaw : 0;
     const calcLoteNow = obterVolumeTotalLoteModalMac();
@@ -6639,23 +6672,34 @@
 
     const custoRes = macRef ? calcularCustoPerfumeCatalogo(macRef) : null;
     const temCusto = custoRes && (custoRes.baseInfo.custoPorMl > 0 || custoRes.essenciaMl > 0 || custoRes.tamanhos[50].total > 0);
+    const temEnvaseMac = Boolean(
+      macOrigemId.value && !editId.value && macRef?.frascosLote &&
+      [30, 50, 100].some(t => Number(macRef.frascosLote[String(t)] || 0) > 0)
+    );
 
     [30, 50, 100].forEach(tam => {
       const el = document.getElementById('custo-info-' + tam);
       if (!el) return;
-      if (!temCusto) {
+      const envQtd = temEnvaseMac ? Math.max(0, parseInt(macRef.frascosLote[String(tam)] || 0, 10) || 0) : 0;
+      if (!temCusto && !temEnvaseMac) {
         el.style.display = 'none';
         el.innerHTML = '';
         return;
       }
-      const custo = custoRes.tamanhos[tam].total;
-      const precoVenda = moedaParaNumero(document.getElementById('preco-' + tam)?.value || '');
-      let html = `Custo: <strong>${fmt(custo)}</strong>`;
-      if (precoVenda > 0) {
-        const lucro = precoVenda - custo;
-        const margem = (lucro / precoVenda) * 100;
-        const cls = lucro > 0 ? 'lucro' : 'alerta';
-        html += `<br><strong class="${cls}">${lucro >= 0 ? '+' : ''}${fmt(lucro)} (${margem.toFixed(0)}%)</strong>`;
+      let html = '';
+      if (temCusto) {
+        const custo = custoRes.tamanhos[tam].total;
+        const precoVenda = moedaParaNumero(document.getElementById('preco-' + tam)?.value || '');
+        html += `Custo: <strong>${fmt(custo)}</strong>`;
+        if (precoVenda > 0) {
+          const lucro = precoVenda - custo;
+          const margem = (lucro / precoVenda) * 100;
+          const cls = lucro > 0 ? 'lucro' : 'alerta';
+          html += `<br><strong class="${cls}">${lucro >= 0 ? '+' : ''}${fmt(lucro)} (${margem.toFixed(0)}%)</strong>`;
+        }
+      }
+      if (temEnvaseMac) {
+        html += `${html ? '<br>' : ''}<span style="color:#7bb4f5;">📦 Estoque: <strong>${envQtd} un.</strong></span>`;
       }
       el.innerHTML = html;
       el.style.display = 'block';
