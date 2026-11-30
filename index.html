@@ -606,6 +606,9 @@
   .menu-card-insumos-dir { text-align: right; flex-shrink: 0; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
   .menu-card-insumos-valor { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 800; color: var(--dourado-claro); }
   .menu-card-insumos-qtd { font-size: 0.62rem; color: #999; font-weight: 600; text-transform: none; letter-spacing: 0; }
+  .menu-card.menu-card-simulador { background: linear-gradient(135deg, rgba(37,211,102,0.08), rgba(212,175,55,0.08), #151515); border-color: rgba(212,175,55,0.42); }
+  .sim-essence-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  @media (max-width: 440px) { .sim-essence-row { grid-template-columns: 1fr 1fr; gap: 6px; } }
 
   .insumos-resumo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
   .insumo-kpi { background: #151515; border: 1px solid #333; border-radius: 10px; padding: 11px 12px; }
@@ -859,6 +862,19 @@
       <div class="menu-card-insumos-dir">
         <div class="menu-card-insumos-valor" id="menuTotalInsumos">R$ 0,00</div>
         <div class="menu-card-insumos-qtd" id="menuQtdInsumos">0 compras</div>
+      </div>
+    </div>
+    <div class="menu-card menu-card-insumos menu-card-simulador" data-secao="simulador" onclick="abrirSecao('simulador', this)">
+      <div class="menu-card-insumos-esq">
+        <img src="https://img.icons8.com/color/96/calculator--v1.png" alt="Simulador de Custos">
+        <div>
+          <span>Simulador de Custos</span>
+          <small>Teste uma essência (R$ e ml), escolha a base e % para ver 30ml, 50ml e 100ml</small>
+        </div>
+      </div>
+      <div class="menu-card-insumos-dir">
+        <div class="menu-card-insumos-valor" style="font-size:0.88rem; color:#25D366;">30 · 50 · 100ml</div>
+        <div class="menu-card-insumos-qtd">Base + Essência + %</div>
       </div>
     </div>
   </div>
@@ -1139,6 +1155,14 @@
     </div>
 
     <div id="painelInsumosCustos" style="display:none;"></div>
+  </div>
+
+  <div class="section-content" id="section-simulador">
+    <h2 class="section-title">🧮 Simulador de Custos</h2>
+    <p style="font-size:0.72rem; color:#888; margin-bottom:14px; line-height:1.5;">
+      Descubra se uma essência compensa antes mesmo de cadastrar: informe o valor pago e os ml, escolha a base e a % para ver o custo pronto de 30ml, 50ml e 100ml (com frasco, caixa, etiqueta, sacola e opcionais).
+    </p>
+    <div id="painelSimuladorCustos"></div>
   </div>
 </div>
 
@@ -1780,8 +1804,10 @@
   let macFrascosLote = { '30': 0, '50': 0, '100': 0 };
   let macAbsorverSobra = false;
   let simBaseSel = 'turbo-nickson-v2';
-  let simConcSel = '30';
-  let simEssenciaKey = '';
+  let simBasesMenuAberto = false;
+  let simConcSel = '26';
+  let simEssValorStr = '';
+  let simEssQtdMlStr = '';
   let simEssenciaMlManual = 0;
 
   /* ============================================================
@@ -2007,6 +2033,7 @@
       if (secao === 'pedidos') renderizarPedidos();
       if (secao === 'maceracao') renderizarMac();
       if (secao === 'insumos') renderizarInsumos();
+      if (secao === 'simulador') renderizarSimuladorCustos();
       secEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
@@ -5977,6 +6004,9 @@
       if (document.getElementById('section-insumos')?.classList.contains('active') && abaInsumos === 'custos') {
         renderizarCustosProducao();
       }
+      if (document.getElementById('section-simulador')?.classList.contains('active')) {
+        renderizarSimuladorCustos();
+      }
       if (document.getElementById('section-maceracao')?.classList.contains('active')) {
         renderizarMac();
       }
@@ -6119,33 +6149,133 @@
     renderizarCustosProducao();
   };
 
-  window.atualizarSimuladorCustos = function() {
-    const baseEl = document.getElementById('simCustoBase');
-    const essSelEl = document.getElementById('simCustoEssSelect');
-    const essMlEl = document.getElementById('simCustoEssMl');
-    const concEl = document.getElementById('simCustoConc');
-    if (baseEl) simBaseSel = baseEl.value;
-    if (concEl) simConcSel = concEl.value;
-    if (essSelEl && essSelEl.value !== simEssenciaKey) {
-      simEssenciaKey = essSelEl.value;
-      if (simEssenciaKey) {
-        const found = listarEssenciasInsumos().find(x => x.itemKey === simEssenciaKey);
-        if (found && found.temMedida) {
-          simEssenciaMlManual = found.custoUnit;
-          if (essMlEl) essMlEl.value = String(found.custoUnit.toFixed(4)).replace(/\.?0+$/, '').replace('.', ',');
-        } else {
-          simEssenciaMlManual = 0;
-          if (essMlEl) essMlEl.value = '';
-          if (found) mostrarMsg(`"${found.nome}" está sem medida em ml em Insumos — informe os ml na compra ou digite o R$/ml ao lado.`, 'erro');
-        }
-      } else {
-        simEssenciaMlManual = 0;
-        if (essMlEl) essMlEl.value = '';
-      }
-    } else if (essMlEl) {
-      const v = parseFloat(String(essMlEl.value || '').replace(',', '.'));
-      simEssenciaMlManual = (!isNaN(v) && v > 0) ? v : 0;
+  function atualizarBotaoBaseSim() {
+    const btn = document.getElementById('simBaseTriggerBtn');
+    const cont = document.getElementById('simBaseOpcoes');
+    if (cont) cont.style.display = simBasesMenuAberto ? 'flex' : 'none';
+    if (!btn) return;
+    if (!simBaseSel) {
+      btn.classList.remove('selecionada');
+      btn.innerHTML = `
+        <div class="mac-base-dropdown-info">
+          <strong>🧪 Clique para escolher a base...</strong>
+          <small>Selecione a fórmula de base da maceração</small>
+        </div>
+        <span class="mac-base-dropdown-seta">${simBasesMenuAberto ? '▴ Fechar' : '▾ Opções'}</span>
+      `;
+      return;
     }
+    const b = buscarBaseMacPorId(simBaseSel);
+    let custoTxt = '';
+    if (typeof calcularCustoBaseMac === 'function') {
+      const cb = calcularCustoBaseMac(simBaseSel);
+      if (cb && cb.custoPorMl > 0) {
+        custoTxt = `💰 ${fmtMl(cb.custoPorMl)} (${fmt(cb.custoPor100ml)}/100ml)`;
+      }
+    }
+    btn.classList.add('selecionada');
+    btn.innerHTML = `
+      <div class="mac-base-dropdown-info">
+        <strong>✅ ${esc(b ? b.nome : simBaseSel)}</strong>
+        ${custoTxt ? `<small style="color:#25D366; font-weight:700;">${esc(custoTxt)}</small>` : (b?.detalhes ? `<small>${esc(b.detalhes.split('\n')[0])}</small>` : '')}
+      </div>
+      <span class="mac-base-dropdown-seta">${simBasesMenuAberto ? '▴ Fechar' : '▾ Trocar'}</span>
+    `;
+  }
+
+  function renderBasesSim() {
+    const cont = document.getElementById('simBaseOpcoes');
+    if (!cont) return;
+    const opcoes = BASES_MAC.filter(b => b.id !== 'propria');
+    cont.innerHTML = opcoes.map(b => {
+      let custoTag = '';
+      const cb = calcularCustoBaseMac(b.id);
+      if (cb && cb.custoPorMl > 0) {
+        custoTag = `<span style="float:right; font-size:0.7rem; color:#25D366; font-weight:800;">💰 ${esc(fmtMl(cb.custoPorMl))} (${esc(fmt(cb.custoPor100ml))}/100ml)</span>`;
+      }
+      return `
+        <div class="mac-base-opcao ${b.id === simBaseSel ? 'selecionada' : ''}" onclick="selecionarBaseSim('${b.id}')">
+          <strong>${custoTag}${esc(b.nome)}</strong>
+          <small>${esc(b.detalhes)}</small>
+        </div>
+      `;
+    }).join('');
+    atualizarBotaoBaseSim();
+  }
+
+  window.toggleListaBasesSim = function() {
+    simBasesMenuAberto = !simBasesMenuAberto;
+    atualizarBotaoBaseSim();
+  };
+
+  window.selecionarBaseSim = function(id) {
+    simBaseSel = id;
+    simBasesMenuAberto = false;
+    renderBasesSim();
+    atualizarSimuladorCustos();
+  };
+
+  function sincronizarConcPillsSim() {
+    const val = parseFloat(String(simConcSel || '').replace(',', '.'));
+    document.querySelectorAll('#simConcPillsGrupo .mac-conc-pill').forEach(btn => {
+      const p = parseFloat(btn.dataset.conc || '0');
+      btn.classList.toggle('ativo', !isNaN(val) && Math.abs(val - p) < 0.001);
+    });
+  }
+
+  window.selecionarConcSim = function(pct) {
+    simConcSel = String(pct);
+    const inp = document.getElementById('simCustoConc');
+    if (inp) inp.value = simConcSel;
+    sincronizarConcPillsSim();
+    atualizarSimuladorCustos();
+  };
+
+  window.onInputConcentracaoSim = function() {
+    const inp = document.getElementById('simCustoConc');
+    simConcSel = inp ? inp.value : '';
+    sincronizarConcPillsSim();
+    atualizarSimuladorCustos();
+  };
+
+  function atualizarSimuladorCustos() {
+    const concEl = document.getElementById('simCustoConc');
+    const valEl = document.getElementById('simEssValor');
+    const mlEl = document.getElementById('simEssQtdMl');
+    const custoMlEl = document.getElementById('simEssCustoMlCalc');
+    const rendEl = document.getElementById('simEssRendimentoInfo');
+    if (concEl) simConcSel = concEl.value;
+    if (valEl) simEssValorStr = valEl.value;
+    if (mlEl) simEssQtdMlStr = mlEl.value;
+
+    const valorNum = moedaParaNumero(simEssValorStr);
+    const qtdMlNum = parseFloat(String(simEssQtdMlStr || '').replace(',', '.'));
+    if (valorNum > 0 && !isNaN(qtdMlNum) && qtdMlNum > 0) {
+      simEssenciaMlManual = valorNum / qtdMlNum;
+    } else {
+      simEssenciaMlManual = 0;
+    }
+
+    if (custoMlEl) {
+      custoMlEl.value = simEssenciaMlManual > 0 ? fmtMl(simEssenciaMlManual) : '';
+    }
+
+    const concNum = Math.max(0, Math.min(100, parseFloat(String(simConcSel || '').replace(',', '.')) || 0));
+    if (rendEl) {
+      if (!isNaN(qtdMlNum) && qtdMlNum > 0 && concNum > 0) {
+        const volTotal = qtdMlNum / (concNum / 100);
+        const volBase = Math.max(0, volTotal - qtdMlNum);
+        const f30 = Math.floor(volTotal / 30);
+        const f50 = Math.floor(volTotal / 50);
+        const f100 = Math.floor(volTotal / 100);
+        rendEl.style.display = 'block';
+        rendEl.innerHTML = `💧 ${qtdMlNum.toFixed(1).replace('.', ',')}ml a ${String(concNum).replace('.', ',')}% rende <strong>${volTotal.toFixed(1).replace('.', ',')}ml</strong> (${volBase.toFixed(1).replace('.', ',')}ml de base) · ~${f30}×30ml ou ~${f50}×50ml ou ~${f100}×100ml`;
+      } else {
+        rendEl.style.display = 'none';
+        rendEl.innerHTML = '';
+      }
+    }
+
     const resEl = document.getElementById('simCustoResultado');
     if (!resEl) return;
     const custoRes = calcularCustoPerfumeCatalogo({
@@ -6158,7 +6288,77 @@
         ? `<div class="custo-sim-aviso">⚠️ Faltam dados para precisão total: ${esc(custoRes.faltas.join(', '))}.</div>`
         : ''
     );
-  };
+  }
+  window.atualizarSimuladorCustos = atualizarSimuladorCustos;
+
+  function renderizarSimuladorCustos() {
+    const cont = document.getElementById('painelSimuladorCustos');
+    if (!cont) return;
+    const basesDisp = BASES_MAC.filter(b => b.id !== 'propria');
+    if (!simBaseSel || !basesDisp.some(b => b.id === simBaseSel)) {
+      simBaseSel = basesDisp[0]?.id || 'turbo-nickson-v2';
+    }
+    const concNum = parseFloat(String(simConcSel || '').replace(',', '.'));
+
+    cont.innerHTML = `
+      <div class="custos-bloco">
+        <div class="custos-bloco-head">
+          <h3>🧪 Base &amp; Concentração</h3>
+        </div>
+        <div class="input-group">
+          <label>Base da Maceração *</label>
+          <button type="button" class="mac-base-dropdown-btn" id="simBaseTriggerBtn" onclick="toggleListaBasesSim()"></button>
+          <div class="mac-base-opcoes" id="simBaseOpcoes" style="display:none;"></div>
+        </div>
+        <div class="input-group" style="margin-bottom:0;">
+          <label>Concentração (%) *</label>
+          <div class="mac-conc-row" id="simConcPillsGrupo">
+            <button type="button" class="mac-conc-pill ${concNum === 25 ? 'ativo' : ''}" data-conc="25" onclick="selecionarConcSim(25)">25%</button>
+            <button type="button" class="mac-conc-pill ${concNum === 26 ? 'ativo' : ''}" data-conc="26" onclick="selecionarConcSim(26)">26%</button>
+            <button type="button" class="mac-conc-pill ${concNum === 27 ? 'ativo' : ''}" data-conc="27" onclick="selecionarConcSim(27)">27%</button>
+            <div class="mac-input-sufixo">
+              <input type="text" id="simCustoConc" value="${esc(simConcSel)}" placeholder="Outra %" maxlength="8" inputmode="decimal" oninput="this.value=this.value.replace(/[^0-9.,]/g,''); onInputConcentracaoSim();">
+              <span>%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="custos-bloco">
+        <div class="custos-bloco-head">
+          <h3>💧 Valor da Essência</h3>
+        </div>
+        <div class="custos-bloco-sub">Informe quanto custa a essência e a quantidade em ml para calcular o custo por ml automaticamente.</div>
+        <div class="sim-essence-row" style="margin-bottom:10px;">
+          <div class="input-group" style="margin-bottom:0;">
+            <label>Valor da Essência (R$) *</label>
+            <input type="text" id="simEssValor" value="${esc(simEssValorStr)}" placeholder="R$ 0,00" inputmode="numeric" oninput="mascaraMoeda(this); atualizarSimuladorCustos();">
+          </div>
+          <div class="input-group" style="margin-bottom:0;">
+            <label>Quantidade (ml) *</label>
+            <input type="text" id="simEssQtdMl" value="${esc(simEssQtdMlStr)}" placeholder="Ex: 100" inputmode="decimal" oninput="this.value=this.value.replace(/[^0-9.,]/g,''); atualizarSimuladorCustos();">
+          </div>
+        </div>
+        <div class="input-group" style="margin-bottom:0;">
+          <label>Custo da Essência (R$/ml)</label>
+          <input type="text" id="simEssCustoMlCalc" readonly placeholder="Automático (Valor ÷ ml)" style="background:#0b0b0b; color:#25D366; font-weight:800; cursor:default;">
+        </div>
+        <div id="simEssRendimentoInfo" style="display:none; margin-top:8px; font-size:0.7rem; color:#ccc; background:#0f0f0f; border:1px dashed rgba(212,175,55,0.4); border-radius:7px; padding:7px 9px; line-height:1.45;"></div>
+      </div>
+
+      <div class="custos-bloco">
+        <div class="custos-bloco-head">
+          <h3>💰 Custo Estimado por Frasco (30ml, 50ml e 100ml)</h3>
+        </div>
+        <div class="custos-bloco-sub">Inclui essência + base + vidro + caixa + etiqueta + sacola + opcionais ativos em Insumos.</div>
+        <div id="simCustoResultado"></div>
+      </div>
+    `;
+
+    renderBasesSim();
+    atualizarSimuladorCustos();
+  }
+  window.renderizarSimuladorCustos = renderizarSimuladorCustos;
 
   window.renderizarCustosProducao = function() {
     const cont = document.getElementById('painelInsumosCustos');
@@ -6167,7 +6367,6 @@
     const indice = construirIndiceItensInsumo();
     const liquidos = indice.lista.filter(x => x.tipo === 'volume' || x.tipo === 'peso');
     const unitarios = indice.lista.filter(x => x.tipo === 'unidade');
-    const essencias = listarEssenciasInsumos();
     const insumosBaseLista = liquidos.filter(x => x.categoria === 'base' || x.categoria === 'outros' || x.categoria === 'essencia');
 
     const basesHtml = BASES_MAC.filter(b => b.id !== 'propria').map(b => {
@@ -6327,27 +6526,6 @@
     const emb50 = resolverCustoEmbalagem('frasco50', indice).custoUn + baseFixaEmb;
     const emb100 = resolverCustoEmbalagem('frasco100', indice).custoUn + baseFixaEmb;
 
-    if (simEssenciaKey && !essencias.some(e => e.itemKey === simEssenciaKey)) simEssenciaKey = '';
-    if (simEssenciaKey && simEssenciaMlManual <= 0) {
-      const foundSim = essencias.find(e => e.itemKey === simEssenciaKey);
-      if (foundSim && foundSim.temMedida) simEssenciaMlManual = foundSim.custoUnit || 0;
-    }
-
-    const custoSim = calcularCustoPerfumeCatalogo({
-      baseId: simBaseSel,
-      concentracaoPct: simConcSel,
-      essenciaMlManual: simEssenciaMlManual
-    }, indice);
-
-    const simEssOpts = essencias.map(x => {
-      const label = x.temMedida
-        ? `${x.nome}${x.fornecedor ? ' · ' + x.fornecedor : ''} (${x.quantidade} · ${fmtMl(x.custoUnit)})`
-        : `${x.nome}${x.fornecedor ? ' · ' + x.fornecedor : ''} (${x.quantidade ? x.quantidade + ' · ' : ''}${fmt(x.custoEfetivo)} · falta ml)`;
-      return `<option value="${esc(x.itemKey)}" ${simEssenciaKey === x.itemKey ? 'selected' : ''}>${esc(label)}</option>`;
-    }).join('');
-
-    const simEssManualStr = simEssenciaMlManual > 0 ? String(simEssenciaMlManual.toFixed(4)).replace(/\.?0+$/, '').replace('.', ',') : '';
-
     cont.innerHTML = `
       <div class="custos-bloco" style="padding:10px 12px;">
         <label class="check-box" style="margin:0;">
@@ -6383,42 +6561,6 @@
         <div class="custo-map-subtitulo">✨ Outros Opcionais de Rótulos & Embalagens (Panfletos, etc.)</div>
         <div class="custo-map-lista">${extrasEmbalagensHtml}</div>
         <button type="button" class="btn-salvar" style="margin-top:12px;" onclick="salvarCustosProducaoBtn()">💾 Salvar Configuração de Custos</button>
-      </div>
-
-      <div class="custos-bloco">
-        <div class="custos-bloco-head">
-          <h3>🧮 Simulador Rápido (30ml, 50ml e 100ml)</h3>
-        </div>
-        <div class="custos-bloco-sub">Simule o custo total de qualquer perfume unindo base + essência + % + frasco + caixa + etiqueta + sacola.</div>
-        <div class="grid-inputs" style="margin-bottom:8px;">
-          <div class="input-group" style="margin-bottom:0;">
-            <label>Base da Maceração</label>
-            <select id="simCustoBase" onchange="atualizarSimuladorCustos()">
-              ${BASES_MAC.filter(b => b.id !== 'propria').map(b => `<option value="${b.id}" ${simBaseSel === b.id ? 'selected' : ''}>${esc(b.nome)}</option>`).join('')}
-            </select>
-          </div>
-          <div class="input-group" style="margin-bottom:0;">
-            <label>Concentração (%)</label>
-            <input type="text" id="simCustoConc" value="${esc(simConcSel)}" placeholder="Ex: 30" oninput="this.value=this.value.replace(/[^0-9.,]/g,''); atualizarSimuladorCustos();">
-          </div>
-        </div>
-        <div class="grid-inputs" style="margin-bottom:8px;">
-          <div class="input-group" style="margin-bottom:0;">
-            <label>Essência dos Insumos</label>
-            <select id="simCustoEssSelect" onchange="atualizarSimuladorCustos()">
-              <option value="">Selecionar essência comprada...</option>
-              ${simEssOpts}
-            </select>
-          </div>
-          <div class="input-group" style="margin-bottom:0;">
-            <label>Custo da Essência (R$/ml)</label>
-            <input type="text" id="simCustoEssMl" value="${esc(simEssManualStr)}" placeholder="Ex: 0,85" inputmode="decimal" oninput="atualizarSimuladorCustos()">
-          </div>
-        </div>
-        <div id="simCustoResultado">
-          ${renderCardsSimulacao3050100(custoSim)}
-          ${custoSim.faltas.length > 0 ? `<div class="custo-sim-aviso">⚠️ Faltam dados para precisão total: ${esc(custoSim.faltas.join(', '))}.</div>` : ''}
-        </div>
       </div>
     `;
   };
@@ -6968,6 +7110,9 @@
       if (document.getElementById('section-insumos')?.classList.contains('active')) {
         if (abaInsumos === 'custos') renderizarCustosProducao();
         else renderizarInsumos();
+      }
+      if (document.getElementById('section-simulador')?.classList.contains('active')) {
+        renderizarSimuladorCustos();
       }
       if (document.getElementById('section-maceracao')?.classList.contains('active')) {
         renderizarMac();
