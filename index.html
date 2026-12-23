@@ -814,6 +814,62 @@
     #areaImpressaoEtiquetaMac { display: flex !important; flex-wrap: wrap; gap: 6mm; align-items: flex-start; justify-content: flex-start; width: 100%; }
     .etq-mac-card { box-shadow: none !important; break-inside: avoid; page-break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   }
+
+  /* COBRANÇAS / FIADO & PARCELAS */
+  .menu-card.menu-card-cobrancas { background: linear-gradient(135deg, rgba(201,74,74,0.08), rgba(212,175,55,0.08), #151515); border-color: rgba(212,175,55,0.42); position: relative; }
+  .cob-card { background: #151515; border: 1px solid #333; border-radius: 10px; padding: 13px; margin-bottom: 10px; }
+  .cob-card.atrasada { border-color: rgba(201,74,74,0.75); background: rgba(201,74,74,0.04); }
+  .cob-card.quitada { border-color: rgba(37,211,102,0.45); background: rgba(37,211,102,0.03); }
+  .cob-card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 6px; }
+  .cob-card-nome { font-weight: 800; font-size: 0.96rem; color: var(--dourado-claro); line-height: 1.25; }
+  .cob-card-desc { font-size: 0.75rem; color: #ccc; margin-top: 2px; line-height: 1.35; }
+  .cob-card-valor-box { text-align: right; flex-shrink: 0; }
+  .cob-card-valor-box small { display: block; font-size: 0.58rem; color: #888; text-transform: uppercase; letter-spacing: 0.4px; }
+  .cob-card-valor-box strong { font-family: 'Playfair Display', serif; font-size: 1.05rem; font-weight: 800; color: #fff; white-space: nowrap; }
+  .cob-card-valor-box strong.pendente { color: #ffb74d; }
+  .cob-card-valor-box strong.atrasada { color: #ff6b6b; }
+  .cob-card-valor-box strong.quitada { color: #25D366; }
+
+  .cob-prog-wrap { margin: 8px 0 9px; }
+  .cob-prog-top { display: flex; justify-content: space-between; font-size: 0.68rem; color: #aaa; margin-bottom: 4px; gap: 6px; flex-wrap: wrap; }
+  .cob-prog-top strong { color: #eee; }
+  .cob-prog-bar { width: 100%; height: 7px; border-radius: 10px; background: #222; overflow: hidden; }
+  .cob-prog-fill { height: 100%; border-radius: 10px; background: linear-gradient(90deg, var(--dourado), #25D366); transition: width 0.3s ease; }
+
+  .cob-parcelas-lista { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; }
+  .cob-parcela-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #101010; border: 1px solid #262626; border-radius: 8px; padding: 8px 10px; flex-wrap: wrap; }
+  .cob-parcela-row.paga { border-color: rgba(37,211,102,0.35); background: rgba(37,211,102,0.05); }
+  .cob-parcela-row.atrasada { border-color: rgba(201,74,74,0.55); background: rgba(201,74,74,0.07); }
+  .cob-parcela-row.hoje { border-color: rgba(255,152,0,0.55); background: rgba(255,152,0,0.06); }
+  .cob-parcela-info { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1; }
+  .cob-parcela-info strong { font-size: 0.78rem; color: #eee; }
+  .cob-parcela-info small { font-size: 0.66rem; color: #999; }
+  .cob-parcela-dir { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .cob-parcela-val { font-size: 0.8rem; font-weight: 800; color: var(--dourado-claro); white-space: nowrap; }
+  .btn-cob-pagar { background: rgba(37,211,102,0.16); border: 1px solid #25D366; color: #25D366; padding: 6px 10px; border-radius: 7px; font-size: 0.68rem; font-weight: 800; cursor: pointer; white-space: nowrap; transition: 0.15s; }
+  .btn-cob-pagar:hover { background: #25D366; color: #0d0d0d; }
+  .btn-cob-desfazer { background: rgba(255,255,255,0.05); border: 1px solid #444; color: #bbb; padding: 5px 8px; border-radius: 7px; font-size: 0.64rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+  .btn-cob-desfazer:hover { border-color: #ff9800; color: #ffb74d; }
+
+  .cob-acoes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  @media (max-width: 440px) { .cob-acoes { grid-template-columns: 1fr 1fr; } .cob-acoes .btn-cob-whats-full { grid-column: 1 / -1; } }
+  .btn-cob-whats { background: rgba(37,211,102,0.15); border-color: #25D366; color: #25D366; }
+  .btn-cob-whats:hover { background: #25D366; color: #0d0d0d; }
+
+  .cob-preview-lista { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; max-height: 260px; overflow-y: auto; padding-right: 2px; }
+  .cob-preview-row { display: grid; grid-template-columns: 42px 1fr 1fr; gap: 6px; align-items: center; background: #101010; border: 1px solid #2a2a2a; border-radius: 7px; padding: 6px 8px; }
+  .cob-preview-row.paga { border-color: rgba(37,211,102,0.4); opacity: 0.85; }
+  .cob-preview-row span { font-size: 0.72rem; font-weight: 800; color: var(--dourado-claro); text-align: center; }
+  .cob-preview-row input { width: 100%; padding: 6px 8px; font-size: 0.76rem; border-radius: 6px; border: 1px solid #333; background: #161616; color: #fff; font-family: inherit; min-height: 34px; }
+  .cob-preview-row input:disabled { opacity: 0.6; cursor: not-allowed; }
+  .cob-catalogo-add { display: grid; grid-template-columns: 1fr auto; gap: 6px; margin-top: 6px; }
+  .cob-catalogo-add select { width: 100%; padding: 8px 9px; border-radius: 7px; border: 1px solid #333; background: #111; color: #fff; font-size: 0.76rem; font-family: inherit; }
+  .cob-catalogo-add button { background: rgba(212,175,55,0.16); border: 1px solid var(--dourado); color: var(--dourado-claro); border-radius: 7px; padding: 0 12px; font-weight: 800; font-size: 0.74rem; cursor: pointer; white-space: nowrap; }
+  .cob-resumo-box { background: #101010; border: 1px solid rgba(212,175,55,0.4); border-radius: 9px; padding: 9px 11px; margin-top: 10px; font-size: 0.74rem; color: #ccc; display: flex; flex-direction: column; gap: 4px; }
+  .cob-resumo-box .linha { display: flex; justify-content: space-between; gap: 8px; }
+  .cob-resumo-box .linha strong { color: var(--dourado-claro); }
+  .cob-resumo-box .linha.alerta strong { color: #ff6b6b; }
+  .cob-resumo-box .linha.ok strong { color: #25D366; }
 </style>
 <script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
 <body>
@@ -917,6 +973,20 @@
       <div class="menu-card-insumos-dir">
         <div class="menu-card-insumos-valor" style="font-size:0.88rem; color:#25D366;">30 · 50 · 100ml</div>
         <div class="menu-card-insumos-qtd">Base + Essência + %</div>
+      </div>
+    </div>
+    <div class="menu-card menu-card-insumos menu-card-cobrancas" data-secao="cobrancas" onclick="abrirSecao('cobrancas', this)">
+      <span class="menu-badge-pronto" id="badge-cob-atrasadas" style="display:none; background:#c94a4a; color:#fff;"></span>
+      <div class="menu-card-insumos-esq">
+        <img src="https://img.icons8.com/color/96/receive-cash.png" alt="Cobranças de Clientes">
+        <div>
+          <span>Cobranças &amp; Parcelas</span>
+          <small>Controle vendas para pagar depois, parcelas, vencimentos e lembretes no WhatsApp</small>
+        </div>
+      </div>
+      <div class="menu-card-insumos-dir">
+        <div class="menu-card-insumos-valor" id="menuTotalCobrancas" style="color:#ffb74d;">R$ 0,00</div>
+        <div class="menu-card-insumos-qtd" id="menuQtdCobrancas">0 em aberto</div>
       </div>
     </div>
   </div>
@@ -1205,6 +1275,34 @@
       Descubra se uma essência compensa antes mesmo de cadastrar: informe o valor pago e os ml, escolha a base e a % para ver o custo pronto de 30ml, 50ml e 100ml (com frasco, caixa, etiqueta, sacola e opcionais).
     </p>
     <div id="painelSimuladorCustos"></div>
+  </div>
+
+  <div class="section-content" id="section-cobrancas">
+    <h2 class="section-title">💳 Cobranças &amp; Parcelas</h2>
+    <p style="font-size:0.72rem; color:#888; margin-bottom:12px; line-height:1.45;">
+      Controle quem comprou para pagar depois, divida em parcelas com vencimento, dê baixa ao receber e envie lembretes direto no WhatsApp.
+    </p>
+
+    <button type="button" class="btn-add-cupom" onclick="abrirModalNovaCobranca()" style="background: linear-gradient(180deg, var(--dourado-claro), var(--dourado));">
+      ➕ Nova Cobrança / Venda Fiado
+    </button>
+
+    <div class="insumos-resumo-grid" id="cobrancasResumoGrid"></div>
+
+    <input type="search" id="busca-cobranca" class="mac-search" placeholder="🔍 Buscar por cliente, telefone, perfume ou observação..." oninput="renderizarCobrancas()">
+
+    <div class="periodo-filtros" style="margin-bottom:12px;">
+      <span class="filtro-grupo-lbl">Status:</span>
+      <button type="button" class="periodo-btn cob-filtro-btn active" data-filtro="abertas" onclick="mudarFiltroCobranca('abertas', this)">Em aberto</button>
+      <button type="button" class="periodo-btn cob-filtro-btn" data-filtro="atrasadas" onclick="mudarFiltroCobranca('atrasadas', this)">⚠️ Atrasadas</button>
+      <button type="button" class="periodo-btn cob-filtro-btn" data-filtro="mes" onclick="mudarFiltroCobranca('mes', this)">Vence este mês</button>
+      <button type="button" class="periodo-btn cob-filtro-btn" data-filtro="quitadas" onclick="mudarFiltroCobranca('quitadas', this)">✅ Quitadas</button>
+      <button type="button" class="periodo-btn cob-filtro-btn" data-filtro="todas" onclick="mudarFiltroCobranca('todas', this)">Todas</button>
+    </div>
+
+    <button type="button" class="btn-exportar" onclick="exportarCobrancasCSV()" style="margin-bottom:12px;">📥 Exportar Cobranças (CSV)</button>
+
+    <div id="lista-cobrancas"></div>
   </div>
 </div>
 
@@ -1745,6 +1843,133 @@
   </div>
 </div>
 
+<div class="modal-mac-overlay" id="modalCobranca">
+  <div class="modal-mac-content largo">
+    <div class="modal-mac-header">
+      <h3 id="modalCobrancaTitulo">💳 Nova Cobrança / Parcelamento</h3>
+      <button type="button" onclick="fecharModalCobranca()">✕</button>
+    </div>
+
+    <div class="mac-form-secao">
+      <div class="mac-form-secao-titulo">1. Dados do Cliente</div>
+      <div class="grid-inputs" style="margin-bottom:0;">
+        <div class="input-group" style="margin-bottom:8px;">
+          <label>Nome do Cliente *</label>
+          <input type="text" id="cobClienteNome" list="listaClientesCobrancas" placeholder="Ex: João Silva" maxlength="80" autocomplete="off">
+        </div>
+        <div class="input-group" style="margin-bottom:8px;">
+          <label>WhatsApp com DDD (opcional)</label>
+          <input type="tel" id="cobClienteWhats" placeholder="(11) 99999-9999" maxlength="15" oninput="mascaraWhatsCobranca(this)">
+        </div>
+      </div>
+      <div class="input-group" style="margin-bottom:0;">
+        <label>Descrição / Perfumes Vendidos *</label>
+        <input type="text" id="cobDescricao" placeholder="Ex: 1x Aura 50ml + 1x Noir 100ml" maxlength="200" autocomplete="off">
+        <div class="cob-catalogo-add">
+          <select id="cobCatalogoSelect"></select>
+          <button type="button" onclick="adicionarPerfumeCatalogoCobranca()">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mac-form-secao">
+      <div class="mac-form-secao-titulo">2. Valor &amp; Parcelamento</div>
+      <div class="grid-inputs">
+        <div class="input-group">
+          <label>Valor Total *</label>
+          <input type="text" id="cobValorTotal" placeholder="R$ 0,00" inputmode="numeric" oninput="mascaraMoeda(this); recalcularParcelasModalCobranca();">
+        </div>
+        <div class="input-group">
+          <label>Entrada Paga no Ato (opcional)</label>
+          <input type="text" id="cobEntrada" placeholder="R$ 0,00" inputmode="numeric" oninput="mascaraMoeda(this); recalcularParcelasModalCobranca();">
+        </div>
+      </div>
+      <div class="grid-inputs">
+        <div class="input-group">
+          <label>Data da Venda *</label>
+          <input type="date" id="cobDataVenda">
+        </div>
+        <div class="input-group">
+          <label>1º Vencimento *</label>
+          <input type="date" id="cobPrimeiroVenc" onchange="recalcularParcelasModalCobranca()">
+        </div>
+      </div>
+      <div class="grid-inputs" style="margin-bottom:0;">
+        <div class="input-group" style="margin-bottom:0;">
+          <label>Parcelas *</label>
+          <select id="cobQtdParcelas" onchange="recalcularParcelasModalCobranca()">
+            <option value="1">1x (à vista p/ depois)</option>
+            <option value="2">2x</option>
+            <option value="3">3x</option>
+            <option value="4">4x</option>
+            <option value="5">5x</option>
+            <option value="6">6x</option>
+            <option value="7">7x</option>
+            <option value="8">8x</option>
+            <option value="9">9x</option>
+            <option value="10">10x</option>
+            <option value="11">11x</option>
+            <option value="12">12x</option>
+            <option value="15">15x</option>
+            <option value="18">18x</option>
+            <option value="24">24x</option>
+          </select>
+        </div>
+        <div class="input-group" style="margin-bottom:0;">
+          <label>Intervalo entre Parcelas</label>
+          <select id="cobIntervalo" onchange="recalcularParcelasModalCobranca()">
+            <option value="mensal">Mensal (todo mês)</option>
+            <option value="quinzenal">Quinzenal (15 dias)</option>
+            <option value="semanal">Semanal (7 dias)</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="cobParcelasPreviewBox" style="margin-top:10px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+          <span style="font-size:0.68rem; font-weight:800; color:var(--dourado-claro); text-transform:uppercase;">📅 Parcelas (você pode ajustar datas e valores)</span>
+          <button type="button" class="btn-cob-desfazer" onclick="recalcularParcelasModalCobranca(true)">↻ Recalcular</button>
+        </div>
+        <div class="cob-preview-lista" id="cobParcelasPreviewLista"></div>
+        <div class="cob-resumo-box" id="cobResumoModal"></div>
+      </div>
+    </div>
+
+    <div class="input-group">
+      <label>Observações (opcional)</label>
+      <textarea id="cobObs" rows="2" maxlength="400" placeholder="Ex: Combinado todo dia 10, colega do trabalho, entregou na mão..."></textarea>
+    </div>
+
+    <button type="button" class="btn-salvar" id="btnSalvarCobranca" onclick="salvarCobranca()">Salvar Cobrança</button>
+  </div>
+</div>
+
+<div class="modal-mac-overlay" id="modalPagarParcela">
+  <div class="modal-mac-content">
+    <div class="modal-mac-header">
+      <h3>✅ Registrar Recebimento</h3>
+      <button type="button" onclick="fecharModalPagarParcela()">✕</button>
+    </div>
+    <div id="pagarParcelaResumo" style="background:#101010; border:1px solid #2e2e2e; border-radius:9px; padding:10px 12px; margin-bottom:12px; font-size:0.8rem; color:#ddd; line-height:1.5;"></div>
+    <div class="input-group">
+      <label>Data do Pagamento *</label>
+      <input type="date" id="pagarParcelaData">
+    </div>
+    <div class="input-group">
+      <label>Forma de Pagamento</label>
+      <div class="mac-pill-grupo" id="pagarParcelaFormaGrupo">
+        <div class="mac-pill-opcao ativo" data-val="pix" onclick="selecionarFormaPagParcela('pix')">⚡ PIX</div>
+        <div class="mac-pill-opcao" data-val="dinheiro" onclick="selecionarFormaPagParcela('dinheiro')">💵 Dinheiro</div>
+        <div class="mac-pill-opcao" data-val="cartao" onclick="selecionarFormaPagParcela('cartao')">💳 Cartão</div>
+        <div class="mac-pill-opcao" data-val="transferencia" onclick="selecionarFormaPagParcela('transferencia')">🏦 Transf.</div>
+      </div>
+    </div>
+    <button type="button" class="btn-salvar" id="btnConfirmarPagParcela" onclick="confirmarPagamentoParcela()">Confirmar Pagamento</button>
+  </div>
+</div>
+
+<datalist id="listaClientesCobrancas"></datalist>
+
 <div class="modal-mac-overlay" id="modalEtiquetaMac">
   <div class="modal-mac-content largo">
     <div class="modal-mac-header">
@@ -1866,6 +2091,7 @@
   let todosCuponsAdmin = [];
   let todosMacAdmin = [];
   let todosInsumosAdmin = [];
+  let todosCobrancasAdmin = [];
   let custosConfigAdmin = null;
   let vendasAtivasAdmin = true;
   let unsubListeners = [];
@@ -2133,6 +2359,7 @@
       if (secao === 'maceracao') renderizarMac();
       if (secao === 'insumos') renderizarInsumos();
       if (secao === 'simulador') renderizarSimuladorCustos();
+      if (secao === 'cobrancas') renderizarCobrancas();
       secEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
   };
@@ -2352,6 +2579,7 @@
       carregarMac();
       carregarInsumos();
       carregarCustosProducao();
+      carregarCobrancas();
     } else {
       imgbbApiKey = '';
       atualizarStatusImgbbUI();
@@ -8225,6 +8453,822 @@
   };
 
   /* ============================================================
+     SISTEMA DE COBRANÇA DE CLIENTES (FIADO & PARCELAS)
+     ============================================================ */
+  let cobrancaEmEdicao = null;
+  let cobrancaFiltroStatus = 'abertas';
+  let cobParcelasDraft = [];
+  let pagParcelaCtx = null;
+  let pagParcelaFormaSel = 'pix';
+
+  function hojeYMDLocal() {
+    const d = new Date();
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+
+  function formatarYMDBR(ymd) {
+    if (!ymd || typeof ymd !== 'string') return '—';
+    const partes = ymd.split('-');
+    if (partes.length !== 3) return ymd;
+    return `${partes[2]}/${partes[1]}/${partes[0]}`;
+  }
+
+  function somarIntervaloYMD(ymd, indice, intervalo) {
+    const partes = String(ymd || hojeYMDLocal()).split('-').map(Number);
+    if (partes.length !== 3 || partes.some(isNaN)) return hojeYMDLocal();
+    const [ano, mes, dia] = partes;
+    if (indice === 0) {
+      return `${ano}-${String(mes).padStart(2, '0')}-${String(dia).padStart(2, '0')}`;
+    }
+    if (intervalo === 'semanal') {
+      const dt = new Date(Date.UTC(ano, mes - 1, dia + indice * 7));
+      return dt.toISOString().slice(0, 10);
+    }
+    if (intervalo === 'quinzenal') {
+      const dt = new Date(Date.UTC(ano, mes - 1, dia + indice * 15));
+      return dt.toISOString().slice(0, 10);
+    }
+    const totalMeses = (mes - 1) + indice;
+    const novoAno = ano + Math.floor(totalMeses / 12);
+    const novoMes = (totalMeses % 12) + 1;
+    const ultimoDia = new Date(Date.UTC(novoAno, novoMes, 0)).getUTCDate();
+    const novoDia = Math.min(dia, ultimoDia);
+    return `${novoAno}-${String(novoMes).padStart(2, '0')}-${String(novoDia).padStart(2, '0')}`;
+  }
+
+  function gerarParcelasCobranca(valorFinanciado, qtdParcelas, primeiroVenc, intervalo) {
+    const n = Math.max(1, Math.min(24, parseInt(qtdParcelas || 1, 10) || 1));
+    const totalCent = Math.max(0, Math.round(Number(valorFinanciado || 0) * 100));
+    const baseCent = Math.floor(totalCent / n);
+    const restoCent = totalCent - baseCent * n;
+    const arr = [];
+    for (let i = 0; i < n; i++) {
+      const cent = (i === n - 1) ? (baseCent + restoCent) : baseCent;
+      arr.push({
+        numero: i + 1,
+        valor: cent / 100,
+        vencimento: somarIntervaloYMD(primeiroVenc, i, intervalo),
+        paga: false,
+        dataPagamento: null,
+        formaPagamento: ''
+      });
+    }
+    return arr;
+  }
+
+  function nomeFormaPagParcela(forma) {
+    if (forma === 'pix') return '⚡ PIX';
+    if (forma === 'dinheiro') return '💵 Dinheiro';
+    if (forma === 'cartao') return '💳 Cartão';
+    if (forma === 'transferencia') return '🏦 Transferência';
+    return '';
+  }
+
+  function resumoFinanceiroCobranca(c) {
+    const hoje = hojeYMDLocal();
+    const mesAtual = hoje.slice(0, 7);
+    const parcelas = Array.isArray(c?.parcelas) ? c.parcelas : [];
+    const entrada = Number(c?.entrada || 0);
+    let recebidoParcelas = 0;
+    let pendente = 0;
+    let atrasadoValor = 0;
+    let qtdAtrasadas = 0;
+    let qtdPagas = 0;
+    let venceEsteMes = false;
+    let proximaPendente = null;
+
+    parcelas.forEach(p => {
+      const val = Number(p.valor || 0);
+      if (p.paga) {
+        qtdPagas++;
+        recebidoParcelas += val;
+      } else {
+        pendente += val;
+        const venc = String(p.vencimento || '');
+        if (venc && venc < hoje) {
+          qtdAtrasadas++;
+          atrasadoValor += val;
+        }
+        if (venc && venc.slice(0, 7) === mesAtual) {
+          venceEsteMes = true;
+        }
+        if (!proximaPendente || (venc && venc < proximaPendente.vencimento)) {
+          proximaPendente = p;
+        }
+      }
+    });
+
+    const totalRecebido = entrada + recebidoParcelas;
+    const quitada = parcelas.length > 0 && qtdPagas === parcelas.length;
+    const status = quitada ? 'quitada' : (qtdAtrasadas > 0 ? 'atrasada' : 'aberta');
+    return {
+      parcelas,
+      entrada,
+      valorTotal: Number(c?.valorTotal || (entrada + recebidoParcelas + pendente)),
+      totalRecebido,
+      pendente,
+      atrasadoValor,
+      qtdAtrasadas,
+      qtdPagas,
+      totalParcelas: parcelas.length,
+      venceEsteMes,
+      proximaPendente,
+      quitada,
+      status
+    };
+  }
+
+  function atualizarResumoMenuCobrancas() {
+    let totalAReceber = 0;
+    let clientesEmAberto = 0;
+    let totalParcelasAtrasadas = 0;
+    todosCobrancasAdmin.forEach(c => {
+      const r = resumoFinanceiroCobranca(c);
+      if (!r.quitada) {
+        totalAReceber += r.pendente;
+        clientesEmAberto++;
+        totalParcelasAtrasadas += r.qtdAtrasadas;
+      }
+    });
+
+    const valEl = document.getElementById('menuTotalCobrancas');
+    const qtdEl = document.getElementById('menuQtdCobrancas');
+    const badgeEl = document.getElementById('badge-cob-atrasadas');
+    if (valEl) {
+      valEl.innerText = fmt(totalAReceber);
+      valEl.style.color = totalParcelasAtrasadas > 0 ? '#ff6b6b' : (totalAReceber > 0 ? '#ffb74d' : '#25D366');
+    }
+    if (qtdEl) {
+      qtdEl.innerText = clientesEmAberto === 0
+        ? 'Tudo em dia!'
+        : (clientesEmAberto === 1 ? '1 cobrança aberta' : `${clientesEmAberto} cobranças abertas`);
+    }
+    if (badgeEl) {
+      if (totalParcelasAtrasadas > 0) {
+        badgeEl.style.display = 'inline-block';
+        badgeEl.innerText = totalParcelasAtrasadas === 1 ? '⚠️ 1 atrasada' : `⚠️ ${totalParcelasAtrasadas} atrasadas`;
+      } else {
+        badgeEl.style.display = 'none';
+        badgeEl.innerText = '';
+      }
+    }
+  }
+
+  function atualizarDatalistClientesCobrancas() {
+    const dl = document.getElementById('listaClientesCobrancas');
+    if (!dl) return;
+    const set = new Set();
+    todosCobrancasAdmin.forEach(c => {
+      if (c.clienteNome && c.clienteNome.trim()) set.add(c.clienteNome.trim());
+    });
+    dl.innerHTML = Array.from(set).sort().map(n => `<option value="${esc(n)}"></option>`).join('');
+  }
+
+  function carregarCobrancas() {
+    const q = query(collection(db, "cobrancas"), orderBy("criadoEm", "desc"));
+    const unsub = onSnapshot(q, (snapshot) => {
+      todosCobrancasAdmin = [];
+      snapshot.forEach((docSnap) => {
+        todosCobrancasAdmin.push({ id: docSnap.id, ...docSnap.data() });
+      });
+      atualizarResumoMenuCobrancas();
+      atualizarDatalistClientesCobrancas();
+      if (document.getElementById('section-cobrancas')?.classList.contains('active')) {
+        renderizarCobrancas();
+      }
+    }, (err) => {
+      console.error("Erro cobranças:", err);
+      mostrarMsg("Erro ao carregar cobranças (atualize as firestore.rules).", "erro");
+    });
+    unsubListeners.push(unsub);
+  }
+
+  window.mudarFiltroCobranca = function(filtro, el) {
+    cobrancaFiltroStatus = filtro || 'abertas';
+    document.querySelectorAll('.cob-filtro-btn').forEach(b => b.classList.remove('active'));
+    if (el) el.classList.add('active');
+    renderizarCobrancas();
+  };
+
+  window.mascaraWhatsCobranca = function(inp) {
+    let v = String(inp.value || '').replace(/\D/g, '').slice(0, 11);
+    if (v.length > 6) v = v.replace(/^(\d{2})(\d{5})(\d{0,4})$/, '($1) $2-$3');
+    else if (v.length > 2) v = v.replace(/^(\d{2})(\d{0,5})$/, '($1) $2');
+    inp.value = v;
+  };
+
+  function montarUrlWhatsCobranca(c, r) {
+    const digits = String(c?.clienteWhats || '').replace(/\D/g, '');
+    const primeiroNome = String(c?.clienteNome || '').trim().split(/\s+/)[0] || '';
+    const prox = r.proximaPendente;
+    let msg = `Olá${primeiroNome ? ' ' + primeiroNome : ''}! Tudo bem?\n\n`;
+    if (r.quitada) {
+      msg += `Passando para confirmar que a sua compra na *THRUST PARFUMS* (${c.descricao || 'perfumes'}) está totalmente *quitada*! Obrigado pela confiança! 🙏`;
+    } else if (prox) {
+      const ehAtrasada = prox.vencimento && prox.vencimento < hojeYMDLocal();
+      const statusTxt = ehAtrasada
+        ? `está em aberto (venceu em *${formatarYMDBR(prox.vencimento)}*) no valor de *${fmt(prox.valor)}*.`
+        : `tem vencimento em *${formatarYMDBR(prox.vencimento)}* no valor de *${fmt(prox.valor)}*.`;
+      msg += `Passando para lembrar sobre a parcela *${prox.numero}/${r.totalParcelas}* da sua compra na *THRUST PARFUMS* (${c.descricao || 'perfumes'}), que ${statusTxt}\n\n`;
+      if (r.qtdAtrasadas > 1 || r.totalParcelas - r.qtdPagas > 1) {
+        msg += `Saldo total em aberto: *${fmt(r.pendente)}*.\n\n`;
+      }
+      msg += `Qualquer dúvida ou se preferir a chave Pix, estou à disposição! 😊`;
+    } else {
+      msg += `Passando sobre sua compra na *THRUST PARFUMS* (${c.descricao || 'perfumes'}). Saldo em aberto: *${fmt(r.pendente)}*.`;
+    }
+    const base = digits.length >= 10
+      ? `https://wa.me/${digits.startsWith('55') ? digits : '55' + digits}`
+      : 'https://wa.me/';
+    return `${base}?text=${encodeURIComponent(msg)}`;
+  }
+
+  window.renderizarCobrancas = function() {
+    const resumoGrid = document.getElementById('cobrancasResumoGrid');
+    const listaEl = document.getElementById('lista-cobrancas');
+    if (!resumoGrid || !listaEl) return;
+
+    const hoje = hojeYMDLocal();
+    let totalAReceber = 0;
+    let totalAtrasado = 0;
+    let qtdParcelasAtrasadas = 0;
+    let totalRecebido = 0;
+    let qtdAbertas = 0;
+
+    const comResumo = todosCobrancasAdmin.map(c => {
+      const r = resumoFinanceiroCobranca(c);
+      totalRecebido += r.totalRecebido;
+      if (!r.quitada) {
+        totalAReceber += r.pendente;
+        qtdAbertas++;
+        totalAtrasado += r.atrasadoValor;
+        qtdParcelasAtrasadas += r.qtdAtrasadas;
+      }
+      return { c, r };
+    });
+
+    resumoGrid.innerHTML = `
+      <div class="insumo-kpi">
+        <small>💰 Total a Receber</small>
+        <strong style="color:#ffb74d;">${fmt(totalAReceber)}</strong>
+        <span class="sub">${qtdAbertas} ${qtdAbertas === 1 ? 'cobrança aberta' : 'cobranças abertas'}</span>
+      </div>
+      <div class="insumo-kpi ${qtdParcelasAtrasadas > 0 ? 'negativo' : ''}">
+        <small>⚠️ Atrasadas</small>
+        <strong style="color:${qtdParcelasAtrasadas > 0 ? '#ff6b6b' : '#25D366'};">${fmt(totalAtrasado)}</strong>
+        <span class="sub">${qtdParcelasAtrasadas} ${qtdParcelasAtrasadas === 1 ? 'parcela vencida' : 'parcelas vencidas'}</span>
+      </div>
+      <div class="insumo-kpi positivo">
+        <small>✅ Já Recebido</small>
+        <strong>${fmt(totalRecebido)}</strong>
+        <span class="sub">Entradas + parcelas pagas</span>
+      </div>
+      <div class="insumo-kpi">
+        <small>👥 Total Registrado</small>
+        <strong>${todosCobrancasAdmin.length}</strong>
+        <span class="sub">${todosCobrancasAdmin.length - qtdAbertas} quitada(s)</span>
+      </div>
+    `;
+
+    const busca = normalizarTexto(document.getElementById('busca-cobranca')?.value || '');
+    let filtrados = comResumo.filter(({ c, r }) => {
+      if (cobrancaFiltroStatus === 'abertas' && r.quitada) return false;
+      if (cobrancaFiltroStatus === 'atrasadas' && r.qtdAtrasadas === 0) return false;
+      if (cobrancaFiltroStatus === 'mes' && (r.quitada || !r.venceEsteMes)) return false;
+      if (cobrancaFiltroStatus === 'quitadas' && !r.quitada) return false;
+      if (busca) {
+        const blob = normalizarTexto([c.clienteNome, c.clienteWhats, c.descricao, c.obs].join(' '));
+        if (!blob.includes(busca)) return false;
+      }
+      return true;
+    });
+
+    filtrados.sort((a, b) => {
+      if (a.r.status === 'atrasada' && b.r.status !== 'atrasada') return -1;
+      if (b.r.status === 'atrasada' && a.r.status !== 'atrasada') return 1;
+      if (a.r.quitada !== b.r.quitada) return a.r.quitada ? 1 : -1;
+      const va = a.r.proximaPendente?.vencimento || '9999-99-99';
+      const vb = b.r.proximaPendente?.vencimento || '9999-99-99';
+      return va.localeCompare(vb);
+    });
+
+    if (filtrados.length === 0) {
+      listaEl.innerHTML = todosCobrancasAdmin.length === 0
+        ? '<div class="empty-state">💳 Nenhuma cobrança registrada ainda. Toque em "Nova Cobrança" para controlar vendas a prazo!</div>'
+        : '<div class="empty-state">🔎 Nenhuma cobrança encontrada com esses filtros.</div>';
+      return;
+    }
+
+    listaEl.innerHTML = filtrados.map(({ c, r }) => {
+      const pctPago = r.valorTotal > 0 ? Math.min(100, Math.round((r.totalRecebido / r.valorTotal) * 100)) : 0;
+      const seloStatus = r.quitada
+        ? '<span class="mac-tag green">✅ Quitada</span>'
+        : (r.qtdAtrasadas > 0
+            ? `<span class="mac-tag red">⚠️ ${r.qtdAtrasadas} atrasada${r.qtdAtrasadas > 1 ? 's' : ''}</span>`
+            : '<span class="mac-tag gold">⏳ Em aberto</span>');
+
+      const whatsDigits = String(c.clienteWhats || '').replace(/\D/g, '');
+      const whatsFmt = whatsDigits.length === 11
+        ? whatsDigits.replace(/^(\d{2})(\d{5})(\d{4})$/, '($1) $2-$3')
+        : (whatsDigits.length === 10 ? whatsDigits.replace(/^(\d{2})(\d{4})(\d{4})$/, '($1) $2-$3') : '');
+
+      const parcelasHtml = r.parcelas.map((p, idx) => {
+        const venc = String(p.vencimento || '');
+        const atrasada = !p.paga && venc && venc < hoje;
+        const venceHoje = !p.paga && venc === hoje;
+        const cls = p.paga ? 'paga' : (atrasada ? 'atrasada' : (venceHoje ? 'hoje' : ''));
+        const statusTxt = p.paga
+          ? `✅ Paga${p.dataPagamento ? ' em ' + formatarYMDBR(String(p.dataPagamento).slice(0, 10)) : ''}${p.formaPagamento ? ' · ' + nomeFormaPagParcela(p.formaPagamento) : ''}`
+          : (atrasada
+              ? `⚠️ Atrasada · Venceu ${formatarYMDBR(venc)}`
+              : (venceHoje ? `🔔 Vence HOJE (${formatarYMDBR(venc)})` : `📅 Vence ${formatarYMDBR(venc)}`));
+        const acaoBtn = p.paga
+          ? `<button type="button" class="btn-cob-desfazer" onclick="desfazerPagamentoParcela('${esc(c.id)}', ${idx})">Desfazer</button>`
+          : `<button type="button" class="btn-cob-pagar" onclick="abrirModalPagarParcela('${esc(c.id)}', ${idx})">✓ Paga</button>`;
+
+        return `
+          <div class="cob-parcela-row ${cls}">
+            <div class="cob-parcela-info">
+              <strong>Parcela ${p.numero}/${r.totalParcelas}</strong>
+              <small>${esc(statusTxt)}</small>
+            </div>
+            <div class="cob-parcela-dir">
+              <span class="cob-parcela-val">${fmt(p.valor)}</span>
+              ${acaoBtn}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const urlWhats = montarUrlWhatsCobranca(c, r);
+
+      return `
+        <div class="cob-card ${r.status}">
+          <div class="cob-card-top">
+            <div style="min-width:0; flex:1;">
+              <div class="cob-card-nome">${esc(c.clienteNome)}</div>
+              <div class="cob-card-desc">${esc(c.descricao)}</div>
+            </div>
+            <div class="cob-card-valor-box">
+              <small>${r.quitada ? 'Total pago' : 'Falta receber'}</small>
+              <strong class="${r.quitada ? 'quitada' : (r.qtdAtrasadas > 0 ? 'atrasada' : 'pendente')}">${fmt(r.quitada ? r.valorTotal : r.pendente)}</strong>
+            </div>
+          </div>
+          <div class="insumo-card-meta">
+            ${seloStatus}
+            <span class="mac-tag">Total ${fmt(r.valorTotal)}</span>
+            ${r.entrada > 0 ? `<span class="mac-tag green">Entrada ${fmt(r.entrada)}</span>` : ''}
+            ${c.dataVenda ? `<span class="mac-tag">🛒 ${esc(formatarYMDBR(c.dataVenda))}</span>` : ''}
+            ${whatsFmt ? `<span class="mac-tag blue">📱 ${esc(whatsFmt)}</span>` : ''}
+          </div>
+          <div class="cob-prog-wrap">
+            <div class="cob-prog-top">
+              <span>${r.qtdPagas}/${r.totalParcelas} parcela(s) paga(s)</span>
+              <strong>${fmt(r.totalRecebido)} (${pctPago}%)</strong>
+            </div>
+            <div class="cob-prog-bar"><div class="cob-prog-fill" style="width:${pctPago}%;"></div></div>
+          </div>
+          <div class="cob-parcelas-lista">${parcelasHtml}</div>
+          ${c.obs ? `<div class="insumo-obs">${esc(c.obs)}</div>` : ''}
+          <div class="cob-acoes">
+            <a class="btn-mac-acao btn-cob-whats btn-cob-whats-full" href="${esc(urlWhats)}" target="_blank" rel="noopener noreferrer">💬 WhatsApp</a>
+            <button type="button" class="btn-mac-acao btn-mac-editar" onclick="editarCobranca('${esc(c.id)}')">✏️ Editar</button>
+            <button type="button" class="btn-mac-acao btn-mac-excluir" onclick="excluirCobranca('${esc(c.id)}')">🗑️ Excluir</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  };
+
+  function popularSelectCatalogoCobranca() {
+    const sel = document.getElementById('cobCatalogoSelect');
+    if (!sel) return;
+    const opcoes = [];
+    todosPerfumesAdmin.forEach(p => {
+      if (p.tamanhos && typeof p.tamanhos === 'object') {
+        Object.keys(p.tamanhos).forEach(tam => {
+          const preco = Number(p.tamanhos[tam] || 0);
+          if (preco > 0) {
+            opcoes.push({ label: `${p.nome} ${tam} — ${fmt(preco)}`, texto: `1x ${p.nome} ${tam}`, preco });
+          }
+        });
+      }
+    });
+    opcoes.sort((a, b) => a.label.localeCompare(b.label));
+    sel.innerHTML = `<option value="">Adicionar perfume do catálogo (opcional)...</option>` +
+      opcoes.map((o, i) => `<option value="${i}" data-texto="${esc(o.texto)}" data-preco="${o.preco}">${esc(o.label)}</option>`).join('');
+  }
+
+  window.adicionarPerfumeCatalogoCobranca = function() {
+    const sel = document.getElementById('cobCatalogoSelect');
+    if (!sel || !sel.value) return;
+    const opt = sel.options[sel.selectedIndex];
+    const texto = opt?.getAttribute('data-texto') || '';
+    const preco = parseFloat(opt?.getAttribute('data-preco') || '0') || 0;
+    const descEl = document.getElementById('cobDescricao');
+    const valEl = document.getElementById('cobValorTotal');
+    if (descEl) {
+      descEl.value = descEl.value.trim() ? `${descEl.value.trim()} + ${texto}` : texto;
+    }
+    if (valEl && preco > 0) {
+      const atual = moedaParaNumero(valEl.value) || 0;
+      valEl.value = mascaraMoedaValor(atual + preco);
+    }
+    sel.value = '';
+    recalcularParcelasModalCobranca(true);
+  };
+
+  function sincronizarParcelasDraftDoModal() {
+    const rows = document.querySelectorAll('#cobParcelasPreviewLista .cob-preview-row');
+    if (rows.length === 0) return;
+    rows.forEach((row, idx) => {
+      if (!cobParcelasDraft[idx] || cobParcelasDraft[idx].paga) return;
+      const val = moedaParaNumero(row.querySelector('.cob-prev-val')?.value || '');
+      const venc = row.querySelector('.cob-prev-venc')?.value || '';
+      if (val >= 0) cobParcelasDraft[idx].valor = val;
+      if (venc) cobParcelasDraft[idx].vencimento = venc;
+    });
+  }
+
+  function renderizarPreviewParcelasCobranca() {
+    const listaEl = document.getElementById('cobParcelasPreviewLista');
+    const resumoEl = document.getElementById('cobResumoModal');
+    if (!listaEl || !resumoEl) return;
+
+    const total = moedaParaNumero(document.getElementById('cobValorTotal')?.value || '') || 0;
+    const entrada = moedaParaNumero(document.getElementById('cobEntrada')?.value || '') || 0;
+    const financiado = Math.max(0, total - entrada);
+    const somaParcelas = cobParcelasDraft.reduce((s, p) => s + Number(p.valor || 0), 0);
+    const diff = Math.round((somaParcelas - financiado) * 100) / 100;
+
+    if (cobParcelasDraft.length === 0) {
+      listaEl.innerHTML = '<div style="font-size:0.72rem; color:#888; text-align:center; padding:8px;">Informe o valor total para gerar as parcelas.</div>';
+    } else {
+      listaEl.innerHTML = cobParcelasDraft.map((p, idx) => `
+        <div class="cob-preview-row ${p.paga ? 'paga' : ''}">
+          <span>${p.numero}/${cobParcelasDraft.length}${p.paga ? ' ✓' : ''}</span>
+          <input type="date" class="cob-prev-venc" value="${esc(p.vencimento || '')}" ${p.paga ? 'disabled' : ''} onchange="onEditParcelaDraft(${idx}, 'venc', this.value)">
+          <input type="text" class="cob-prev-val" value="${p.valor > 0 ? esc(mascaraMoedaValor(p.valor)) : ''}" placeholder="R$ 0,00" inputmode="numeric" ${p.paga ? 'disabled' : ''} oninput="mascaraMoeda(this); onEditParcelaDraft(${idx}, 'val', this.value);">
+        </div>
+      `).join('');
+    }
+
+    const diffOk = Math.abs(diff) <= 0.01;
+    resumoEl.innerHTML = `
+      <div class="linha"><span>Valor total da venda</span><strong>${fmt(total)}</strong></div>
+      ${entrada > 0 ? `<div class="linha ok"><span>Entrada paga no ato</span><strong>- ${fmt(entrada)}</strong></div>` : ''}
+      <div class="linha"><span>A parcelar (${cobParcelasDraft.length}x)</span><strong>${fmt(financiado)}</strong></div>
+      <div class="linha ${diffOk ? 'ok' : 'alerta'}">
+        <span>Soma das parcelas</span>
+        <strong>${fmt(somaParcelas)}${diffOk ? ' ✓' : ` (dif. ${diff > 0 ? '+' : ''}${fmt(diff)})`}</strong>
+      </div>
+    `;
+  }
+
+  window.onEditParcelaDraft = function(idx, campo, valor) {
+    if (!cobParcelasDraft[idx] || cobParcelasDraft[idx].paga) return;
+    if (campo === 'venc') {
+      cobParcelasDraft[idx].vencimento = valor;
+    } else if (campo === 'val') {
+      cobParcelasDraft[idx].valor = moedaParaNumero(valor) || 0;
+    }
+    const total = moedaParaNumero(document.getElementById('cobValorTotal')?.value || '') || 0;
+    const entrada = moedaParaNumero(document.getElementById('cobEntrada')?.value || '') || 0;
+    const financiado = Math.max(0, total - entrada);
+    const somaParcelas = cobParcelasDraft.reduce((s, p) => s + Number(p.valor || 0), 0);
+    const diff = Math.round((somaParcelas - financiado) * 100) / 100;
+    const diffOk = Math.abs(diff) <= 0.01;
+    const resumoEl = document.getElementById('cobResumoModal');
+    if (resumoEl) {
+      resumoEl.innerHTML = `
+        <div class="linha"><span>Valor total da venda</span><strong>${fmt(total)}</strong></div>
+        ${entrada > 0 ? `<div class="linha ok"><span>Entrada paga no ato</span><strong>- ${fmt(entrada)}</strong></div>` : ''}
+        <div class="linha"><span>A parcelar (${cobParcelasDraft.length}x)</span><strong>${fmt(financiado)}</strong></div>
+        <div class="linha ${diffOk ? 'ok' : 'alerta'}">
+          <span>Soma das parcelas</span>
+          <strong>${fmt(somaParcelas)}${diffOk ? ' ✓' : ` (dif. ${diff > 0 ? '+' : ''}${fmt(diff)})`}</strong>
+        </div>
+      `;
+    }
+  };
+
+  window.recalcularParcelasModalCobranca = function(forcar = false) {
+    const total = moedaParaNumero(document.getElementById('cobValorTotal')?.value || '') || 0;
+    const entrada = moedaParaNumero(document.getElementById('cobEntrada')?.value || '') || 0;
+    const financiado = Math.max(0, total - entrada);
+    const qtd = parseInt(document.getElementById('cobQtdParcelas')?.value || '1', 10) || 1;
+    const primVenc = document.getElementById('cobPrimeiroVenc')?.value || somarIntervaloYMD(hojeYMDLocal(), 1, 'mensal');
+    const intervalo = document.getElementById('cobIntervalo')?.value || 'mensal';
+
+    const temPagas = cobParcelasDraft.some(p => p.paga);
+    if (cobrancaEmEdicao && temPagas && !forcar) {
+      renderizarPreviewParcelasCobranca();
+      return;
+    }
+
+    if (financiado <= 0) {
+      cobParcelasDraft = [];
+      renderizarPreviewParcelasCobranca();
+      return;
+    }
+
+    if (temPagas) {
+      const pagas = cobParcelasDraft.filter(p => p.paga);
+      const jaPago = pagas.reduce((s, p) => s + Number(p.valor || 0), 0);
+      const restante = Math.max(0, financiado - jaPago);
+      const qtdPend = Math.max(1, qtd - pagas.length);
+      const novasPend = gerarParcelasCobranca(restante, qtdPend, primVenc, intervalo)
+        .map((p, i) => ({ ...p, numero: pagas.length + i + 1 }));
+      cobParcelasDraft = [...pagas, ...novasPend];
+    } else {
+      cobParcelasDraft = gerarParcelasCobranca(financiado, qtd, primVenc, intervalo);
+    }
+    renderizarPreviewParcelasCobranca();
+  };
+
+  window.abrirModalNovaCobranca = function() {
+    cobrancaEmEdicao = null;
+    const hoje = hojeYMDLocal();
+    document.getElementById('modalCobrancaTitulo').innerText = '💳 Nova Cobrança / Parcelamento';
+    document.getElementById('btnSalvarCobranca').innerText = 'Salvar Cobrança';
+    document.getElementById('cobClienteNome').value = '';
+    document.getElementById('cobClienteWhats').value = '';
+    document.getElementById('cobDescricao').value = '';
+    document.getElementById('cobValorTotal').value = '';
+    document.getElementById('cobEntrada').value = '';
+    document.getElementById('cobDataVenda').value = hoje;
+    document.getElementById('cobPrimeiroVenc').value = somarIntervaloYMD(hoje, 1, 'mensal');
+    document.getElementById('cobQtdParcelas').value = '1';
+    document.getElementById('cobIntervalo').value = 'mensal';
+    document.getElementById('cobObs').value = '';
+    cobParcelasDraft = [];
+    popularSelectCatalogoCobranca();
+    atualizarDatalistClientesCobrancas();
+    renderizarPreviewParcelasCobranca();
+    document.getElementById('modalCobranca').classList.add('ativo');
+    setTimeout(() => document.getElementById('cobClienteNome')?.focus(), 60);
+  };
+
+  window.editarCobranca = function(id) {
+    const c = todosCobrancasAdmin.find(x => x.id === id);
+    if (!c) return;
+    cobrancaEmEdicao = id;
+    document.getElementById('modalCobrancaTitulo').innerText = '✏️ Editar Cobrança';
+    document.getElementById('btnSalvarCobranca').innerText = 'Salvar Alterações';
+    document.getElementById('cobClienteNome').value = c.clienteNome || '';
+    const whatsEl = document.getElementById('cobClienteWhats');
+    whatsEl.value = c.clienteWhats || '';
+    mascaraWhatsCobranca(whatsEl);
+    document.getElementById('cobDescricao').value = c.descricao || '';
+    document.getElementById('cobValorTotal').value = c.valorTotal > 0 ? mascaraMoedaValor(c.valorTotal) : '';
+    document.getElementById('cobEntrada').value = c.entrada > 0 ? mascaraMoedaValor(c.entrada) : '';
+    document.getElementById('cobDataVenda').value = c.dataVenda || hojeYMDLocal();
+    document.getElementById('cobPrimeiroVenc').value = c.primeiroVencimento || (c.parcelas?.[0]?.vencimento || hojeYMDLocal());
+    document.getElementById('cobQtdParcelas').value = String(c.qtdParcelas || c.parcelas?.length || 1);
+    document.getElementById('cobIntervalo').value = c.intervalo || 'mensal';
+    document.getElementById('cobObs').value = c.obs || '';
+    cobParcelasDraft = Array.isArray(c.parcelas) ? c.parcelas.map(p => ({ ...p })) : [];
+    popularSelectCatalogoCobranca();
+    atualizarDatalistClientesCobrancas();
+    renderizarPreviewParcelasCobranca();
+    document.getElementById('modalCobranca').classList.add('ativo');
+  };
+
+  window.fecharModalCobranca = function() {
+    document.getElementById('modalCobranca').classList.remove('ativo');
+    cobrancaEmEdicao = null;
+  };
+
+  window.salvarCobranca = async function() {
+    sincronizarParcelasDraftDoModal();
+    const clienteNome = document.getElementById('cobClienteNome').value.trim();
+    const clienteWhats = document.getElementById('cobClienteWhats').value.replace(/\D/g, '');
+    const descricao = document.getElementById('cobDescricao').value.trim();
+    const valorTotal = moedaParaNumero(document.getElementById('cobValorTotal').value) || 0;
+    const entrada = moedaParaNumero(document.getElementById('cobEntrada').value) || 0;
+    const dataVenda = document.getElementById('cobDataVenda').value || hojeYMDLocal();
+    const primeiroVencimento = document.getElementById('cobPrimeiroVenc').value || hojeYMDLocal();
+    const qtdParcelas = parseInt(document.getElementById('cobQtdParcelas').value || '1', 10) || 1;
+    const intervalo = document.getElementById('cobIntervalo').value || 'mensal';
+    const obs = document.getElementById('cobObs').value.trim();
+
+    if (!clienteNome) {
+      mostrarMsg("Informe o nome do cliente.", "erro");
+      document.getElementById('cobClienteNome').focus();
+      return;
+    }
+    if (!descricao) {
+      mostrarMsg("Informe a descrição ou perfume vendido.", "erro");
+      document.getElementById('cobDescricao').focus();
+      return;
+    }
+    if (valorTotal <= 0) {
+      mostrarMsg("Informe um valor total maior que zero.", "erro");
+      document.getElementById('cobValorTotal').focus();
+      return;
+    }
+    if (entrada >= valorTotal) {
+      mostrarMsg("A entrada deve ser menor que o valor total (senão já está pago à vista).", "erro");
+      document.getElementById('cobEntrada').focus();
+      return;
+    }
+
+    const valorFinanciado = Math.max(0, valorTotal - entrada);
+    if (cobParcelasDraft.length === 0) {
+      cobParcelasDraft = gerarParcelasCobranca(valorFinanciado, qtdParcelas, primeiroVencimento, intervalo);
+    }
+
+    const parcelasLimpas = cobParcelasDraft.map((p, i) => ({
+      numero: i + 1,
+      valor: Math.max(0, Math.round(Number(p.valor || 0) * 100) / 100),
+      vencimento: p.vencimento || somarIntervaloYMD(primeiroVencimento, i, intervalo),
+      paga: Boolean(p.paga),
+      dataPagamento: p.paga ? (p.dataPagamento || hojeYMDLocal()) : null,
+      formaPagamento: p.paga ? (p.formaPagamento || '') : ''
+    }));
+
+    const todasPagas = parcelasLimpas.length > 0 && parcelasLimpas.every(p => p.paga);
+    const dados = {
+      clienteNome,
+      clienteWhats,
+      descricao,
+      valorTotal: Math.round(valorTotal * 100) / 100,
+      entrada: Math.round(entrada * 100) / 100,
+      valorFinanciado: Math.round(valorFinanciado * 100) / 100,
+      qtdParcelas: parcelasLimpas.length,
+      dataVenda,
+      primeiroVencimento,
+      intervalo,
+      obs,
+      parcelas: parcelasLimpas,
+      status: todasPagas ? 'quitada' : 'aberta',
+      atualizadoEm: new Date()
+    };
+
+    const btn = document.getElementById('btnSalvarCobranca');
+    btn.disabled = true;
+    btn.innerText = 'Salvando...';
+    try {
+      if (cobrancaEmEdicao) {
+        await updateDoc(doc(db, "cobrancas", cobrancaEmEdicao), dados);
+        mostrarMsg("Cobrança atualizada!", "sucesso");
+      } else {
+        dados.criadoEm = new Date();
+        await addDoc(collection(db, "cobrancas"), dados);
+        mostrarMsg("Cobrança registrada!", "sucesso");
+      }
+      fecharModalCobranca();
+    } catch (error) {
+      console.error(error);
+      mostrarMsg("Erro ao salvar cobrança. Atualize as firestore.rules.", "erro");
+    } finally {
+      btn.disabled = false;
+      btn.innerText = cobrancaEmEdicao ? 'Salvar Alterações' : 'Salvar Cobrança';
+    }
+  };
+
+  window.abrirModalPagarParcela = function(cobrancaId, parcelaIdx) {
+    const c = todosCobrancasAdmin.find(x => x.id === cobrancaId);
+    if (!c || !Array.isArray(c.parcelas) || !c.parcelas[parcelaIdx]) return;
+    const p = c.parcelas[parcelaIdx];
+    pagParcelaCtx = { cobrancaId, parcelaIdx };
+    document.getElementById('pagarParcelaResumo').innerHTML = `
+      <strong>${esc(c.clienteNome)}</strong><br>
+      <span style="color:#aaa; font-size:0.74rem;">${esc(c.descricao)}</span><br>
+      <div style="margin-top:6px; display:flex; justify-content:space-between; align-items:center;">
+        <span>Parcela <strong>${p.numero}/${c.parcelas.length}</strong> · Venc. ${esc(formatarYMDBR(p.vencimento))}</span>
+        <strong style="color:#25D366; font-size:1rem;">${fmt(p.valor)}</strong>
+      </div>
+    `;
+    document.getElementById('pagarParcelaData').value = hojeYMDLocal();
+    selecionarFormaPagParcela('pix');
+    document.getElementById('modalPagarParcela').classList.add('ativo');
+  };
+
+  window.fecharModalPagarParcela = function() {
+    document.getElementById('modalPagarParcela').classList.remove('ativo');
+    pagParcelaCtx = null;
+  };
+
+  window.selecionarFormaPagParcela = function(forma) {
+    pagParcelaFormaSel = forma || 'pix';
+    document.querySelectorAll('#pagarParcelaFormaGrupo .mac-pill-opcao').forEach(el => {
+      el.classList.toggle('ativo', el.getAttribute('data-val') === pagParcelaFormaSel);
+    });
+  };
+
+  window.confirmarPagamentoParcela = async function() {
+    if (!pagParcelaCtx) return;
+    const c = todosCobrancasAdmin.find(x => x.id === pagParcelaCtx.cobrancaId);
+    if (!c || !Array.isArray(c.parcelas) || !c.parcelas[pagParcelaCtx.parcelaIdx]) return;
+    const dataPag = document.getElementById('pagarParcelaData').value || hojeYMDLocal();
+    const novasParcelas = c.parcelas.map((p, i) => i === pagParcelaCtx.parcelaIdx
+      ? { ...p, paga: true, dataPagamento: dataPag, formaPagamento: pagParcelaFormaSel }
+      : { ...p }
+    );
+    const quitada = novasParcelas.every(p => p.paga);
+    const btn = document.getElementById('btnConfirmarPagParcela');
+    btn.disabled = true;
+    try {
+      await updateDoc(doc(db, "cobrancas", c.id), {
+        parcelas: novasParcelas,
+        status: quitada ? 'quitada' : 'aberta',
+        atualizadoEm: new Date()
+      });
+      mostrarMsg(quitada ? "🎉 Última parcela paga! Cobrança quitada!" : "✅ Parcela marcada como paga!", "sucesso");
+      fecharModalPagarParcela();
+    } catch (error) {
+      console.error(error);
+      mostrarMsg("Erro ao atualizar parcela.", "erro");
+    } finally {
+      btn.disabled = false;
+    }
+  };
+
+  window.desfazerPagamentoParcela = async function(cobrancaId, parcelaIdx) {
+    const c = todosCobrancasAdmin.find(x => x.id === cobrancaId);
+    if (!c || !Array.isArray(c.parcelas) || !c.parcelas[parcelaIdx]) return;
+    if (!confirm(`Reabrir a parcela ${c.parcelas[parcelaIdx].numero}/${c.parcelas.length} de ${c.clienteNome} como não paga?`)) return;
+    const novasParcelas = c.parcelas.map((p, i) => i === parcelaIdx
+      ? { ...p, paga: false, dataPagamento: null, formaPagamento: '' }
+      : { ...p }
+    );
+    try {
+      await updateDoc(doc(db, "cobrancas", c.id), {
+        parcelas: novasParcelas,
+        status: 'aberta',
+        atualizadoEm: new Date()
+      });
+      mostrarMsg("Parcela reaberta como pendente.", "sucesso");
+    } catch (error) {
+      console.error(error);
+      mostrarMsg("Erro ao reabrir parcela.", "erro");
+    }
+  };
+
+  window.excluirCobranca = async function(id) {
+    const c = todosCobrancasAdmin.find(x => x.id === id);
+    if (!c) return;
+    if (!confirm(`Excluir a cobrança de "${c.clienteNome}" (${fmt(c.valorTotal)})?`)) return;
+    try {
+      await deleteDoc(doc(db, "cobrancas", id));
+      mostrarMsg("Cobrança removida.", "sucesso");
+    } catch (error) {
+      console.error(error);
+      mostrarMsg("Erro ao excluir cobrança.", "erro");
+    }
+  };
+
+  window.exportarCobrancasCSV = function() {
+    if (todosCobrancasAdmin.length === 0) {
+      mostrarMsg("Nenhuma cobrança registrada para exportar.", "erro");
+      return;
+    }
+    const linhas = [['Cliente', 'WhatsApp', 'Descrição', 'Data Venda', 'Valor Total (R$)', 'Entrada (R$)', 'Parcela', 'Valor Parcela (R$)', 'Vencimento', 'Status', 'Data Pagamento', 'Forma Pagamento', 'Observações']];
+    const hoje = hojeYMDLocal();
+    todosCobrancasAdmin.forEach(c => {
+      const parcelas = Array.isArray(c.parcelas) ? c.parcelas : [];
+      parcelas.forEach((p, idx) => {
+        const statusP = p.paga ? 'Paga' : ((p.vencimento && p.vencimento < hoje) ? 'Atrasada' : 'Pendente');
+        linhas.push([
+          c.clienteNome || '',
+          c.clienteWhats || '',
+          c.descricao || '',
+          formatarYMDBR(c.dataVenda),
+          idx === 0 ? Number(c.valorTotal || 0).toFixed(2).replace('.', ',') : '',
+          idx === 0 ? Number(c.entrada || 0).toFixed(2).replace('.', ',') : '',
+          `${p.numero}/${parcelas.length}`,
+          Number(p.valor || 0).toFixed(2).replace('.', ','),
+          formatarYMDBR(p.vencimento),
+          statusP,
+          p.dataPagamento ? formatarYMDBR(String(p.dataPagamento).slice(0, 10)) : '',
+          nomeFormaPagParcela(p.formaPagamento),
+          idx === 0 ? (c.obs || '') : ''
+        ]);
+      });
+    });
+    const csvContent = '\uFEFF' + linhas.map(row =>
+      row.map(cell => {
+        const s = String(cell == null ? '' : cell);
+        return (s.includes(',') || s.includes('"') || s.includes('\n')) ? '"' + s.replace(/"/g, '""') + '"' : s;
+      }).join(',')
+    ).join('\r\n');
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'thrust-cobrancas-' + hoje + '.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    mostrarMsg("CSV de cobranças exportado!", "sucesso");
+  };
+
+  /* ============================================================
      FECHAMENTO DE MODAIS (BACKDROP E ESCAPE) + VISIBILITY + PWA
      ============================================================ */
   const modaisConfig = [
@@ -8234,6 +9278,8 @@
     { id: 'modalMacFicha', fechar: () => window.fecharFichaMac() },
     { id: 'modalEtiquetaMac', fechar: () => window.fecharEtiquetaMac() },
     { id: 'modalInsumo', fechar: () => window.fecharModalInsumo() },
+    { id: 'modalCobranca', fechar: () => window.fecharModalCobranca() },
+    { id: 'modalPagarParcela', fechar: () => window.fecharModalPagarParcela() },
     { id: 'modalImgbb', fechar: () => window.fecharModalImgbb() },
     { id: 'modalInstalarIOSAdmin', fechar: () => window.fecharModalInstalarIOSAdmin() }
   ];
