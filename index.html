@@ -926,6 +926,10 @@
   .av-check-linha { display: flex; align-items: flex-start; gap: 9px; background: #101010; border: 1px solid #2b2b2b; border-radius: 8px; padding: 10px; font-size: 0.76rem; color: #ddd; cursor: pointer; line-height: 1.4; }
   .av-check-linha input { margin-top: 2px; width: 18px; height: 18px; accent-color: var(--dourado); flex-shrink: 0; }
   .av-vazio { text-align: center; padding: 28px 14px; color: #888; font-size: 0.82rem; background: #121212; border: 1px dashed #2c2c2c; border-radius: 12px; }
+  .av-estrelas-vis { position: relative; display: inline-block; font-size: 0.8rem; line-height: 1; letter-spacing: 1px; vertical-align: middle; }
+  .av-estrelas-vis .av-est-base { color: rgba(255,255,255,0.18); }
+  .av-estrelas-vis .av-est-cheias { position: absolute; top: 0; left: 0; overflow: hidden; white-space: nowrap; color: var(--dourado-claro); }
+  .av-btn-media { background: transparent; border: 1px solid rgba(212,175,55,0.45); color: var(--dourado-claro); border-radius: 6px; padding: 3px 8px; font-size: 0.68rem; font-weight: 700; cursor: pointer; font-family: inherit; }
 </style>
 <script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
 <body>
@@ -2264,6 +2268,13 @@
     <div class="input-group">
       <label>Fixação (1 a 5)</label>
       <div class="av-nota-picker" id="avEditFixPicker"></div>
+    </div>
+    <div class="input-group">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+        <label style="margin-bottom:0; color:var(--dourado-claro);">Nota Geral do Perfume (1 a 5 ★ — independente)</label>
+        <button type="button" class="av-btn-media" onclick="usarMediaNotaGeralAdmin()">Usar média dos 3</button>
+      </div>
+      <div class="av-nota-picker" id="avEditGeralPicker"></div>
     </div>
 
     <div class="cob-resumo-box" id="avEditResumoNota" style="margin-bottom:12px;"></div>
@@ -9537,7 +9548,7 @@
   let avaliacoesLinksMap = {};
   let filtroAvaliacaoAtual = 'todas';
   let avLinkGeradoAtual = '';
-  let avEditNotas = { projecao: 0, similaridade: 0, fixacao: 0 };
+  let avEditNotas = { projecao: 0, similaridade: 0, fixacao: 0, notaGeral: 0 };
   let avConfirmExcluirToken = '';
   let avConfirmExcluirTimer = null;
 
@@ -9583,6 +9594,25 @@
       return d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit', year: 'numeric' }) +
         ' ' + d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
     } catch (e) { return ''; }
+  }
+
+  function avEstrelasProporcionaisHtml(nota, sizeCss = '0.78rem') {
+    const val = Math.max(0, Math.min(5, Number(nota || 0)));
+    const pct = Math.round((val / 5) * 100);
+    return '<span class="av-estrelas-vis" style="font-size:' + sizeCss + ';">' +
+      '<span class="av-est-base">★★★★★</span>' +
+      '<span class="av-est-cheias" style="width:' + pct + '%;">★★★★★</span>' +
+    '</span>';
+  }
+
+  function avClassificacaoNotaAdmin(nota) {
+    const v = Number(nota || 0);
+    if (v >= 4.5) return 'Excepcional';
+    if (v >= 4.0) return 'Excelente';
+    if (v >= 3.5) return 'Muito bom';
+    if (v >= 3.0) return 'Bom';
+    if (v > 0) return 'Regular';
+    return '';
   }
 
   function estrelasTexto(nota) {
@@ -9651,7 +9681,7 @@
       msg = 'Olá, ' + nome + '! Tudo bem? 😊\n\n' +
         'Obrigado pela confiança na *THRUST PARFUMS*! ' +
         'Preparei um link exclusivo para você avaliar' + refPerf + ':\n' +
-        '• Projeção (1 a 5)\n• Similaridade (1 a 5)\n• Fixação (1 a 5)\n• Seu comentário sincero\n\n' +
+        '• Projeção (1 a 5)\n• Similaridade (1 a 5)\n• Fixação (1 a 5)\n• Sua Nota Geral (1 a 5 ★)\n• Seu comentário sincero\n\n' +
         'Se errar algo, pode editar pelo mesmo link depois. Leva menos de 1 minutinho:\n' + link;
     } else {
       msg = 'Olá, ' + nome + '! Obrigado pela sua avaliação na *THRUST PARFUMS*! ⭐\n\n' +
@@ -9837,11 +9867,14 @@
 
       let scoresHtml = '';
       if (temNotas) {
+        const notaG = Number(item.notaGeral || 0);
+        const pctPts = Math.round((Number(item.somaPontos || 0) / 15) * 100);
+        const qual = avClassificacaoNotaAdmin(notaG);
         scoresHtml = '<div class="av-scores-grid">' +
-          '<div class="av-score-chip"><small>Projeção</small><strong>' + item.projecao + '/5</strong><span>' + estrelasTexto(item.projecao) + '</span></div>' +
-          '<div class="av-score-chip"><small>Similaridade</small><strong>' + item.similaridade + '/5</strong><span>' + estrelasTexto(item.similaridade) + '</span></div>' +
-          '<div class="av-score-chip"><small>Fixação</small><strong>' + item.fixacao + '/5</strong><span>' + estrelasTexto(item.fixacao) + '</span></div>' +
-          '<div class="av-score-chip geral"><small>Nota Geral</small><strong>★ ' + Number(item.notaGeral || 0).toFixed(1).replace('.', ',') + '/5</strong><span>Soma: ' + item.somaPontos + '/15 pts</span></div>' +
+          '<div class="av-score-chip"><small>Projeção</small><strong>' + item.projecao + '/5</strong><span>' + avEstrelasProporcionaisHtml(item.projecao) + '</span></div>' +
+          '<div class="av-score-chip"><small>Similaridade</small><strong>' + item.similaridade + '/5</strong><span>' + avEstrelasProporcionaisHtml(item.similaridade) + '</span></div>' +
+          '<div class="av-score-chip"><small>Fixação</small><strong>' + item.fixacao + '/5</strong><span>' + avEstrelasProporcionaisHtml(item.fixacao) + '</span></div>' +
+          '<div class="av-score-chip geral"><small>Nota Geral · ' + esc(qual) + '</small><strong>' + avEstrelasProporcionaisHtml(notaG, '0.82rem') + ' ' + notaG.toFixed(1).replace('.', ',') + '/5</strong><span>Soma: ' + item.somaPontos + '/15 pts (' + pctPts + '%)</span></div>' +
         '</div>';
       }
 
@@ -10053,31 +10086,46 @@
     const campos = [
       { id: 'avEditProjPicker', chave: 'projecao' },
       { id: 'avEditSimPicker', chave: 'similaridade' },
-      { id: 'avEditFixPicker', chave: 'fixacao' }
+      { id: 'avEditFixPicker', chave: 'fixacao' },
+      { id: 'avEditGeralPicker', chave: 'notaGeral' }
     ];
     campos.forEach(({ id, chave }) => {
       const el = document.getElementById(id);
       if (!el) return;
+      const valAtual = chave === 'notaGeral' ? Math.round(Number(avEditNotas.notaGeral || 0)) : avEditNotas[chave];
       el.innerHTML = [1, 2, 3, 4, 5].map(n =>
-        '<button type="button" class="av-nota-btn' + (avEditNotas[chave] === n ? ' ativo' : '') + '" onclick="selecionarNotaAdminAv(\'' + chave + '\', ' + n + ')">' + n + ' ★</button>'
+        '<button type="button" class="av-nota-btn' + (valAtual === n ? ' ativo' : '') + '" onclick="selecionarNotaAdminAv(\'' + chave + '\', ' + n + ')">' + n + ' ★</button>'
       ).join('');
     });
 
     const box = document.getElementById('avEditResumoNota');
     if (!box) return;
-    const { somaPontos, notaGeral } = calcularNotaAvaliacao(avEditNotas.projecao, avEditNotas.similaridade, avEditNotas.fixacao);
+    const { somaPontos, notaGeral: mediaCalc } = calcularNotaAvaliacao(avEditNotas.projecao, avEditNotas.similaridade, avEditNotas.fixacao);
+    const notaFinal = Number(avEditNotas.notaGeral || 0) >= 1 ? Number(avEditNotas.notaGeral) : mediaCalc;
     if (somaPontos > 0) {
+      const pct = Math.round((somaPontos / 15) * 100);
       box.innerHTML =
-        '<div class="linha"><span>Soma (Projeção + Similaridade + Fixação)</span><strong>' + somaPontos + ' / 15 pts</strong></div>' +
-        '<div class="linha ok"><span>Nota Geral</span><strong>★ ' + notaGeral.toFixed(1).replace('.', ',') + ' / 5,0</strong></div>';
+        '<div class="linha"><span>Performance (soma dos 3 critérios)</span><strong>' + somaPontos + ' / 15 pts (' + pct + '%)</strong></div>' +
+        '<div class="linha"><span>Média técnica dos 3 critérios</span><strong>' + mediaCalc.toFixed(1).replace('.', ',') + ' / 5,0</strong></div>' +
+        '<div class="linha ok"><span>Nota Geral exibida (' + esc(avClassificacaoNotaAdmin(notaFinal)) + ')</span><strong>' + avEstrelasProporcionaisHtml(notaFinal) + ' ' + notaFinal.toFixed(1).replace('.', ',') + ' / 5,0</strong></div>';
     } else {
       box.innerHTML = '<div class="linha"><span>Sem notas definidas</span><strong>Aguardando avaliação</strong></div>';
     }
   }
 
   window.selecionarNotaAdminAv = function(chave, valor) {
-    avEditNotas[chave] = avEditNotas[chave] === valor ? 0 : valor;
+    avEditNotas[chave] = (Number(avEditNotas[chave]) === valor) ? 0 : valor;
     renderizarPickersNotaAdmin();
+  };
+
+  window.usarMediaNotaGeralAdmin = function() {
+    const { somaPontos, notaGeral } = calcularNotaAvaliacao(avEditNotas.projecao, avEditNotas.similaridade, avEditNotas.fixacao);
+    if (somaPontos > 0) {
+      avEditNotas.notaGeral = notaGeral;
+      renderizarPickersNotaAdmin();
+    } else {
+      mostrarMsg("Defina Projeção, Similaridade e Fixação primeiro.", "erro");
+    }
   };
 
   window.abrirModalEditarAvaliacao = function(token) {
@@ -10096,7 +10144,8 @@
     avEditNotas = {
       projecao: parseInt(pub.projecao, 10) || 0,
       similaridade: parseInt(pub.similaridade, 10) || 0,
-      fixacao: parseInt(pub.fixacao, 10) || 0
+      fixacao: parseInt(pub.fixacao, 10) || 0,
+      notaGeral: Number(pub.notaGeral) || 0
     };
     renderizarPickersNotaAdmin();
     document.getElementById('modalAvaliacaoAdminEdit').classList.add('ativo');
@@ -10141,6 +10190,11 @@
 
     try {
       const calc = calcularNotaAvaliacao(p, s, f);
+      const notaGeralFinal = temTodasNotas
+        ? (Number(avEditNotas.notaGeral) >= 1 && Number(avEditNotas.notaGeral) <= 5
+            ? Math.round(Number(avEditNotas.notaGeral) * 10) / 10
+            : calc.notaGeral)
+        : null;
       const pubAtual = avaliacoesPublicMap[token] || {};
       const batch = writeBatch(db);
       const dadosPub = {
@@ -10153,7 +10207,7 @@
         similaridade: temTodasNotas ? s : null,
         fixacao: temTodasNotas ? f : null,
         somaPontos: temTodasNotas ? calc.somaPontos : null,
-        notaGeral: temTodasNotas ? calc.notaGeral : null,
+        notaGeral: notaGeralFinal,
         comentario,
         status,
         permiteEdicao,
