@@ -930,6 +930,8 @@
   .av-estrelas-vis .av-est-base { color: rgba(255,255,255,0.18); }
   .av-estrelas-vis .av-est-cheias { position: absolute; top: 0; left: 0; overflow: hidden; white-space: nowrap; color: var(--dourado-claro); }
   .av-btn-media { background: transparent; border: 1px solid rgba(212,175,55,0.45); color: var(--dourado-claro); border-radius: 6px; padding: 3px 8px; font-size: 0.68rem; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .av-btn-nao-sabe { width: 100%; min-height: 36px; margin-top: 6px; border-radius: 8px; border: 1px dashed rgba(212,175,55,0.45); background: rgba(255,255,255,0.03); color: #bbb; font-size: 0.72rem; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .av-btn-nao-sabe.ativo { background: rgba(212,175,55,0.18); border-style: solid; border-color: var(--dourado-claro); color: var(--dourado-claro); }
 </style>
 <script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
 <body>
@@ -2264,6 +2266,7 @@
     <div class="input-group">
       <label>Similaridade (1 a 5)</label>
       <div class="av-nota-picker" id="avEditSimPicker"></div>
+      <button type="button" class="av-btn-nao-sabe" id="btnAvEditSimNaoSabe" onclick="toggleSimNaoSabeAdmin()">🤷 Não conhecia o original (ignorar Similaridade)</button>
     </div>
     <div class="input-group">
       <label>Fixação (1 a 5)</label>
@@ -9548,7 +9551,7 @@
   let avaliacoesLinksMap = {};
   let filtroAvaliacaoAtual = 'todas';
   let avLinkGeradoAtual = '';
-  let avEditNotas = { projecao: 0, similaridade: 0, fixacao: 0, notaGeral: 0 };
+  let avEditNotas = { projecao: 0, similaridade: 0, simNaoSabe: false, fixacao: 0, notaGeral: 0 };
   let avConfirmExcluirToken = '';
   let avConfirmExcluirTimer = null;
 
@@ -9565,14 +9568,18 @@
     return out;
   }
 
-  function calcularNotaAvaliacao(proj, sim, fix) {
+  function calcularNotaAvaliacao(proj, sim, fix, simNaoSabe = false) {
     const p = parseInt(proj, 10) || 0;
     const s = parseInt(sim, 10) || 0;
     const f = parseInt(fix, 10) || 0;
-    if (p < 1 || s < 1 || f < 1) return { somaPontos: 0, notaGeral: 0 };
-    const somaPontos = p + s + f;
-    const notaGeral = Math.round((somaPontos / 3) * 10) / 10;
-    return { somaPontos, notaGeral };
+    const simOk = simNaoSabe || s >= 1;
+    if (p < 1 || f < 1 || !simOk) return { somaPontos: 0, maxPontos: 15, notaGeral: 0 };
+    const simVal = simNaoSabe ? 0 : s;
+    const maxPontos = simNaoSabe ? 10 : 15;
+    const qtd = simNaoSabe ? 2 : 3;
+    const somaPontos = p + simVal + f;
+    const notaGeral = Math.round((somaPontos / qtd) * 10) / 10;
+    return { somaPontos, maxPontos, notaGeral };
   }
 
   function urlAvaliacaoToken(token) {
@@ -9812,9 +9819,11 @@
     let mediaSomaTxt = '0 aprovadas';
     if (aprovadas.length > 0) {
       const mGeral = aprovadas.reduce((a, b) => a + Number(b.notaGeral || 0), 0) / aprovadas.length;
-      const mSoma = aprovadas.reduce((a, b) => a + Number(b.somaPontos || 0), 0) / aprovadas.length;
+      const totalSoma = aprovadas.reduce((a, b) => a + Number(b.somaPontos || 0), 0);
+      const totalMax = aprovadas.reduce((a, b) => a + (Number(b.similaridade || 0) >= 1 ? 15 : 10), 0);
+      const pctLoja = totalMax > 0 ? Math.round((totalSoma / totalMax) * 100) : 0;
       mediaGeralTxt = '★ ' + mGeral.toFixed(1).replace('.', ',') + '/5';
-      mediaSomaTxt = 'Média ' + mSoma.toFixed(1).replace('.', ',') + ' / 15 pts';
+      mediaSomaTxt = 'Performance: ' + pctLoja + '%';
     }
 
     if (resumoEl) {
@@ -9868,13 +9877,18 @@
       let scoresHtml = '';
       if (temNotas) {
         const notaG = Number(item.notaGeral || 0);
-        const pctPts = Math.round((Number(item.somaPontos || 0) / 15) * 100);
+        const simVal = Number(item.similaridade || 0);
+        const maxPts = simVal >= 1 ? 15 : 10;
+        const pctPts = Math.round((Number(item.somaPontos || 0) / maxPts) * 100);
         const qual = avClassificacaoNotaAdmin(notaG);
+        const simChip = simVal >= 1
+          ? '<div class="av-score-chip"><small>Similaridade</small><strong>' + simVal + '/5</strong><span>' + avEstrelasProporcionaisHtml(simVal) + '</span></div>'
+          : '<div class="av-score-chip"><small>Similaridade</small><strong style="color:#aaa;">N/D</strong><span>Não conhecia</span></div>';
         scoresHtml = '<div class="av-scores-grid">' +
           '<div class="av-score-chip"><small>Projeção</small><strong>' + item.projecao + '/5</strong><span>' + avEstrelasProporcionaisHtml(item.projecao) + '</span></div>' +
-          '<div class="av-score-chip"><small>Similaridade</small><strong>' + item.similaridade + '/5</strong><span>' + avEstrelasProporcionaisHtml(item.similaridade) + '</span></div>' +
+          simChip +
           '<div class="av-score-chip"><small>Fixação</small><strong>' + item.fixacao + '/5</strong><span>' + avEstrelasProporcionaisHtml(item.fixacao) + '</span></div>' +
-          '<div class="av-score-chip geral"><small>Nota Geral · ' + esc(qual) + '</small><strong>' + avEstrelasProporcionaisHtml(notaG, '0.82rem') + ' ' + notaG.toFixed(1).replace('.', ',') + '/5</strong><span>Soma: ' + item.somaPontos + '/15 pts (' + pctPts + '%)</span></div>' +
+          '<div class="av-score-chip geral"><small>Nota Geral · ' + esc(qual) + '</small><strong>' + avEstrelasProporcionaisHtml(notaG, '0.82rem') + ' ' + notaG.toFixed(1).replace('.', ',') + '/5</strong><span>Soma: ' + item.somaPontos + '/' + maxPts + ' pts (' + pctPts + '%)</span></div>' +
         '</div>';
       }
 
@@ -10093,20 +10107,27 @@
       const el = document.getElementById(id);
       if (!el) return;
       const valAtual = chave === 'notaGeral' ? Math.round(Number(avEditNotas.notaGeral || 0)) : avEditNotas[chave];
+      const desmarcarSim = (chave === 'similaridade' && avEditNotas.simNaoSabe);
       el.innerHTML = [1, 2, 3, 4, 5].map(n =>
-        '<button type="button" class="av-nota-btn' + (valAtual === n ? ' ativo' : '') + '" onclick="selecionarNotaAdminAv(\'' + chave + '\', ' + n + ')">' + n + ' ★</button>'
+        '<button type="button" class="av-nota-btn' + (!desmarcarSim && valAtual === n ? ' ativo' : '') + '" onclick="selecionarNotaAdminAv(\'' + chave + '\', ' + n + ')">' + n + ' ★</button>'
       ).join('');
     });
 
+    const btnNaoSabe = document.getElementById('btnAvEditSimNaoSabe');
+    if (btnNaoSabe) btnNaoSabe.classList.toggle('ativo', Boolean(avEditNotas.simNaoSabe));
+
     const box = document.getElementById('avEditResumoNota');
     if (!box) return;
-    const { somaPontos, notaGeral: mediaCalc } = calcularNotaAvaliacao(avEditNotas.projecao, avEditNotas.similaridade, avEditNotas.fixacao);
+    const { somaPontos, maxPontos, notaGeral: mediaCalc } = calcularNotaAvaliacao(
+      avEditNotas.projecao, avEditNotas.similaridade, avEditNotas.fixacao, avEditNotas.simNaoSabe
+    );
     const notaFinal = Number(avEditNotas.notaGeral || 0) >= 1 ? Number(avEditNotas.notaGeral) : mediaCalc;
     if (somaPontos > 0) {
-      const pct = Math.round((somaPontos / 15) * 100);
+      const pct = Math.round((somaPontos / maxPontos) * 100);
+      const rotQtd = avEditNotas.simNaoSabe ? '2 critérios (sem similaridade)' : '3 critérios';
       box.innerHTML =
-        '<div class="linha"><span>Performance (soma dos 3 critérios)</span><strong>' + somaPontos + ' / 15 pts (' + pct + '%)</strong></div>' +
-        '<div class="linha"><span>Média técnica dos 3 critérios</span><strong>' + mediaCalc.toFixed(1).replace('.', ',') + ' / 5,0</strong></div>' +
+        '<div class="linha"><span>Performance (' + rotQtd + ')</span><strong>' + somaPontos + ' / ' + maxPontos + ' pts (' + pct + '%)</strong></div>' +
+        '<div class="linha"><span>Média técnica</span><strong>' + mediaCalc.toFixed(1).replace('.', ',') + ' / 5,0</strong></div>' +
         '<div class="linha ok"><span>Nota Geral exibida (' + esc(avClassificacaoNotaAdmin(notaFinal)) + ')</span><strong>' + avEstrelasProporcionaisHtml(notaFinal) + ' ' + notaFinal.toFixed(1).replace('.', ',') + ' / 5,0</strong></div>';
     } else {
       box.innerHTML = '<div class="linha"><span>Sem notas definidas</span><strong>Aguardando avaliação</strong></div>';
@@ -10114,17 +10135,26 @@
   }
 
   window.selecionarNotaAdminAv = function(chave, valor) {
+    if (chave === 'similaridade') avEditNotas.simNaoSabe = false;
     avEditNotas[chave] = (Number(avEditNotas[chave]) === valor) ? 0 : valor;
     renderizarPickersNotaAdmin();
   };
 
+  window.toggleSimNaoSabeAdmin = function() {
+    avEditNotas.simNaoSabe = !avEditNotas.simNaoSabe;
+    if (avEditNotas.simNaoSabe) avEditNotas.similaridade = 0;
+    renderizarPickersNotaAdmin();
+  };
+
   window.usarMediaNotaGeralAdmin = function() {
-    const { somaPontos, notaGeral } = calcularNotaAvaliacao(avEditNotas.projecao, avEditNotas.similaridade, avEditNotas.fixacao);
+    const { somaPontos, notaGeral } = calcularNotaAvaliacao(
+      avEditNotas.projecao, avEditNotas.similaridade, avEditNotas.fixacao, avEditNotas.simNaoSabe
+    );
     if (somaPontos > 0) {
       avEditNotas.notaGeral = notaGeral;
       renderizarPickersNotaAdmin();
     } else {
-      mostrarMsg("Defina Projeção, Similaridade e Fixação primeiro.", "erro");
+      mostrarMsg("Defina Projeção, Fixação e Similaridade (ou marque Não conhecia o original) primeiro.", "erro");
     }
   };
 
@@ -10144,6 +10174,7 @@
     avEditNotas = {
       projecao: parseInt(pub.projecao, 10) || 0,
       similaridade: parseInt(pub.similaridade, 10) || 0,
+      simNaoSabe: (pub.similaridade === 0 && Number(pub.somaPontos || 0) > 0),
       fixacao: parseInt(pub.fixacao, 10) || 0,
       notaGeral: Number(pub.notaGeral) || 0
     };
@@ -10175,12 +10206,13 @@
     const permiteEdicao = document.getElementById('avEditPermiteEdicao').checked;
 
     const p = avEditNotas.projecao;
-    const s = avEditNotas.similaridade;
+    const s = avEditNotas.simNaoSabe ? 0 : avEditNotas.similaridade;
     const f = avEditNotas.fixacao;
-    const temAlgumaNota = p > 0 || s > 0 || f > 0;
-    const temTodasNotas = p >= 1 && s >= 1 && f >= 1;
+    const temAlgumaNota = p > 0 || s > 0 || f > 0 || avEditNotas.simNaoSabe;
+    const simOk = avEditNotas.simNaoSabe || s >= 1;
+    const temTodasNotas = p >= 1 && f >= 1 && simOk;
     if (temAlgumaNota && !temTodasNotas) {
-      mostrarMsg("Defina as 3 notas (Projeção, Similaridade e Fixação) ou deixe todas desmarcadas.", "erro");
+      mostrarMsg("Defina Projeção, Fixação e Similaridade (ou marque Não conhecia o original) — ou deixe todas desmarcadas.", "erro");
       return;
     }
 
@@ -10189,7 +10221,7 @@
     btn.textContent = 'Salvando...';
 
     try {
-      const calc = calcularNotaAvaliacao(p, s, f);
+      const calc = calcularNotaAvaliacao(p, s, f, avEditNotas.simNaoSabe);
       const notaGeralFinal = temTodasNotas
         ? (Number(avEditNotas.notaGeral) >= 1 && Number(avEditNotas.notaGeral) <= 5
             ? Math.round(Number(avEditNotas.notaGeral) * 10) / 10
