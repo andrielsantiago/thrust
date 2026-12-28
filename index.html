@@ -949,6 +949,47 @@
   .av-btn-media { background: transparent; border: 1px solid rgba(212,175,55,0.45); color: var(--dourado-claro); border-radius: 6px; padding: 3px 8px; font-size: 0.68rem; font-weight: 700; cursor: pointer; font-family: inherit; }
   .av-btn-nao-sabe { width: 100%; min-height: 36px; margin-top: 6px; border-radius: 8px; border: 1px dashed rgba(212,175,55,0.45); background: rgba(255,255,255,0.03); color: #bbb; font-size: 0.72rem; font-weight: 700; cursor: pointer; font-family: inherit; }
   .av-btn-nao-sabe.ativo { background: rgba(212,175,55,0.18); border-style: solid; border-color: var(--dourado-claro); color: var(--dourado-claro); }
+  .av-perf-multi-wrap { background: #101010; border: 1px solid #2b2b2b; border-radius: 10px; padding: 11px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .av-perf-multi-head { display: flex; flex-direction: column; gap: 2px; }
+  .av-perf-multi-head label { font-size: 0.76rem; font-weight: 700; color: var(--dourado-claro); }
+  .av-perf-multi-hint { font-size: 0.69rem; color: #8c8c8c; line-height: 1.35; }
+  .av-perf-multi-lista { display: flex; flex-direction: column; gap: 8px; }
+  .av-perf-multi-row { background: #161616; border: 1px solid #2d2d2d; border-radius: 9px; padding: 8px; display: grid; grid-template-columns: 1fr 112px 38px; gap: 6px; align-items: center; }
+  .av-perf-multi-row select { width: 100%; min-height: 38px; padding: 6px 8px; border-radius: 7px; border: 1px solid #333; background: #0f0f0f; color: #fff; font-size: 0.78rem; font-family: inherit; }
+  .av-perf-multi-row .av-perf-rem { width: 38px; height: 38px; border-radius: 7px; border: 1px solid rgba(201,74,74,0.45); background: rgba(201,74,74,0.12); color: #ff8a8a; font-size: 0.9rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .av-perf-multi-row.unica { grid-template-columns: 1fr 112px; }
+  .av-perf-multi-row.unica .av-perf-rem { display: none; }
+  @media (max-width: 460px) {
+    .av-perf-multi-row { grid-template-columns: 1fr 38px; }
+    .av-perf-multi-row .av-perf-sel-perf { grid-column: 1 / -1; }
+    .av-perf-multi-row.unica { grid-template-columns: 1fr; }
+  }
+  .av-btn-add-perf { width: 100%; min-height: 38px; border-radius: 8px; border: 1px dashed rgba(212,175,55,0.55); background: rgba(212,175,55,0.08); color: var(--dourado-claro); font-size: 0.76rem; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .av-btn-add-perf:hover { background: rgba(212,175,55,0.16); }
+  .av-links-gerados-lista { display: flex; flex-direction: column; gap: 8px; max-height: 280px; overflow-y: auto; padding-right: 2px; }
+  .av-link-gerado-item { background: #161616; border: 1px solid #2e2e2e; border-radius: 9px; padding: 9px 10px; display: flex; flex-direction: column; gap: 6px; }
+  .av-link-gerado-topo { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .av-link-gerado-nome { font-size: 0.78rem; font-weight: 700; color: var(--dourado-claro); line-height: 1.3; }
+  .av-link-gerado-url-row { display: flex; gap: 6px; align-items: stretch; }
+  .av-link-gerado-url-row .av-link-url { flex: 1; min-width: 0; padding: 7px 9px; font-size: 0.72rem; }
+  .av-link-gerado-url-row .btn-av { min-height: 34px; padding: 5px 10px; font-size: 0.7rem; flex-shrink: 0; }
+  .av-cli-existente-wrap { background: rgba(212,175,55,0.07); border: 1px solid rgba(212,175,55,0.35); border-radius: 10px; padding: 10px 11px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 6px; }
+  .av-cli-existente-wrap label { font-size: 0.74rem; font-weight: 800; color: var(--dourado-claro); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .av-cli-existente-wrap select { width: 100%; min-height: 39px; padding: 7px 9px; border-radius: 8px; border: 1px solid rgba(212,175,55,0.4); background: #0f0f0f; color: #fff; font-size: 0.8rem; font-family: inherit; }
+  .av-btn-limpar-cli { background: transparent; border: none; color: #bbb; font-size: 0.68rem; font-weight: 700; text-decoration: underline; cursor: pointer; font-family: inherit; padding: 0; }
+  .av-hist-cliente-box { background: #101010; border: 1px solid #2b2b2b; border-left: 3px solid #25D366; border-radius: 9px; padding: 9px 11px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 6px; font-size: 0.73rem; }
+  .av-hist-cliente-box.so-aguardando { border-left-color: #64b5f6; }
+  .av-hist-cliente-titulo { font-weight: 800; color: #eee; font-size: 0.74rem; line-height: 1.3; }
+  .av-hist-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .av-hist-chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 999px; font-size: 0.67rem; font-weight: 700; line-height: 1.25; }
+  .av-hist-chip.avaliado { background: rgba(37,211,102,0.12); border: 1px solid rgba(37,211,102,0.42); color: #6ee7a0; }
+  .av-hist-chip.aguardando { background: rgba(100,181,246,0.12); border: 1px solid rgba(100,181,246,0.42); color: #8ec5fc; }
+  .av-cliente-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .av-cliente-nome { flex: 1 1 160px; min-width: 0; font-size: 0.98rem; font-weight: 800; color: #fff; line-height: 1.3; word-break: break-word; }
+  .av-btn-novo-link-cli { flex-shrink: 0; min-height: 28px; padding: 3px 9px; border-radius: 999px; border: 1px solid rgba(212,175,55,0.48); background: rgba(212,175,55,0.1); color: var(--dourado-claro); font-size: 0.67rem; font-weight: 800; cursor: pointer; font-family: inherit; white-space: nowrap; }
+  .av-btn-novo-link-cli:hover { background: rgba(212,175,55,0.22); }
+  .av-card-hist { margin-top: 4px; font-size: 0.69rem; color: #9ad8b2; line-height: 1.35; }
+  .av-card-hist strong { color: #6ee7a0; }
 </style>
 <script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
 <body>
@@ -2153,15 +2194,25 @@
         O <strong style="color:var(--dourado-claro);">nome completo</strong> e o <strong style="color:var(--dourado-claro);">WhatsApp</strong> ficam salvos em área privada só sua, para identificar quem avaliou mesmo nas vendas boca a boca.
       </p>
 
+      <div class="av-cli-existente-wrap" id="avLinkClienteExistenteWrap" style="display:none;">
+        <label for="avLinkClienteExistente">
+          <span>👤 Cliente já cadastrado (preencher automático)</span>
+          <button type="button" class="av-btn-limpar-cli" id="btnLimparAvCliSel" style="display:none;" onclick="limparSelecaoClienteAvaliacao()">Novo cliente</button>
+        </label>
+        <select id="avLinkClienteExistente" onchange="selecionarClienteExistenteAvaliacao(this.value)"></select>
+      </div>
+
+      <div id="avLinkHistoricoCliente" style="display:none;"></div>
+
       <div class="input-group">
         <label>Nome completo do cliente (privado — só você vê) *</label>
-        <input type="text" id="avLinkClienteNome" maxlength="100" placeholder="Ex: Marcos Oliveira (piloto / amigo do João)">
+        <input type="text" id="avLinkClienteNome" maxlength="100" placeholder="Ex: Marcos Oliveira (piloto / amigo do João)" oninput="aoDigitarClienteModalAvaliacao()">
       </div>
 
       <div class="grid-inputs">
         <div class="input-group">
           <label>WhatsApp do cliente (opcional, privado)</label>
-          <input type="tel" id="avLinkClienteWhats" maxlength="16" placeholder="(11) 99999-9999" oninput="this.value = formatarTelefoneInput(this.value)">
+          <input type="tel" id="avLinkClienteWhats" maxlength="16" placeholder="(11) 99999-9999" oninput="this.value = formatarTelefoneInput(this.value); aoDigitarClienteModalAvaliacao()">
         </div>
         <div class="input-group">
           <label>Nome exibido na vitrine (opcional)</label>
@@ -2169,20 +2220,13 @@
         </div>
       </div>
 
-      <div class="grid-inputs">
-        <div class="input-group">
-          <label>Perfume (opcional — trava o link nele)</label>
-          <select id="avLinkPerfumeId"></select>
+      <div class="av-perf-multi-wrap">
+        <div class="av-perf-multi-head">
+          <label>Perfume(s) comprado(s) (opcional — trava cada link no perfume)</label>
+          <span class="av-perf-multi-hint">Adicione mais de 1 perfume para gerar um link exclusivo por perfume e já dividir certinho na mensagem do WhatsApp.</span>
         </div>
-        <div class="input-group">
-          <label>Tamanho comprado (opcional)</label>
-          <select id="avLinkTamanho">
-            <option value="">Não informar</option>
-            <option value="30ml">30ml</option>
-            <option value="50ml">50ml</option>
-            <option value="100ml">100ml</option>
-          </select>
-        </div>
+        <div id="avLinkPerfumesLista" class="av-perf-multi-lista"></div>
+        <button type="button" class="av-btn-add-perf" onclick="adicionarLinhaPerfumeAvaliacao()">➕ Adicionar outro perfume</button>
       </div>
 
       <div class="input-group">
@@ -2201,13 +2245,13 @@
     <div id="avLinkGeradoBox" style="display:none;">
       <div style="text-align:center; padding:6px 0 10px;">
         <div style="font-size:2rem; margin-bottom:4px;">✅</div>
-        <h4 style="color:var(--dourado-claro); font-size:1rem; margin-bottom:4px;">Link exclusivo criado!</h4>
+        <h4 style="color:var(--dourado-claro); font-size:1rem; margin-bottom:4px;" id="avLinkGeradoTitulo">Link exclusivo criado!</h4>
         <p style="font-size:0.76rem; color:#aaa;" id="avLinkGeradoPara"></p>
       </div>
       <div class="av-link-box">
-        <div class="av-link-url" id="avLinkGeradoUrl"></div>
+        <div id="avLinkGeradoLista" class="av-links-gerados-lista"></div>
         <div class="av-link-acoes">
-          <button type="button" class="btn-av copiar" onclick="copiarLinkAvaliacaoGerado()">📋 Copiar Link</button>
+          <button type="button" class="btn-av copiar" id="btnCopiarAvLinkGerado" onclick="copiarLinkAvaliacaoGerado()">📋 Copiar Link</button>
           <a id="avLinkGeradoWhats" class="btn-av whats" href="#" target="_blank" rel="noopener noreferrer">💬 Enviar no WhatsApp</a>
         </div>
       </div>
@@ -9568,6 +9612,8 @@
   let avaliacoesLinksMap = {};
   let filtroAvaliacaoAtual = 'todas';
   let avLinkGeradoAtual = '';
+  let avLinksGeradosLista = [];
+  let avClientePerfilAtivo = null;
   let avEditNotas = { projecao: 0, similaridade: 0, simNaoSabe: false, fixacao: 0, notaGeral: 0 };
   let avConfirmExcluirToken = '';
   let avConfirmExcluirTimer = null;
@@ -9731,17 +9777,55 @@
     return 'https://wa.me/?text=' + encodeURIComponent(msg);
   }
 
-  function copiarTextoAvaliacao(texto) {
+  function montarUrlWhatsAvaliacaoMultipla(clienteNome, clienteWhats, nomeExibicao, itens) {
+    if (!Array.isArray(itens) || itens.length === 0) return 'https://wa.me/';
+    if (itens.length === 1) {
+      const u = itens[0];
+      return montarUrlWhatsAvaliacao({
+        token: u.token,
+        clienteNome,
+        clienteWhats,
+        nomeExibicao,
+        perfumeNome: u.perfumeNome || '',
+        perfumeInsp: u.perfumeInsp || '',
+        status: 'aguardando'
+      });
+    }
+    const digitos = String(clienteWhats || '').replace(/\D/g, '');
+    const nome = primeiroNome(clienteNome || nomeExibicao);
+    const blocos = itens.map((u, idx) => {
+      const descPerf = u.perfumeNome
+        ? (u.perfumeInsp ? (u.perfumeNome + ', insp. em ' + u.perfumeInsp) : u.perfumeNome)
+        : 'Experiência THRUST PARFUMS';
+      const tamTxt = u.tamanho ? (' (' + u.tamanho + ')') : '';
+      return '━━━━━━━━━━━━━━━━\n*' + (idx + 1) + ') ' + descPerf + '*' + tamTxt + '\n' + urlAvaliacaoToken(u.token);
+    }).join('\n\n');
+    const msg = 'Olá, ' + nome + '! Tudo bem?\n\n' +
+      'Obrigado pela confiança na *THRUST PARFUMS*! Preparei links exclusivos para você avaliar cada perfume que você adquiriu:\n\n' +
+      'Essa avaliação é muito importante para nós, é rapidinho, leva menos de 1 minutinho.\n\n' +
+      'Se errar algo, pode editar pelo mesmo link depois.\n\n' +
+      blocos + '\n\n' +
+      'Obrigado\n\n' +
+      'Atenciosamente\n' +
+      'Equipe Thrust Parfums';
+    if (digitos.length >= 10) {
+      const ddi = digitos.startsWith('55') ? digitos : ('55' + digitos);
+      return 'https://wa.me/' + ddi + '?text=' + encodeURIComponent(msg);
+    }
+    return 'https://wa.me/?text=' + encodeURIComponent(msg);
+  }
+
+  function copiarTextoAvaliacao(texto, msgSucesso = 'Link de avaliação copiado!') {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(texto)
-        .then(() => mostrarMsg("Link de avaliação copiado!", "sucesso"))
-        .catch(() => copiarTextoFallbackAv(texto));
+        .then(() => mostrarMsg(msgSucesso, "sucesso"))
+        .catch(() => copiarTextoFallbackAv(texto, msgSucesso));
     } else {
-      copiarTextoFallbackAv(texto);
+      copiarTextoFallbackAv(texto, msgSucesso);
     }
   }
 
-  function copiarTextoFallbackAv(texto) {
+  function copiarTextoFallbackAv(texto, msgSucesso = 'Link de avaliação copiado!') {
     const ta = document.createElement('textarea');
     ta.value = texto;
     ta.style.position = 'fixed';
@@ -9750,27 +9834,294 @@
     ta.select();
     try {
       document.execCommand('copy');
-      mostrarMsg("Link de avaliação copiado!", "sucesso");
+      mostrarMsg(msgSucesso, "sucesso");
     } catch (e) {
       mostrarMsg("Não foi possível copiar automaticamente. Selecione o link e copie.", "erro");
     }
     document.body.removeChild(ta);
   }
 
-  function preencherSelectPerfumesAvaliacao(selectId, selectedId = '') {
-    const sel = document.getElementById(selectId);
-    if (!sel) return;
+  function normalizarWhatsChaveAv(whats) {
+    let d = String(whats || '').replace(/\D/g, '');
+    if ((d.length === 12 || d.length === 13) && d.startsWith('55')) d = d.slice(2);
+    return d.length >= 10 ? d.slice(0, 11) : '';
+  }
+
+  function agruparClientesAvaliacoes(listaUnificada) {
+    const lista = Array.isArray(listaUnificada) ? listaUnificada : montarListaAvaliacoesUnificada();
+    const porWhats = new Map();
+    const porNome = new Map();
+    const perfis = [];
+
+    const criarPerfil = (chave, item) => {
+      const p = {
+        chave,
+        clienteNome: item.clienteNome || '',
+        clienteWhats: normalizarWhatsChaveAv(item.clienteWhats) || String(item.clienteWhats || '').replace(/\D/g, ''),
+        nomeExibicao: item.nomeExibicao || '',
+        avaliados: [],
+        aguardando: [],
+        totalLinks: 0
+      };
+      perfis.push(p);
+      return p;
+    };
+
+    lista.forEach(item => {
+      const wKey = normalizarWhatsChaveAv(item.clienteWhats);
+      const nKey = normalizarTexto(item.clienteNome || '');
+      let perfil = (wKey && porWhats.get(wKey)) || (nKey && porNome.get(nKey)) || null;
+      if (!perfil) {
+        const chave = wKey ? ('w:' + wKey) : (nKey ? ('n:' + nKey) : ('t:' + item.token));
+        perfil = criarPerfil(chave, item);
+      } else {
+        if (!perfil.clienteNome && item.clienteNome) perfil.clienteNome = item.clienteNome;
+        if (!perfil.clienteWhats && wKey) perfil.clienteWhats = wKey;
+        if (!perfil.nomeExibicao && item.nomeExibicao) perfil.nomeExibicao = item.nomeExibicao;
+      }
+      if (wKey) porWhats.set(wKey, perfil);
+      if (nKey) porNome.set(nKey, perfil);
+
+      perfil.totalLinks++;
+      if (item.somaPontos > 0) {
+        perfil.avaliados.push({
+          token: item.token,
+          perfumeId: item.perfumeId || '',
+          perfumeNome: item.perfumeNome || '',
+          perfumeInsp: item.perfumeInsp || '',
+          tamanho: item.tamanho || '',
+          notaGeral: Number(item.notaGeral || 0),
+          status: item.status
+        });
+      } else if (item.status === 'aguardando') {
+        perfil.aguardando.push({
+          token: item.token,
+          perfumeId: item.perfumeId || '',
+          perfumeNome: item.perfumeNome || '',
+          perfumeInsp: item.perfumeInsp || '',
+          tamanho: item.tamanho || ''
+        });
+      }
+    });
+
+    perfis.sort((a, b) => String(a.clienteNome || '').localeCompare(String(b.clienteNome || ''), 'pt-BR'));
+    return perfis;
+  }
+
+  function chavePerfilClienteItem(item, perfis) {
+    const wKey = normalizarWhatsChaveAv(item.clienteWhats);
+    const nKey = normalizarTexto(item.clienteNome || '');
+    return perfis.find(p =>
+      (wKey && normalizarWhatsChaveAv(p.clienteWhats) === wKey) ||
+      (nKey && normalizarTexto(p.clienteNome || '') === nKey)
+    ) || null;
+  }
+
+  function gerarHtmlOptionsPerfumesAvaliacao(selectedId = '', placeholder = '— Avaliação geral da loja (cliente escolhe o perfume) —', perfilCliente = null) {
     const ordenados = [...todosPerfumesAdmin].sort((a, b) =>
       String(a.nome || '').localeCompare(String(b.nome || ''), 'pt-BR')
     );
-    let html = '<option value="">— Avaliação geral da loja (cliente escolhe o perfume) —</option>';
+    const avaliadosSet = new Set();
+    const aguardandoSet = new Set();
+    if (perfilCliente) {
+      (perfilCliente.avaliados || []).forEach(a => { if (a.perfumeId) avaliadosSet.add(a.perfumeId); });
+      (perfilCliente.aguardando || []).forEach(a => { if (a.perfumeId) aguardandoSet.add(a.perfumeId); });
+    }
+    let html = '<option value="">' + esc(placeholder) + '</option>';
     ordenados.forEach(p => {
-      const txt = p.nome + (p.insp ? ' (insp. ' + p.insp + ')' : '');
+      let tag = '';
+      if (avaliadosSet.has(p.id)) tag = ' — ✅ já avaliado';
+      else if (aguardandoSet.has(p.id)) tag = ' — 📩 link aberto';
+      const txt = p.nome + (p.insp ? ' (insp. ' + p.insp + ')' : '') + tag;
       const selected = (p.id === selectedId) ? ' selected' : '';
       html += '<option value="' + esc(p.id) + '"' + selected + '>' + esc(txt) + '</option>';
     });
-    sel.innerHTML = html;
+    return html;
   }
+
+  function preencherSelectPerfumesAvaliacao(selectId, selectedId = '') {
+    const sel = document.getElementById(selectId);
+    if (!sel) return;
+    sel.innerHTML = gerarHtmlOptionsPerfumesAvaliacao(selectedId);
+  }
+
+  function atualizarOptionsPerfumesModalPorCliente() {
+    const lista = document.getElementById('avLinkPerfumesLista');
+    if (!lista) return;
+    const rows = lista.querySelectorAll('.av-perf-multi-row');
+    rows.forEach((r, idx) => {
+      const sel = r.querySelector('.av-perf-sel-perf');
+      if (!sel) return;
+      const valorAtual = sel.value || '';
+      const placeholder = idx === 0
+        ? '— Avaliação geral da loja (cliente escolhe o perfume) —'
+        : '— Selecione o perfume —';
+      sel.innerHTML = gerarHtmlOptionsPerfumesAvaliacao(valorAtual, placeholder, avClientePerfilAtivo);
+    });
+  }
+
+  function renderizarHistoricoClienteModal(perfil) {
+    const box = document.getElementById('avLinkHistoricoCliente');
+    if (!box) return;
+    if (!perfil || (perfil.avaliados.length === 0 && perfil.aguardando.length === 0)) {
+      box.style.display = 'none';
+      box.innerHTML = '';
+      return;
+    }
+    const soAguardando = perfil.avaliados.length === 0;
+    const chipsAvaliados = perfil.avaliados.map(a => {
+      const nomeP = a.perfumeNome ? (a.perfumeNome + (a.tamanho ? ' (' + a.tamanho + ')' : '')) : 'Avaliação geral da loja';
+      const notaTxt = a.notaGeral > 0 ? (' · ' + a.notaGeral.toFixed(1).replace('.', ',') + '★') : '';
+      return '<span class="av-hist-chip avaliado">✅ ' + esc(nomeP + notaTxt) + '</span>';
+    }).join('');
+    const chipsAguardando = perfil.aguardando.map(a => {
+      const nomeP = a.perfumeNome ? (a.perfumeNome + (a.tamanho ? ' (' + a.tamanho + ')' : '')) : 'Avaliação geral da loja';
+      return '<span class="av-hist-chip aguardando">📩 ' + esc(nomeP) + '</span>';
+    }).join('');
+
+    const resumoPartes = [];
+    if (perfil.avaliados.length > 0) resumoPartes.push('já avaliou ' + perfil.avaliados.length + ' perfume' + (perfil.avaliados.length === 1 ? '' : 's'));
+    if (perfil.aguardando.length > 0) resumoPartes.push(perfil.aguardando.length + ' aguardando resposta');
+
+    box.className = 'av-hist-cliente-box' + (soAguardando ? ' so-aguardando' : '');
+    box.style.display = 'flex';
+    box.innerHTML =
+      '<div class="av-hist-cliente-titulo">Histórico de ' + esc(primeiroNome(perfil.clienteNome || perfil.nomeExibicao)) + ': ' + esc(resumoPartes.join(' · ')) + '</div>' +
+      (chipsAvaliados ? '<div class="av-hist-chips">' + chipsAvaliados + '</div>' : '') +
+      (chipsAguardando ? '<div class="av-hist-chips">' + chipsAguardando + '</div>' : '');
+  }
+
+  function preencherSelectClientesExistentesAvaliacao(selectedChave = '') {
+    const wrap = document.getElementById('avLinkClienteExistenteWrap');
+    const sel = document.getElementById('avLinkClienteExistente');
+    const btnLimpar = document.getElementById('btnLimparAvCliSel');
+    if (!wrap || !sel) return;
+    const perfis = agruparClientesAvaliacoes();
+    if (perfis.length === 0) {
+      wrap.style.display = 'none';
+      return;
+    }
+    wrap.style.display = 'flex';
+    let html = '<option value="">— Cadastrar novo cliente —</option>';
+    perfis.forEach(p => {
+      const tel = p.clienteWhats ? (' · ' + formatarTelefoneInput(p.clienteWhats)) : '';
+      const infoQtd = p.avaliados.length > 0
+        ? (' (' + p.avaliados.length + ' avaliado' + (p.avaliados.length === 1 ? '' : 's') + ')')
+        : (p.aguardando.length > 0 ? ' (aguardando)' : '');
+      const selected = p.chave === selectedChave ? ' selected' : '';
+      html += '<option value="' + esc(p.chave) + '"' + selected + '>' + esc((p.clienteNome || 'Cliente') + tel + infoQtd) + '</option>';
+    });
+    sel.innerHTML = html;
+    if (btnLimpar) btnLimpar.style.display = selectedChave ? 'inline' : 'none';
+  }
+
+  window.selecionarClienteExistenteAvaliacao = function(chave) {
+    const btnLimpar = document.getElementById('btnLimparAvCliSel');
+    if (!chave) {
+      window.limparSelecaoClienteAvaliacao();
+      return;
+    }
+    const perfis = agruparClientesAvaliacoes();
+    const perfil = perfis.find(p => p.chave === chave) || null;
+    avClientePerfilAtivo = perfil;
+    if (perfil) {
+      document.getElementById('avLinkClienteNome').value = perfil.clienteNome || '';
+      document.getElementById('avLinkClienteWhats').value = perfil.clienteWhats ? formatarTelefoneInput(perfil.clienteWhats) : '';
+      document.getElementById('avLinkNomeExibicao').value = perfil.nomeExibicao || '';
+      if (btnLimpar) btnLimpar.style.display = 'inline';
+    }
+    renderizarHistoricoClienteModal(perfil);
+    atualizarOptionsPerfumesModalPorCliente();
+  };
+
+  window.limparSelecaoClienteAvaliacao = function() {
+    avClientePerfilAtivo = null;
+    const sel = document.getElementById('avLinkClienteExistente');
+    if (sel) sel.value = '';
+    const btnLimpar = document.getElementById('btnLimparAvCliSel');
+    if (btnLimpar) btnLimpar.style.display = 'none';
+    document.getElementById('avLinkClienteNome').value = '';
+    document.getElementById('avLinkClienteWhats').value = '';
+    document.getElementById('avLinkNomeExibicao').value = '';
+    renderizarHistoricoClienteModal(null);
+    atualizarOptionsPerfumesModalPorCliente();
+  };
+
+  window.aoDigitarClienteModalAvaliacao = function() {
+    const nome = document.getElementById('avLinkClienteNome')?.value || '';
+    const whats = document.getElementById('avLinkClienteWhats')?.value || '';
+    const perfis = agruparClientesAvaliacoes();
+    const wKey = normalizarWhatsChaveAv(whats);
+    const nKey = normalizarTexto(nome);
+    const achado = perfis.find(p =>
+      (wKey && normalizarWhatsChaveAv(p.clienteWhats) === wKey) ||
+      (nKey.length >= 3 && normalizarTexto(p.clienteNome || '') === nKey)
+    ) || null;
+    avClientePerfilAtivo = achado;
+    const sel = document.getElementById('avLinkClienteExistente');
+    if (sel) sel.value = achado ? achado.chave : '';
+    const btnLimpar = document.getElementById('btnLimparAvCliSel');
+    if (btnLimpar) btnLimpar.style.display = achado ? 'inline' : 'none';
+    renderizarHistoricoClienteModal(achado);
+    atualizarOptionsPerfumesModalPorCliente();
+  };
+
+  function atualizarEstadoLinhasPerfumesAvaliacao() {
+    const lista = document.getElementById('avLinkPerfumesLista');
+    if (!lista) return;
+    const rows = lista.querySelectorAll('.av-perf-multi-row');
+    const ehUnica = rows.length <= 1;
+    rows.forEach(r => r.classList.toggle('unica', ehUnica));
+    const btn = document.getElementById('btnSalvarAvLink');
+    if (!btn || btn.disabled) return;
+    let qtdSelecionados = 0;
+    rows.forEach(r => {
+      const sel = r.querySelector('.av-perf-sel-perf');
+      if (sel && sel.value) qtdSelecionados++;
+    });
+    btn.textContent = qtdSelecionados >= 2
+      ? ('Gerar ' + qtdSelecionados + ' Links Únicos')
+      : 'Gerar Link Único';
+  }
+
+  window.adicionarLinhaPerfumeAvaliacao = function(selectedId = '', selectedTam = '') {
+    const lista = document.getElementById('avLinkPerfumesLista');
+    if (!lista) return;
+    if (lista.querySelectorAll('.av-perf-multi-row').length >= 25) {
+      mostrarMsg("Limite de 25 perfumes por envio.", "erro");
+      return;
+    }
+    const row = document.createElement('div');
+    row.className = 'av-perf-multi-row';
+    const placeholder = lista.children.length === 0
+      ? '— Avaliação geral da loja (cliente escolhe o perfume) —'
+      : '— Selecione o perfume —';
+    row.innerHTML =
+      '<select class="av-perf-sel-perf" onchange="atualizarEstadoLinhasPerfumesAvaliacao()">' +
+        gerarHtmlOptionsPerfumesAvaliacao(selectedId, placeholder, avClientePerfilAtivo) +
+      '</select>' +
+      '<select class="av-perf-sel-tam">' +
+        '<option value="">Tamanho (opc.)</option>' +
+        '<option value="30ml"' + (selectedTam === '30ml' ? ' selected' : '') + '>30ml</option>' +
+        '<option value="50ml"' + (selectedTam === '50ml' ? ' selected' : '') + '>50ml</option>' +
+        '<option value="100ml"' + (selectedTam === '100ml' ? ' selected' : '') + '>100ml</option>' +
+      '</select>' +
+      '<button type="button" class="av-perf-rem" title="Remover perfume" onclick="removerLinhaPerfumeAvaliacao(this)">✕</button>';
+    lista.appendChild(row);
+    atualizarEstadoLinhasPerfumesAvaliacao();
+  };
+
+  window.removerLinhaPerfumeAvaliacao = function(btn) {
+    const lista = document.getElementById('avLinkPerfumesLista');
+    if (!lista) return;
+    const row = btn.closest('.av-perf-multi-row');
+    if (row && lista.children.length > 1) {
+      row.remove();
+      atualizarEstadoLinhasPerfumesAvaliacao();
+    }
+  };
+
+  window.atualizarEstadoLinhasPerfumesAvaliacao = atualizarEstadoLinhasPerfumesAvaliacao;
 
   function carregarAvaliacoes() {
     const unsubPub = onSnapshot(collection(db, "avaliacoes"), (snap) => {
@@ -9892,6 +10243,7 @@
       rejeitada: '🚫 Rejeitada'
     };
 
+    const perfisClientes = agruparClientesAvaliacoes(todos);
     listaEl.innerHTML = filtradas.map(item => {
       const temNotas = item.somaPontos > 0;
       const waUrl = montarUrlWhatsAvaliacao(item);
@@ -9903,6 +10255,16 @@
         ? 'Editada em ' + formatarDataAv(item.editadoEm)
         : (item.respondidoEm ? 'Enviada em ' + formatarDataAv(item.respondidoEm) : 'Criado em ' + formatarDataAv(item.criadoEm));
       const emConfirm = avConfirmExcluirToken === item.token;
+      const perfilCli = chavePerfilClienteItem(item, perfisClientes);
+      let histCardHtml = '';
+      if (perfilCli && perfilCli.avaliados.length > 0 && (perfilCli.totalLinks > 1 || !temNotas)) {
+        const nomesAval = perfilCli.avaliados
+          .map(a => a.perfumeNome || 'Avaliação geral')
+          .filter((v, i, arr) => arr.indexOf(v) === i);
+        histCardHtml = '<div class="av-card-hist">✅ <strong>Já avaliou:</strong> ' + esc(nomesAval.join(', ')) + '</div>';
+      } else if (perfilCli && perfilCli.totalLinks > 1 && perfilCli.aguardando.length > 1) {
+        histCardHtml = '<div class="av-card-hist" style="color:#8ec5fc;">📩 ' + perfilCli.aguardando.length + ' links em aberto para este cliente</div>';
+      }
 
       let scoresHtml = '';
       if (temNotas) {
@@ -9947,8 +10309,12 @@
             (item.edicoes > 1 ? '<span class="av-badge">Editada ' + (item.edicoes - 1) + '×</span>' : '') +
           '</div>' +
           '<div class="av-ident">' +
-            '<div class="av-cliente">👤 ' + esc(item.clienteNome) + '</div>' +
+            '<div class="av-cliente-row">' +
+              '<span class="av-cliente-nome">👤 ' + esc(item.clienteNome) + '</span>' +
+              (perfilCli ? '<button type="button" class="av-btn-novo-link-cli" data-chave="' + esc(perfilCli.chave) + '" onclick="abrirModalNovoLinkParaClienteBtn(this)">➕ Novo link</button>' : '') +
+            '</div>' +
             '<div class="av-sub">Vitrine: <strong style="color:#dcdcdc;">' + esc(item.nomeExibicao) + '</strong> · ' + esc(dataInfo) + '</div>' +
+            histCardHtml +
           '</div>' +
         '</div>' +
         '<div class="av-perfume-bar">' +
@@ -9981,23 +10347,39 @@
     copiarTextoAvaliacao(btn.getAttribute('data-url') || '');
   };
 
-  window.abrirModalNovoLinkAvaliacao = function() {
-    preencherSelectPerfumesAvaliacao('avLinkPerfumeId', '');
+  window.abrirModalNovoLinkAvaliacao = function(chaveCliente = '') {
     window.resetarModalAvaliacaoLink();
+    preencherSelectClientesExistentesAvaliacao(chaveCliente);
+    if (chaveCliente) {
+      window.selecionarClienteExistenteAvaliacao(chaveCliente);
+    }
     document.getElementById('modalAvaliacaoLink').classList.add('ativo');
   };
 
+  window.abrirModalNovoLinkParaClienteBtn = function(btn) {
+    const chave = btn.getAttribute('data-chave') || '';
+    window.abrirModalNovoLinkAvaliacao(chave);
+  };
+
   window.resetarModalAvaliacaoLink = function() {
+    avClientePerfilAtivo = null;
     document.getElementById('avLinkClienteNome').value = '';
     document.getElementById('avLinkClienteWhats').value = '';
     document.getElementById('avLinkNomeExibicao').value = '';
-    document.getElementById('avLinkPerfumeId').value = '';
-    document.getElementById('avLinkTamanho').value = '';
     document.getElementById('avLinkObs').value = '';
     document.getElementById('avLinkPermiteEdicao').checked = true;
+    preencherSelectClientesExistentesAvaliacao('');
+    renderizarHistoricoClienteModal(null);
+    const listaPerf = document.getElementById('avLinkPerfumesLista');
+    if (listaPerf) {
+      listaPerf.innerHTML = '';
+      window.adicionarLinhaPerfumeAvaliacao('', '');
+    }
     document.getElementById('avLinkFormWrap').style.display = 'block';
     document.getElementById('avLinkGeradoBox').style.display = 'none';
     avLinkGeradoAtual = '';
+    avLinksGeradosLista = [];
+    atualizarEstadoLinhasPerfumesAvaliacao();
   };
 
   window.fecharModalAvaliacaoLink = function() {
@@ -10014,75 +10396,162 @@
     const clienteWhats = document.getElementById('avLinkClienteWhats').value.replace(/\D/g, '').slice(0, 11);
     const nomeExibicaoInformado = document.getElementById('avLinkNomeExibicao').value.trim();
     const nomeExibicao = (nomeExibicaoInformado || primeiroNome(clienteNome)).slice(0, 60);
-    const perfumeId = document.getElementById('avLinkPerfumeId').value || '';
-    const perfumeObj = perfumeId ? todosPerfumesAdmin.find(p => p.id === perfumeId) : null;
-    const tamanho = document.getElementById('avLinkTamanho').value || '';
     const observacao = document.getElementById('avLinkObs').value.trim().slice(0, 200);
     const permiteEdicao = document.getElementById('avLinkPermiteEdicao').checked;
 
+    const rows = Array.from(document.querySelectorAll('#avLinkPerfumesLista .av-perf-multi-row'));
+    const itensEscolhidos = [];
+    const chavesVistas = new Set();
+    for (const r of rows) {
+      const pId = r.querySelector('.av-perf-sel-perf')?.value || '';
+      const tam = r.querySelector('.av-perf-sel-tam')?.value || '';
+      if (!pId) continue;
+      const pObj = todosPerfumesAdmin.find(p => p.id === pId);
+      if (!pObj) continue;
+      const chave = pId + '|' + tam;
+      if (chavesVistas.has(chave)) {
+        mostrarMsg("O perfume \"" + pObj.nome + "\"" + (tam ? " (" + tam + ")" : "") + " está repetido. Remova a linha duplicada ou mude o tamanho.", "erro");
+        return;
+      }
+      chavesVistas.add(chave);
+      itensEscolhidos.push({
+        perfumeObj: pObj,
+        tamanho: tam
+      });
+    }
+
+    if (itensEscolhidos.length === 0) {
+      const tamUnico = rows[0]?.querySelector('.av-perf-sel-tam')?.value || '';
+      itensEscolhidos.push({ perfumeObj: null, tamanho: tamUnico });
+    }
+
     const btn = document.getElementById('btnSalvarAvLink');
     btn.disabled = true;
-    btn.textContent = 'Gerando link...';
+    btn.textContent = itensEscolhidos.length > 1 ? ('Gerando ' + itensEscolhidos.length + ' links...') : 'Gerando link...';
 
     try {
-      const token = gerarTokenAvaliacao(22);
       const agora = new Date();
       const batch = writeBatch(db);
+      const gerados = [];
 
-      batch.set(doc(db, "avaliacoes", token), {
-        nomeExibicao,
-        perfumeId: perfumeObj ? perfumeObj.id : '',
-        perfumeNome: perfumeObj ? (perfumeObj.nome || '') : '',
-        perfumeInsp: perfumeObj ? (perfumeObj.insp || '') : '',
-        tamanho,
-        projecao: null,
-        similaridade: null,
-        fixacao: null,
-        somaPontos: null,
-        notaGeral: null,
-        comentario: '',
-        status: 'aguardando',
-        permiteEdicao,
-        edicoes: 0,
-        criadoEm: agora,
-        respondidoEm: null,
-        editadoEm: null
-      });
+      for (const escolha of itensEscolhidos) {
+        const pObj = escolha.perfumeObj;
+        const token = gerarTokenAvaliacao(22);
+        const perfumeId = pObj ? pObj.id : '';
+        const perfumeNome = pObj ? (pObj.nome || '') : '';
+        const perfumeInsp = pObj ? (pObj.insp || '') : '';
 
-      batch.set(doc(db, "avaliacoes_links", token), {
-        clienteNome,
-        clienteWhats,
-        observacao,
-        criadoEm: agora
-      });
+        batch.set(doc(db, "avaliacoes", token), {
+          nomeExibicao,
+          perfumeId,
+          perfumeNome,
+          perfumeInsp,
+          tamanho: escolha.tamanho,
+          projecao: null,
+          similaridade: null,
+          fixacao: null,
+          somaPontos: null,
+          notaGeral: null,
+          comentario: '',
+          status: 'aguardando',
+          permiteEdicao,
+          edicoes: 0,
+          criadoEm: agora,
+          respondidoEm: null,
+          editadoEm: null
+        });
+
+        batch.set(doc(db, "avaliacoes_links", token), {
+          clienteNome,
+          clienteWhats,
+          observacao,
+          criadoEm: agora
+        });
+
+        gerados.push({
+          token,
+          perfumeId,
+          perfumeNome,
+          perfumeInsp,
+          tamanho: escolha.tamanho,
+          url: urlAvaliacaoToken(token)
+        });
+      }
 
       await batch.commit();
 
-      const linkUrl = urlAvaliacaoToken(token);
-      avLinkGeradoAtual = linkUrl;
-      document.getElementById('avLinkGeradoPara').textContent =
-        'Exclusivo para: ' + clienteNome + (perfumeObj ? ' · ' + perfumeObj.nome : '');
-      document.getElementById('avLinkGeradoUrl').textContent = linkUrl;
-      document.getElementById('avLinkGeradoWhats').href = montarUrlWhatsAvaliacao({
-        token, clienteNome, clienteWhats, nomeExibicao,
-        perfumeNome: perfumeObj ? (perfumeObj.nome || '') : '',
-        perfumeInsp: perfumeObj ? (perfumeObj.insp || '') : '',
-        status: 'aguardando'
-      });
+      avLinksGeradosLista = gerados;
+      const multi = gerados.length > 1;
+      const tituloEl = document.getElementById('avLinkGeradoTitulo');
+      if (tituloEl) {
+        tituloEl.textContent = multi
+          ? (gerados.length + ' links exclusivos criados!')
+          : 'Link exclusivo criado!';
+      }
+      document.getElementById('avLinkGeradoPara').textContent = multi
+        ? ('Exclusivo para: ' + clienteNome + ' · ' + gerados.length + ' perfumes')
+        : ('Exclusivo para: ' + clienteNome + (gerados[0].perfumeNome ? ' · ' + gerados[0].perfumeNome : ''));
+
+      const listaGeradosEl = document.getElementById('avLinkGeradoLista');
+      if (listaGeradosEl) {
+        listaGeradosEl.innerHTML = gerados.map((g, idx) => {
+          const rotulo = g.perfumeNome
+            ? ((multi ? (idx + 1) + ') ' : '') + g.perfumeNome + (g.perfumeInsp ? ' (insp. ' + g.perfumeInsp + ')' : ''))
+            : '✨ Avaliação geral da loja';
+          return '<div class="av-link-gerado-item">' +
+            '<div class="av-link-gerado-topo">' +
+              '<span class="av-link-gerado-nome">' + esc(rotulo) + '</span>' +
+              (g.tamanho ? '<span class="av-perfume-tam">' + esc(g.tamanho) + '</span>' : '') +
+            '</div>' +
+            '<div class="av-link-gerado-url-row">' +
+              '<div class="av-link-url">' + esc(g.url) + '</div>' +
+              (multi ? '<button type="button" class="btn-av copiar" data-url="' + esc(g.url) + '" onclick="copiarTextoAvaliacaoBtn(this)">📋 Copiar</button>' : '') +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
+
+      if (multi) {
+        avLinkGeradoAtual = gerados.map((g, idx) => {
+          const desc = g.perfumeNome
+            ? (g.perfumeInsp ? (g.perfumeNome + ', insp. em ' + g.perfumeInsp) : g.perfumeNome)
+            : 'Experiência THRUST PARFUMS';
+          return (idx + 1) + ') ' + desc + (g.tamanho ? ' (' + g.tamanho + ')' : '') + '\n' + g.url;
+        }).join('\n\n');
+      } else {
+        avLinkGeradoAtual = gerados[0].url;
+      }
+
+      const btnCopiar = document.getElementById('btnCopiarAvLinkGerado');
+      if (btnCopiar) btnCopiar.textContent = multi ? '📋 Copiar Todos' : '📋 Copiar Link';
+
+      document.getElementById('avLinkGeradoWhats').href =
+        montarUrlWhatsAvaliacaoMultipla(clienteNome, clienteWhats, nomeExibicao, gerados);
+
       document.getElementById('avLinkFormWrap').style.display = 'none';
       document.getElementById('avLinkGeradoBox').style.display = 'block';
-      mostrarMsg("Link exclusivo criado para " + clienteNome + "!", "sucesso");
+      mostrarMsg(
+        multi
+          ? (gerados.length + " links exclusivos criados para " + clienteNome + "!")
+          : ("Link exclusivo criado para " + clienteNome + "!"),
+        "sucesso"
+      );
     } catch (err) {
-      console.error("Erro ao gerar link de avaliação:", err);
-      mostrarMsg("Erro ao gerar link. Verifique se publicou as novas firestore.rules no Firebase.", "erro");
+      console.error("Erro ao gerar link(s) de avaliação:", err);
+      mostrarMsg("Erro ao gerar link(s). Verifique se publicou as novas firestore.rules no Firebase.", "erro");
     } finally {
       btn.disabled = false;
-      btn.textContent = 'Gerar Link Único';
+      atualizarEstadoLinhasPerfumesAvaliacao();
     }
   };
 
   window.copiarLinkAvaliacaoGerado = function() {
-    if (avLinkGeradoAtual) copiarTextoAvaliacao(avLinkGeradoAtual);
+    if (avLinkGeradoAtual) {
+      copiarTextoAvaliacao(
+        avLinkGeradoAtual,
+        avLinksGeradosLista.length > 1 ? 'Todos os links copiados!' : 'Link de avaliação copiado!'
+      );
+    }
   };
 
   window.mudarStatusAvaliacao = async function(token, novoStatus) {
