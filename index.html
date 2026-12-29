@@ -9640,16 +9640,16 @@
     const f = parseInt(fix, 10) || 0;
     const naoSabe = Boolean(simNaoSabe) || s === 0;
     const simOk = naoSabe || s >= 1;
-    if (p < 1 || f < 1 || !simOk) return { somaPontos: 0, maxPontos: 15, notaGeral: 0, pctPontos: 0 };
+    if (p < 1 || f < 1 || !simOk) return { somaPontos: 0, maxPontos: 15, notaGeral: 0, pctPontos: 0, simBonus: 0 };
     const simVal = naoSabe ? 0 : s;
     const maxPontos = naoSabe ? 10 : 15;
     const somaPontos = p + simVal + f;
-    const notaBruta = naoSabe
-      ? (p * 25 + f * 40) / 65
-      : (p * 25 + simVal * 35 + f * 40) / 100;
-    const notaGeral = Math.round(notaBruta * 10) / 10;
+    const mediaPF = (p + f) / 2;
+    const simCalc = naoSabe ? (mediaPF >= 4 ? 5 : mediaPF) : s;
+    const notaBruta = (p * 25 + simCalc * 35 + f * 40) / 100;
+    const notaGeral = Math.round((notaBruta + Number.EPSILON) * 10) / 10;
     const pctPontos = Math.round((somaPontos / maxPontos) * 100);
-    return { somaPontos, maxPontos, notaGeral, pctPontos };
+    return { somaPontos, maxPontos, notaGeral, pctPontos, simBonus: naoSabe ? simCalc : 0 };
   }
 
   function urlAvaliacaoToken(token) {
@@ -10282,9 +10282,10 @@
         const maxPts = simVal >= 1 ? 15 : 10;
         const pctPts = Math.round((Number(item.somaPontos || 0) / maxPts) * 100);
         const qual = avClassificacaoNotaAdmin(notaG);
+        const bonusNd = ((Number(item.projecao || 0) + Number(item.fixacao || 0)) / 2) >= 4;
         const simChip = simVal >= 1
           ? '<div class="av-score-chip"><small>Similaridade</small><strong>' + simVal + '/5</strong><span>' + avEstrelasProporcionaisHtml(simVal) + '</span></div>'
-          : '<div class="av-score-chip"><small>Similaridade</small><strong style="color:#aaa;">N/D</strong><span>Não conhecia</span></div>';
+          : '<div class="av-score-chip"><small>Similaridade</small><strong style="color:#aaa;">N/D</strong><span>' + (bonusNd ? 'Não conhecia (bônus 5)' : 'Não conhecia') + '</span></div>';
         scoresHtml = '<div class="av-scores-grid">' +
           '<div class="av-score-chip"><small>Projeção</small><strong>' + item.projecao + '/5</strong><span>' + avEstrelasProporcionaisHtml(item.projecao) + '</span></div>' +
           simChip +
@@ -10637,14 +10638,16 @@
 
     const box = document.getElementById('avEditResumoNota');
     if (!box) return;
-    const { somaPontos, maxPontos, notaGeral } = calcularNotaAvaliacao(
+    const { somaPontos, maxPontos, notaGeral, simBonus } = calcularNotaAvaliacao(
       avEditNotas.projecao, avEditNotas.similaridade, avEditNotas.fixacao, avEditNotas.simNaoSabe
     );
     avEditNotas.notaGeral = notaGeral;
     if (somaPontos > 0) {
       const pct = Math.round((somaPontos / maxPontos) * 100);
       const rotPeso = avEditNotas.simNaoSabe
-        ? 'Fixação 62% · Projeção 38%'
+        ? (simBonus === 5
+            ? 'Bônus máximo (5) em Similaridade · 25/35/40%'
+            : 'Similaridade pela média (P+F) · 25/35/40%')
         : 'Fixação 40% · Similaridade 35% · Projeção 25%';
       box.innerHTML =
         '<div class="linha"><span>Soma dos pontos</span><strong>' + somaPontos + ' / ' + maxPontos + ' pts (' + pct + '%)</strong></div>' +
