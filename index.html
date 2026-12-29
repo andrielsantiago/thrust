@@ -2331,41 +2331,17 @@
     </div>
 
     <div class="input-group">
-      <label>Projeção (1 a 5)</label>
+      <label>Projeção (1 a 5 — peso 25%)</label>
       <div class="av-nota-picker" id="avEditProjPicker"></div>
     </div>
     <div class="input-group">
-      <label>Similaridade (1 a 5)</label>
+      <label>Similaridade (1 a 5 — peso 35%)</label>
       <div class="av-nota-picker" id="avEditSimPicker"></div>
       <button type="button" class="av-btn-nao-sabe" id="btnAvEditSimNaoSabe" onclick="toggleSimNaoSabeAdmin()">🤷 Não conhecia o original (ignorar Similaridade)</button>
     </div>
     <div class="input-group">
-      <label>Fixação (1 a 5)</label>
+      <label>Fixação (1 a 5 — peso 40%)</label>
       <div class="av-nota-picker" id="avEditFixPicker"></div>
-    </div>
-    <div class="input-group">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-        <label style="margin-bottom:0; color:var(--dourado-claro);">Nota Geral do Perfume (1 a 5 ★ — independente)</label>
-        <button type="button" class="av-btn-media" onclick="usarMediaNotaGeralAdmin()">Usar média dos 3</button>
-      </div>
-      <div class="av-nota-picker" id="avEditGeralPicker"></div>
-      <div class="av-dec-admin-wrap">
-        <div class="av-dec-admin-head">
-          <span>Ajuste fino com décimos (1,0 a 5,0)</span>
-          <strong id="avEditGeralDecVal">—</strong>
-        </div>
-        <div class="av-dec-admin-row">
-          <button type="button" class="av-dec-admin-btn" onclick="ajustarNotaGeralAdmin(-0.1)">− 0,1</button>
-          <input type="range" class="av-dec-admin-slider" id="avEditGeralSlider" min="1" max="5" step="0.1" value="4.5" oninput="definirNotaGeralDecimalAdmin(this.value)">
-          <button type="button" class="av-dec-admin-btn" onclick="ajustarNotaGeralAdmin(0.1)">+ 0,1</button>
-        </div>
-        <div class="av-dec-admin-pills">
-          <button type="button" class="av-dec-admin-pill" data-dec="4.5" onclick="definirNotaGeralDecimalAdmin(4.5)">4,5 ★</button>
-          <button type="button" class="av-dec-admin-pill" data-dec="4.7" onclick="definirNotaGeralDecimalAdmin(4.7)">4,7 ★</button>
-          <button type="button" class="av-dec-admin-pill" data-dec="4.8" onclick="definirNotaGeralDecimalAdmin(4.8)">4,8 ★</button>
-          <button type="button" class="av-dec-admin-pill" data-dec="4.9" onclick="definirNotaGeralDecimalAdmin(4.9)">4,9 ★</button>
-        </div>
-      </div>
     </div>
 
     <div class="cob-resumo-box" id="avEditResumoNota" style="margin-bottom:12px;"></div>
@@ -9662,14 +9638,18 @@
     const p = parseInt(proj, 10) || 0;
     const s = parseInt(sim, 10) || 0;
     const f = parseInt(fix, 10) || 0;
-    const simOk = simNaoSabe || s >= 1;
-    if (p < 1 || f < 1 || !simOk) return { somaPontos: 0, maxPontos: 15, notaGeral: 0 };
-    const simVal = simNaoSabe ? 0 : s;
-    const maxPontos = simNaoSabe ? 10 : 15;
-    const qtd = simNaoSabe ? 2 : 3;
+    const naoSabe = Boolean(simNaoSabe) || s === 0;
+    const simOk = naoSabe || s >= 1;
+    if (p < 1 || f < 1 || !simOk) return { somaPontos: 0, maxPontos: 15, notaGeral: 0, pctPontos: 0 };
+    const simVal = naoSabe ? 0 : s;
+    const maxPontos = naoSabe ? 10 : 15;
     const somaPontos = p + simVal + f;
-    const notaGeral = Math.round((somaPontos / qtd) * 10) / 10;
-    return { somaPontos, maxPontos, notaGeral };
+    const notaBruta = naoSabe
+      ? (p * 25 + f * 40) / 65
+      : (p * 25 + simVal * 35 + f * 40) / 100;
+    const notaGeral = Math.round(notaBruta * 10) / 10;
+    const pctPontos = Math.round((somaPontos / maxPontos) * 100);
+    return { somaPontos, maxPontos, notaGeral, pctPontos };
   }
 
   function urlAvaliacaoToken(token) {
@@ -9742,7 +9722,9 @@
         similaridade: pub.similaridade || 0,
         fixacao: pub.fixacao || 0,
         somaPontos: pub.somaPontos || 0,
-        notaGeral: pub.notaGeral || 0,
+        notaGeral: (Number(pub.projecao || 0) >= 1 && Number(pub.fixacao || 0) >= 1)
+          ? calcularNotaAvaliacao(pub.projecao, pub.similaridade, pub.fixacao, Number(pub.similaridade || 0) === 0).notaGeral
+          : (pub.notaGeral || 0),
         comentario: pub.comentario || '',
         status: pub.status || 'aguardando',
         permiteEdicao: pub.permiteEdicao !== false,
@@ -10638,28 +10620,16 @@
     const campos = [
       { id: 'avEditProjPicker', chave: 'projecao' },
       { id: 'avEditSimPicker', chave: 'similaridade' },
-      { id: 'avEditFixPicker', chave: 'fixacao' },
-      { id: 'avEditGeralPicker', chave: 'notaGeral' }
+      { id: 'avEditFixPicker', chave: 'fixacao' }
     ];
     campos.forEach(({ id, chave }) => {
       const el = document.getElementById(id);
       if (!el) return;
-      const valAtual = chave === 'notaGeral' ? Math.round(Number(avEditNotas.notaGeral || 0) * 10) / 10 : avEditNotas[chave];
+      const valAtual = avEditNotas[chave];
       const desmarcarSim = (chave === 'similaridade' && avEditNotas.simNaoSabe);
       el.innerHTML = [1, 2, 3, 4, 5].map(n =>
-        '<button type="button" class="av-nota-btn' + (!desmarcarSim && Math.abs(valAtual - n) < 0.001 ? ' ativo' : '') + '" onclick="selecionarNotaAdminAv(\'' + chave + '\', ' + n + ')">' + n + ' ★</button>'
+        '<button type="button" class="av-nota-btn' + (!desmarcarSim && Number(valAtual) === n ? ' ativo' : '') + '" onclick="selecionarNotaAdminAv(\'' + chave + '\', ' + n + ')">' + n + ' ★</button>'
       ).join('');
-    });
-
-    const notaGAtual = Math.round(Number(avEditNotas.notaGeral || 0) * 10) / 10;
-    const decValEl = document.getElementById('avEditGeralDecVal');
-    if (decValEl) decValEl.textContent = notaGAtual >= 1 ? (notaGAtual.toFixed(1).replace('.', ',') + ' ★') : '—';
-    const decSliderEl = document.getElementById('avEditGeralSlider');
-    if (decSliderEl && document.activeElement !== decSliderEl) {
-      decSliderEl.value = notaGAtual >= 1 ? notaGAtual.toFixed(1) : '4.5';
-    }
-    document.querySelectorAll('.av-dec-admin-pill[data-dec]').forEach(btn => {
-      btn.classList.toggle('ativo', notaGAtual >= 1 && Math.abs(Number(btn.getAttribute('data-dec')) - notaGAtual) < 0.001);
     });
 
     const btnNaoSabe = document.getElementById('btnAvEditSimNaoSabe');
@@ -10667,17 +10637,19 @@
 
     const box = document.getElementById('avEditResumoNota');
     if (!box) return;
-    const { somaPontos, maxPontos, notaGeral: mediaCalc } = calcularNotaAvaliacao(
+    const { somaPontos, maxPontos, notaGeral } = calcularNotaAvaliacao(
       avEditNotas.projecao, avEditNotas.similaridade, avEditNotas.fixacao, avEditNotas.simNaoSabe
     );
-    const notaFinal = Number(avEditNotas.notaGeral || 0) >= 1 ? Number(avEditNotas.notaGeral) : mediaCalc;
+    avEditNotas.notaGeral = notaGeral;
     if (somaPontos > 0) {
       const pct = Math.round((somaPontos / maxPontos) * 100);
-      const rotQtd = avEditNotas.simNaoSabe ? '2 critérios (sem similaridade)' : '3 critérios';
+      const rotPeso = avEditNotas.simNaoSabe
+        ? 'Fixação 62% · Projeção 38%'
+        : 'Fixação 40% · Similaridade 35% · Projeção 25%';
       box.innerHTML =
-        '<div class="linha"><span>Performance (' + rotQtd + ')</span><strong>' + somaPontos + ' / ' + maxPontos + ' pts (' + pct + '%)</strong></div>' +
-        '<div class="linha"><span>Média técnica</span><strong>' + mediaCalc.toFixed(1).replace('.', ',') + ' / 5,0</strong></div>' +
-        '<div class="linha ok"><span>Nota Geral exibida (' + esc(avClassificacaoNotaAdmin(notaFinal)) + ')</span><strong>' + avEstrelasProporcionaisHtml(notaFinal) + ' ' + notaFinal.toFixed(1).replace('.', ',') + ' / 5,0</strong></div>';
+        '<div class="linha"><span>Soma dos pontos</span><strong>' + somaPontos + ' / ' + maxPontos + ' pts (' + pct + '%)</strong></div>' +
+        '<div class="linha"><span>Distribuição justa</span><strong>' + rotPeso + '</strong></div>' +
+        '<div class="linha ok"><span>Nota Geral automática (' + esc(avClassificacaoNotaAdmin(notaGeral)) + ')</span><strong>' + avEstrelasProporcionaisHtml(notaGeral) + ' ' + notaGeral.toFixed(1).replace('.', ',') + ' / 5,0</strong></div>';
     } else {
       box.innerHTML = '<div class="linha"><span>Sem notas definidas</span><strong>Aguardando avaliação</strong></div>';
     }
@@ -10685,22 +10657,7 @@
 
   window.selecionarNotaAdminAv = function(chave, valor) {
     if (chave === 'similaridade') avEditNotas.simNaoSabe = false;
-    avEditNotas[chave] = (Math.abs(Number(avEditNotas[chave]) - Number(valor)) < 0.001) ? 0 : valor;
-    renderizarPickersNotaAdmin();
-  };
-
-  window.definirNotaGeralDecimalAdmin = function(valor) {
-    const num = Math.max(1, Math.min(5, Math.round(Number(valor || 0) * 10) / 10));
-    if (!isNaN(num)) {
-      avEditNotas.notaGeral = num;
-      renderizarPickersNotaAdmin();
-    }
-  };
-
-  window.ajustarNotaGeralAdmin = function(delta) {
-    const atual = Number(avEditNotas.notaGeral || 0);
-    const base = atual >= 1 ? atual : 4.5;
-    avEditNotas.notaGeral = Math.max(1, Math.min(5, Math.round((base + Number(delta || 0)) * 10) / 10));
+    avEditNotas[chave] = (Number(avEditNotas[chave]) === Number(valor)) ? 0 : valor;
     renderizarPickersNotaAdmin();
   };
 
@@ -10708,18 +10665,6 @@
     avEditNotas.simNaoSabe = !avEditNotas.simNaoSabe;
     if (avEditNotas.simNaoSabe) avEditNotas.similaridade = 0;
     renderizarPickersNotaAdmin();
-  };
-
-  window.usarMediaNotaGeralAdmin = function() {
-    const { somaPontos, notaGeral } = calcularNotaAvaliacao(
-      avEditNotas.projecao, avEditNotas.similaridade, avEditNotas.fixacao, avEditNotas.simNaoSabe
-    );
-    if (somaPontos > 0) {
-      avEditNotas.notaGeral = notaGeral;
-      renderizarPickersNotaAdmin();
-    } else {
-      mostrarMsg("Defina Projeção, Fixação e Similaridade (ou marque Não conhecia o original) primeiro.", "erro");
-    }
   };
 
   window.abrirModalEditarAvaliacao = function(token) {
@@ -10786,11 +10731,7 @@
 
     try {
       const calc = calcularNotaAvaliacao(p, s, f, avEditNotas.simNaoSabe);
-      const notaGeralFinal = temTodasNotas
-        ? (Number(avEditNotas.notaGeral) >= 1 && Number(avEditNotas.notaGeral) <= 5
-            ? Math.round(Number(avEditNotas.notaGeral) * 10) / 10
-            : calc.notaGeral)
-        : null;
+      const notaGeralFinal = temTodasNotas ? calc.notaGeral : null;
       const pubAtual = avaliacoesPublicMap[token] || {};
       const batch = writeBatch(db);
       const dadosPub = {
