@@ -949,6 +949,16 @@
   .av-btn-media { background: transparent; border: 1px solid rgba(212,175,55,0.45); color: var(--dourado-claro); border-radius: 6px; padding: 3px 8px; font-size: 0.68rem; font-weight: 700; cursor: pointer; font-family: inherit; }
   .av-btn-nao-sabe { width: 100%; min-height: 36px; margin-top: 6px; border-radius: 8px; border: 1px dashed rgba(212,175,55,0.45); background: rgba(255,255,255,0.03); color: #bbb; font-size: 0.72rem; font-weight: 700; cursor: pointer; font-family: inherit; }
   .av-btn-nao-sabe.ativo { background: rgba(212,175,55,0.18); border-style: solid; border-color: var(--dourado-claro); color: var(--dourado-claro); }
+  .av-dec-admin-wrap { margin-top: 8px; background: #101010; border: 1px solid #2b2b2b; border-radius: 9px; padding: 9px 10px; display: flex; flex-direction: column; gap: 7px; }
+  .av-dec-admin-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.7rem; color: #aaa; gap: 8px; }
+  .av-dec-admin-head strong { color: var(--dourado-claro); font-size: 0.82rem; font-variant-numeric: tabular-nums; }
+  .av-dec-admin-row { display: grid; grid-template-columns: 54px 1fr 54px; gap: 7px; align-items: center; }
+  .av-dec-admin-btn { min-height: 36px; border-radius: 8px; border: 1px solid rgba(212,175,55,0.45); background: #171717; color: var(--dourado-claro); font-size: 0.74rem; font-weight: 700; cursor: pointer; font-family: inherit; }
+  .av-dec-admin-btn:hover { background: rgba(212,175,55,0.16); }
+  .av-dec-admin-slider { width: 100%; accent-color: var(--dourado); cursor: pointer; }
+  .av-dec-admin-pills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+  .av-dec-admin-pill { min-height: 30px; border-radius: 999px; border: 1px solid #333; background: #141414; color: #ccc; font-size: 0.7rem; font-weight: 700; cursor: pointer; font-family: inherit; font-variant-numeric: tabular-nums; }
+  .av-dec-admin-pill.ativo { background: rgba(212,175,55,0.2); border-color: var(--dourado-claro); color: var(--dourado-claro); }
   .av-perf-multi-wrap { background: #101010; border: 1px solid #2b2b2b; border-radius: 10px; padding: 11px; margin-bottom: 14px; display: flex; flex-direction: column; gap: 8px; }
   .av-perf-multi-head { display: flex; flex-direction: column; gap: 2px; }
   .av-perf-multi-head label { font-size: 0.76rem; font-weight: 700; color: var(--dourado-claro); }
@@ -2339,6 +2349,23 @@
         <button type="button" class="av-btn-media" onclick="usarMediaNotaGeralAdmin()">Usar média dos 3</button>
       </div>
       <div class="av-nota-picker" id="avEditGeralPicker"></div>
+      <div class="av-dec-admin-wrap">
+        <div class="av-dec-admin-head">
+          <span>Ajuste fino com décimos (1,0 a 5,0)</span>
+          <strong id="avEditGeralDecVal">—</strong>
+        </div>
+        <div class="av-dec-admin-row">
+          <button type="button" class="av-dec-admin-btn" onclick="ajustarNotaGeralAdmin(-0.1)">− 0,1</button>
+          <input type="range" class="av-dec-admin-slider" id="avEditGeralSlider" min="1" max="5" step="0.1" value="4.5" oninput="definirNotaGeralDecimalAdmin(this.value)">
+          <button type="button" class="av-dec-admin-btn" onclick="ajustarNotaGeralAdmin(0.1)">+ 0,1</button>
+        </div>
+        <div class="av-dec-admin-pills">
+          <button type="button" class="av-dec-admin-pill" data-dec="4.5" onclick="definirNotaGeralDecimalAdmin(4.5)">4,5 ★</button>
+          <button type="button" class="av-dec-admin-pill" data-dec="4.7" onclick="definirNotaGeralDecimalAdmin(4.7)">4,7 ★</button>
+          <button type="button" class="av-dec-admin-pill" data-dec="4.8" onclick="definirNotaGeralDecimalAdmin(4.8)">4,8 ★</button>
+          <button type="button" class="av-dec-admin-pill" data-dec="4.9" onclick="definirNotaGeralDecimalAdmin(4.9)">4,9 ★</button>
+        </div>
+      </div>
     </div>
 
     <div class="cob-resumo-box" id="avEditResumoNota" style="margin-bottom:12px;"></div>
@@ -10617,11 +10644,22 @@
     campos.forEach(({ id, chave }) => {
       const el = document.getElementById(id);
       if (!el) return;
-      const valAtual = chave === 'notaGeral' ? Math.round(Number(avEditNotas.notaGeral || 0)) : avEditNotas[chave];
+      const valAtual = chave === 'notaGeral' ? Math.round(Number(avEditNotas.notaGeral || 0) * 10) / 10 : avEditNotas[chave];
       const desmarcarSim = (chave === 'similaridade' && avEditNotas.simNaoSabe);
       el.innerHTML = [1, 2, 3, 4, 5].map(n =>
-        '<button type="button" class="av-nota-btn' + (!desmarcarSim && valAtual === n ? ' ativo' : '') + '" onclick="selecionarNotaAdminAv(\'' + chave + '\', ' + n + ')">' + n + ' ★</button>'
+        '<button type="button" class="av-nota-btn' + (!desmarcarSim && Math.abs(valAtual - n) < 0.001 ? ' ativo' : '') + '" onclick="selecionarNotaAdminAv(\'' + chave + '\', ' + n + ')">' + n + ' ★</button>'
       ).join('');
+    });
+
+    const notaGAtual = Math.round(Number(avEditNotas.notaGeral || 0) * 10) / 10;
+    const decValEl = document.getElementById('avEditGeralDecVal');
+    if (decValEl) decValEl.textContent = notaGAtual >= 1 ? (notaGAtual.toFixed(1).replace('.', ',') + ' ★') : '—';
+    const decSliderEl = document.getElementById('avEditGeralSlider');
+    if (decSliderEl && document.activeElement !== decSliderEl) {
+      decSliderEl.value = notaGAtual >= 1 ? notaGAtual.toFixed(1) : '4.5';
+    }
+    document.querySelectorAll('.av-dec-admin-pill[data-dec]').forEach(btn => {
+      btn.classList.toggle('ativo', notaGAtual >= 1 && Math.abs(Number(btn.getAttribute('data-dec')) - notaGAtual) < 0.001);
     });
 
     const btnNaoSabe = document.getElementById('btnAvEditSimNaoSabe');
@@ -10647,7 +10685,22 @@
 
   window.selecionarNotaAdminAv = function(chave, valor) {
     if (chave === 'similaridade') avEditNotas.simNaoSabe = false;
-    avEditNotas[chave] = (Number(avEditNotas[chave]) === valor) ? 0 : valor;
+    avEditNotas[chave] = (Math.abs(Number(avEditNotas[chave]) - Number(valor)) < 0.001) ? 0 : valor;
+    renderizarPickersNotaAdmin();
+  };
+
+  window.definirNotaGeralDecimalAdmin = function(valor) {
+    const num = Math.max(1, Math.min(5, Math.round(Number(valor || 0) * 10) / 10));
+    if (!isNaN(num)) {
+      avEditNotas.notaGeral = num;
+      renderizarPickersNotaAdmin();
+    }
+  };
+
+  window.ajustarNotaGeralAdmin = function(delta) {
+    const atual = Number(avEditNotas.notaGeral || 0);
+    const base = atual >= 1 ? atual : 4.5;
+    avEditNotas.notaGeral = Math.max(1, Math.min(5, Math.round((base + Number(delta || 0)) * 10) / 10));
     renderizarPickersNotaAdmin();
   };
 
