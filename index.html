@@ -910,6 +910,21 @@
   .av-score-chip span { display: block; font-size: 0.64rem; color: #bbb; margin-top: 1px; }
   .av-comentario-box { background: #0f0f0f; border: 1px solid #262626; border-radius: 9px; padding: 10px 12px; font-size: 0.8rem; color: #e6e6e6; line-height: 1.5; white-space: pre-wrap; word-break: break-word; }
   .av-comentario-box.vazio { color: #808080; font-style: italic; font-size: 0.77rem; }
+  .av-resposta-loja-admin { background: rgba(212,175,55,0.07); border: 1px solid rgba(212,175,55,0.28); border-left: 3px solid var(--dourado); border-radius: 0 9px 9px 0; padding: 9px 12px; margin-top: 6px; font-size: 0.79rem; color: #f0e8d8; line-height: 1.5; white-space: pre-wrap; word-break: break-word; }
+  .av-resposta-loja-admin .av-resp-hdr { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 4px; font-size: 0.68rem; color: var(--dourado-claro); text-transform: uppercase; letter-spacing: 0.04em; font-weight: 700; }
+  .av-resposta-loja-admin .av-resp-hdr span { color: #999; text-transform: none; letter-spacing: 0; font-weight: 500; }
+  .av-resp-modelos { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+  .av-resp-modelo-btn { padding: 6px 10px; border-radius: 8px; border: 1px solid rgba(212,175,55,0.4); background: rgba(212,175,55,0.08); color: var(--dourado-claro); font-size: 0.72rem; font-weight: 600; cursor: pointer; font-family: inherit; transition: 0.15s; }
+  .av-resp-modelo-btn:hover { background: rgba(212,175,55,0.2); border-color: var(--dourado); }
+  .av-resp-whats-box { background: #0c1610; border: 1px solid rgba(37,211,102,0.35); border-radius: 10px; padding: 11px 12px; margin-bottom: 12px; }
+  .av-resp-whats-box small { display: block; color: #6ee79c; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 6px; }
+  .av-resp-whats-preview { font-size: 0.76rem; color: #d8e6dd; line-height: 1.48; white-space: pre-wrap; word-break: break-word; max-height: 170px; overflow-y: auto; }
+  .av-resp-status-salvo { display: none; background: rgba(37,211,102,0.12); border: 1px solid rgba(37,211,102,0.45); border-radius: 9px; padding: 9px 11px; margin-bottom: 12px; font-size: 0.78rem; color: #9ff0bc; line-height: 1.4; }
+  .av-resp-status-salvo.ativo { display: block; }
+  .av-resp-acoes-whats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+  @media (max-width: 440px) { .av-resp-acoes-whats { grid-template-columns: 1fr; } }
+  .btn-av.responder { background: rgba(212,175,55,0.13); border-color: rgba(212,175,55,0.5); color: var(--dourado-claro); }
+  .btn-av.responder:hover { background: rgba(212,175,55,0.24); }
   .av-meta-privada { background: rgba(255,255,255,0.025); border: 1px solid #232323; border-radius: 9px; padding: 8px 11px; font-size: 0.72rem; color: #999; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px; line-height: 1.4; }
   .av-meta-privada span { word-break: break-word; }
   .av-meta-privada strong { color: #cfcfcf; }
@@ -2357,6 +2372,50 @@
     </label>
 
     <button type="button" class="btn-salvar" id="btnSalvarAvAdminEdit" onclick="salvarEdicaoAdminAvaliacao()">Salvar Alterações</button>
+  </div>
+</div>
+
+<!-- MODAL: RESPONDER AVALIAÇÃO (VITRINE + WHATSAPP) -->
+<div class="modal-mac-overlay" id="modalAvaliacaoResposta">
+  <div class="modal-mac-card">
+    <button type="button" class="btn-fechar-mac" onclick="fecharModalAvaliacaoResposta()">×</button>
+    <h3>💬 Responder Avaliação</h3>
+    <p class="sub">Sua resposta aparece publicamente abaixo do comentário do cliente na vitrine e já prepara a mensagem pronta para enviar no WhatsApp dele.</p>
+
+    <input type="hidden" id="avRespToken">
+    <div id="avRespResumoCliente" class="cob-resumo-box" style="margin-bottom:12px;"></div>
+
+    <div class="input-group">
+      <label>Modelos rápidos (toque para preencher)</label>
+      <div class="av-resp-modelos">
+        <button type="button" class="av-resp-modelo-btn" onclick="aplicarModeloRespostaAv('agradecimento')">🙏 Agradecimento</button>
+        <button type="button" class="av-resp-modelo-btn" onclick="aplicarModeloRespostaAv('dica')">💛 Dica de fixação</button>
+        <button type="button" class="av-resp-modelo-btn" onclick="aplicarModeloRespostaAv('retorno')">🎁 Próxima compra</button>
+      </div>
+    </div>
+
+    <div class="input-group">
+      <label>Resposta pública da Thrust Parfums (na vitrine)</label>
+      <textarea id="avRespTexto" rows="4" maxlength="1000" oninput="atualizarPreviewWhatsRespostaAv()" placeholder="Ex.: Muito obrigado pela confiança, Cirlete! Ficamos felizes demais que amou a fixação e a semelhança..." style="width:100%; padding:10px; border-radius:8px; border:1px solid #333; background:#111; color:#fff; font-family:inherit; font-size:0.84rem; resize:vertical;"></textarea>
+    </div>
+
+    <div class="av-resp-whats-box">
+      <small>Mensagem pronta para o WhatsApp do cliente</small>
+      <div class="av-resp-whats-preview" id="avRespWhatsPreview"></div>
+    </div>
+
+    <div class="av-resp-status-salvo" id="avRespStatusSalvo">
+      ✅ <strong>Resposta salva na vitrine!</strong> Agora toque no botão verde abaixo para enviar a mensagem pronta no WhatsApp do cliente.
+    </div>
+
+    <button type="button" class="btn-salvar" id="btnSalvarAvResp" onclick="salvarRespostaAvaliacao()">Salvar resposta na vitrine</button>
+
+    <div class="av-resp-acoes-whats">
+      <button type="button" class="btn-av copiar" onclick="copiarMsgWhatsRespostaAv()">📋 Copiar mensagem</button>
+      <a class="btn-av whats" id="btnAvRespEnviarWhats" href="https://wa.me/" target="_blank" rel="noopener noreferrer">💬 Enviar no WhatsApp</a>
+    </div>
+
+    <button type="button" class="btn-av rejeitar" id="btnRemoverAvResp" onclick="removerRespostaAvaliacao()" style="width:100%; margin-top:8px; display:none;">🗑️ Remover resposta da vitrine</button>
   </div>
 </div>
 
@@ -9735,6 +9794,8 @@
           ? calcularNotaAvaliacao(pub.projecao, pub.similaridade, pub.fixacao, Number(pub.similaridade || 0) === 0).notaGeral
           : (pub.notaGeral || 0),
         comentario: pub.comentario || '',
+        respostaLoja: pub.respostaLoja || '',
+        respostaEm: pub.respostaEm || null,
         status: pub.status || 'aguardando',
         permiteEdicao: pub.permiteEdicao !== false,
         edicoes: Number(pub.edicoes || 0),
@@ -9788,6 +9849,43 @@
         'Atenciosamente\n' +
         'Equipe Thrust Parfums';
     }
+    if (digitos.length >= 10) {
+      const ddi = digitos.startsWith('55') ? digitos : ('55' + digitos);
+      return 'https://wa.me/' + ddi + '?text=' + encodeURIComponent(msg);
+    }
+    return 'https://wa.me/?text=' + encodeURIComponent(msg);
+  }
+
+  function montarMsgWhatsRespostaAvaliacao(item, respostaTexto) {
+    const nome = primeiroNome(item.clienteNome || item.nomeExibicao);
+    const resp = String(respostaTexto ?? item.respostaLoja ?? '').trim();
+    const baseLoja = String(URL_CATALOGO || 'https://thrustperfumes.store/').split('?')[0];
+    let refPerf = ' da sua experiência na *THRUST PARFUMS*';
+    if (item.perfumeNome) {
+      const descPerf = item.perfumeInsp
+        ? (item.perfumeNome + ', insp. em ' + item.perfumeInsp)
+        : item.perfumeNome;
+      refPerf = ' do perfume *' + descPerf + '*';
+    }
+    if (!resp) {
+      return 'Olá, ' + nome + '! Tudo bem?\n\n' +
+        'Obrigado pela sua avaliação' + refPerf + ' na *THRUST PARFUMS*!\n\n' +
+        baseLoja + '\n\n' +
+        'Atenciosamente\n' +
+        'Equipe Thrust Parfums';
+    }
+    return 'Olá, ' + nome + '! Tudo bem?\n\n' +
+      'Acabamos de responder à sua avaliação' + refPerf + ' lá na vitrine da *THRUST PARFUMS*:\n\n' +
+      '"' + resp + '"\n\n' +
+      'Obrigado por fazer parte da nossa história!\n' +
+      baseLoja + '\n\n' +
+      'Atenciosamente\n' +
+      'Equipe Thrust Parfums';
+  }
+
+  function montarUrlWhatsRespostaAvaliacao(item, respostaTexto) {
+    const digitos = String(item.clienteWhats || '').replace(/\D/g, '');
+    const msg = montarMsgWhatsRespostaAvaliacao(item, respostaTexto);
     if (digitos.length >= 10) {
       const ddi = digitos.startsWith('55') ? digitos : ('55' + digitos);
       return 'https://wa.me/' + ddi + '?text=' + encodeURIComponent(msg);
@@ -10309,8 +10407,21 @@
             : '<div class="av-comentario-box vazio">Cliente enviou as notas sem comentário escrito.</div>')
         : '<div class="av-comentario-box vazio">Aguardando o cliente abrir o link exclusivo e enviar a avaliação.</div>';
 
+      const respLojaTxt = String(item.respostaLoja || '').trim();
+      const respLojaHtml = respLojaTxt
+        ? '<div class="av-resposta-loja-admin">' +
+            '<div class="av-resp-hdr"><strong>Resposta na vitrine</strong>' + (item.respostaEm ? '<span>' + esc(formatarDataAv(item.respostaEm)) + '</span>' : '') + '</div>' +
+            esc(respLojaTxt) +
+          '</div>'
+        : '';
+      const waRespUrl = respLojaTxt ? montarUrlWhatsRespostaAvaliacao(item, respLojaTxt) : '';
+
       const telFormatado = item.clienteWhats ? formatarTelefoneInput(item.clienteWhats) : 'Não informado';
       const acoesSecundarias = [
+        (temNotas
+          ? '<button type="button" class="btn-av responder" onclick="abrirModalAvaliacaoResposta(\'' + esc(item.token) + '\')">' + (respLojaTxt ? '💬 Editar resposta' : '💬 Responder') + '</button>' : ''),
+        (respLojaTxt
+          ? '<a class="btn-av whats" href="' + esc(waRespUrl) + '" target="_blank" rel="noopener noreferrer">📲 Resposta no Whats</a>' : ''),
         (temNotas && item.status !== 'pendente'
           ? '<button type="button" class="btn-av pendente" onclick="mudarStatusAvaliacao(\'' + esc(item.token) + '\', \'pendente\')">🕒 Pendente</button>' : ''),
         (item.status !== 'rejeitada'
@@ -10342,6 +10453,7 @@
         '</div>' +
         scoresHtml +
         comentHtml +
+        respLojaHtml +
         '<div class="av-meta-privada">' +
           '<span><strong>WhatsApp:</strong> ' + esc(telFormatado) + '</span>' +
           '<span><strong>Código:</strong> ' + esc(item.token.slice(0, 8)) + '…</span>' +
@@ -10785,6 +10897,143 @@
     }
   };
 
+  let avRespItemAtual = null;
+
+  function obterItemAvaliacaoPorToken(token) {
+    return montarListaAvaliacoesUnificada().find(x => x.token === token) || null;
+  }
+
+  window.atualizarPreviewWhatsRespostaAv = function() {
+    if (!avRespItemAtual) return;
+    const texto = document.getElementById('avRespTexto')?.value || '';
+    const msg = montarMsgWhatsRespostaAvaliacao(avRespItemAtual, texto);
+    const prev = document.getElementById('avRespWhatsPreview');
+    if (prev) prev.textContent = msg;
+    const link = document.getElementById('btnAvRespEnviarWhats');
+    if (link) link.href = montarUrlWhatsRespostaAvaliacao(avRespItemAtual, texto);
+    const statusBox = document.getElementById('avRespStatusSalvo');
+    if (statusBox && texto.trim() !== String(avRespItemAtual.respostaLoja || '').trim()) {
+      statusBox.classList.remove('ativo');
+    }
+  };
+
+  window.aplicarModeloRespostaAv = function(tipo) {
+    if (!avRespItemAtual) return;
+    const nome = primeiroNome(avRespItemAtual.clienteNome || avRespItemAtual.nomeExibicao);
+    const perfObj = avRespItemAtual.perfumeNome ? ('o ' + avRespItemAtual.perfumeNome) : 'sua fragrância';
+    const perfDe = avRespItemAtual.perfumeNome ? ('do ' + avRespItemAtual.perfumeNome) : 'da sua fragrância';
+    const nota = Number(avRespItemAtual.notaGeral || 0);
+    let txt = '';
+    if (tipo === 'agradecimento') {
+      txt = nota >= 4
+        ? 'Muito obrigado pelo carinho e pela confiança, ' + nome + '! Ficamos felizes demais que você gostou tanto ' + perfDe + '. Cada detalhe é feito com muito cuidado para entregar a melhor experiência!'
+        : 'Muito obrigado pelo seu feedback sincero, ' + nome + '! Sua opinião sobre ' + perfObj + ' é muito importante para continuarmos evoluindo sempre. Qualquer coisa estamos à disposição!';
+    } else if (tipo === 'dica') {
+      txt = 'Obrigado pela avaliação, ' + nome + '! Dica extra para potencializar ainda mais ' + perfObj + ': aplique após o banho com a pele hidratada (pontos de pulso, pescoço e nuca) sem esfregar — a fixação e a projeção ficam ainda melhores!';
+    } else if (tipo === 'retorno') {
+      txt = 'Que alegria ler sua avaliação, ' + nome + '! Obrigado por escolher a Thrust Parfums e experimentar ' + perfObj + '. Será um prazer te atender novamente na sua próxima fragrância!';
+    }
+    const ta = document.getElementById('avRespTexto');
+    if (ta) {
+      ta.value = txt;
+      ta.focus();
+    }
+    atualizarPreviewWhatsRespostaAv();
+  };
+
+  window.abrirModalAvaliacaoResposta = function(token) {
+    const item = obterItemAvaliacaoPorToken(token);
+    if (!item) return;
+    avRespItemAtual = item;
+    document.getElementById('avRespToken').value = token;
+    const ta = document.getElementById('avRespTexto');
+    ta.value = item.respostaLoja || '';
+    const nota = Number(item.notaGeral || 0);
+    const perfTxt = item.perfumeNome
+      ? (item.perfumeNome + (item.perfumeInsp ? ' (insp. ' + item.perfumeInsp + ')' : ''))
+      : 'Perfume não especificado';
+    const resumo = document.getElementById('avRespResumoCliente');
+    if (resumo) {
+      resumo.innerHTML =
+        '<div class="linha"><span>Cliente</span><strong>' + esc(item.clienteNome) + (item.tamanho ? ' · ' + esc(item.tamanho) : '') + '</strong></div>' +
+        '<div class="linha"><span>Perfume</span><strong>' + esc(perfTxt) + '</strong></div>' +
+        '<div class="linha ok"><span>Nota Geral</span><strong>' + (nota > 0 ? avEstrelasProporcionaisHtml(nota) + ' ' + nota.toFixed(1).replace('.', ',') + ' / 5,0' : 'Sem nota') + '</strong></div>' +
+        (item.comentario ? '<div style="margin-top:6px; padding-top:6px; border-top:1px solid #262626; font-size:0.78rem; color:#d8d8d8; white-space:pre-wrap;">“' + esc(item.comentario) + '”</div>' : '');
+    }
+    const statusBox = document.getElementById('avRespStatusSalvo');
+    if (statusBox) statusBox.classList.remove('ativo');
+    const btnRem = document.getElementById('btnRemoverAvResp');
+    if (btnRem) btnRem.style.display = item.respostaLoja ? 'inline-flex' : 'none';
+    atualizarPreviewWhatsRespostaAv();
+    document.getElementById('modalAvaliacaoResposta').classList.add('ativo');
+  };
+
+  window.fecharModalAvaliacaoResposta = function() {
+    document.getElementById('modalAvaliacaoResposta').classList.remove('ativo');
+  };
+
+  window.copiarMsgWhatsRespostaAv = function() {
+    if (!avRespItemAtual) return;
+    const texto = document.getElementById('avRespTexto')?.value || '';
+    const msg = montarMsgWhatsRespostaAvaliacao(avRespItemAtual, texto);
+    copiarTextoAvaliacao(msg, 'Mensagem do WhatsApp copiada!');
+  };
+
+  window.salvarRespostaAvaliacao = async function() {
+    const token = document.getElementById('avRespToken').value;
+    if (!token || !avRespItemAtual) return;
+    const respostaLoja = document.getElementById('avRespTexto').value.trim().slice(0, 1000);
+    if (!respostaLoja) {
+      mostrarMsg('Escreva uma resposta antes de salvar (ou use Remover resposta).', 'erro');
+      return;
+    }
+    const btn = document.getElementById('btnSalvarAvResp');
+    btn.disabled = true;
+    btn.textContent = 'Salvando...';
+    try {
+      const agora = new Date();
+      await setDoc(doc(db, 'avaliacoes', token), {
+        respostaLoja,
+        respostaEm: agora
+      }, { merge: true });
+      avRespItemAtual = { ...avRespItemAtual, respostaLoja, respostaEm: agora };
+      if (avaliacoesPublicMap[token]) {
+        avaliacoesPublicMap[token] = { ...avaliacoesPublicMap[token], respostaLoja, respostaEm: agora };
+      }
+      atualizarPreviewWhatsRespostaAv();
+      const statusBox = document.getElementById('avRespStatusSalvo');
+      if (statusBox) statusBox.classList.add('ativo');
+      const btnRem = document.getElementById('btnRemoverAvResp');
+      if (btnRem) btnRem.style.display = 'inline-flex';
+      mostrarMsg('Resposta salva na vitrine! Agora é só enviar no WhatsApp.', 'sucesso');
+    } catch (err) {
+      console.error('Erro ao salvar resposta da avaliação:', err);
+      mostrarMsg('Erro ao salvar resposta.', 'erro');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Salvar resposta na vitrine';
+    }
+  };
+
+  window.removerRespostaAvaliacao = async function() {
+    const token = document.getElementById('avRespToken').value;
+    if (!token) return;
+    try {
+      await updateDoc(doc(db, 'avaliacoes', token), {
+        respostaLoja: '',
+        respostaEm: null
+      });
+      if (avaliacoesPublicMap[token]) {
+        avaliacoesPublicMap[token] = { ...avaliacoesPublicMap[token], respostaLoja: '', respostaEm: null };
+      }
+      fecharModalAvaliacaoResposta();
+      mostrarMsg('Resposta removida da vitrine.', 'sucesso');
+    } catch (err) {
+      console.error('Erro ao remover resposta:', err);
+      mostrarMsg('Erro ao remover resposta.', 'erro');
+    }
+  };
+
   /* ============================================================
      FECHAMENTO DE MODAIS (BACKDROP E ESCAPE) + VISIBILITY + PWA
      ============================================================ */
@@ -10799,6 +11048,7 @@
     { id: 'modalPagarParcela', fechar: () => window.fecharModalPagarParcela() },
     { id: 'modalAvaliacaoLink', fechar: () => window.fecharModalAvaliacaoLink() },
     { id: 'modalAvaliacaoAdminEdit', fechar: () => window.fecharModalAvaliacaoAdminEdit() },
+    { id: 'modalAvaliacaoResposta', fechar: () => window.fecharModalAvaliacaoResposta() },
     { id: 'modalImgbb', fechar: () => window.fecharModalImgbb() },
     { id: 'modalInstalarIOSAdmin', fechar: () => window.fecharModalInstalarIOSAdmin() }
   ];
